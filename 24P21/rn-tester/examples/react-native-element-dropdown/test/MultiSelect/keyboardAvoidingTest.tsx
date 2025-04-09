@@ -40,7 +40,7 @@ const Demo = (props: any) => {
 export const keyboardAvoidingTest = () => {
   return (
     <Tester>
-      <View style={styles.Height100}></View>
+      <View style={styles.Height150}></View>
       <TestSuite name="keyboardAvoiding">
         <TestCase itShould="true">
           <Demo keyboardAvoiding />
@@ -56,8 +56,8 @@ export const keyboardAvoidingTest = () => {
 };
 
 const styles = StyleSheet.create({
-  Height100: {
-    height: 100,
+  Height150: {
+    height: 150,
   },
   MultiSelect: {
     height: 50,
