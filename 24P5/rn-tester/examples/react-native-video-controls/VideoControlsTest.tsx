@@ -133,7 +133,8 @@ function VideoControlsTest(){
               <TestCase itShould="test VideoPlayer style properties and set value {width=90%,heigth=75%}">
                 <VideoPlayer
                   controlTimeout = {160000}
-                  style={styles.videostyletwo}
+                  style = {styles.video}
+                  videoStyle={styles.videostyletwo}
                   source={{uri: 'https://vjs.zencdn.net/v/oceans.mp4'}}   
                   paused = {true} 
                 />
