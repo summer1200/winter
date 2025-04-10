@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd. All rights reserved
+ * Copyright (c) 2025 Huawei Device Co., Ltd. All rights reserved
  * Use of this source code is governed by a MIT license that can be
  * found in the LICENSE file.
  */
@@ -9,7 +9,7 @@ import React, { useState } from "react";
 import { View, Text, Button } from "react-native";
 import PushNotification from "@react-native-community/push-notification-ios";
 
- const App = (pros) => {
+const App = (props) => {
 
   const [data, setData] = useState({});
 
@@ -19,7 +19,7 @@ import PushNotification from "@react-native-community/push-notification-ios";
       id: "test",
       title: "title",
       subtitle: "subtitle",
-      body: "body1",
+      body: "body",
       fireDate: new Date(new Date().valueOf() + 1000),
       repeats: true,
     });
@@ -28,9 +28,9 @@ import PushNotification from "@react-native-community/push-notification-ios";
   const addSilentNotificationRequest = () => {
     PushNotification.addNotificationRequest({
       id: "test-4",
-      title: "title1",
+      title: "title",
       subtitle: "subtitle",
-      body: "body2",
+      body: "body",
       isSilent: true,
       fireDate: new Date(new Date().valueOf() + 2000),
       repeats: true,
@@ -45,7 +45,7 @@ import PushNotification from "@react-native-community/push-notification-ios";
       id: "test-1",
       title: "First",
       subtitle: "subtitle",
-      body: "First Notification out of 1",
+      body: "First Notification out of 3",
       fireDate: new Date(new Date().valueOf() + 10000),
       repeats: true,
     });
@@ -54,7 +54,7 @@ import PushNotification from "@react-native-community/push-notification-ios";
       id: "test-2",
       title: "Second",
       subtitle: "subtitle",
-      body: "Second Notification out of 2",
+      body: "Second Notification out of 3",
       fireDate: new Date(new Date().valueOf() + 12000),
       repeats: true,
     });
@@ -63,7 +63,7 @@ import PushNotification from "@react-native-community/push-notification-ios";
       id: "test-3",
       title: "Third",
       subtitle: "subtitle",
-      body: "Third Notification out of 12",
+      body: "Third Notification out of 3",
       fireDate: new Date(new Date().valueOf() + 14000),
       repeats: true,
     });
@@ -87,14 +87,14 @@ import PushNotification from "@react-native-community/push-notification-ios";
     });
   };
 
-  PushNotification.addEventListener("notification",(notification) => {
-    if(notification.getData().userInteraction ===1){ // click
-      pros.navigation.navigate("JumPage")
+  PushNotification.addEventListener("notification", (notification) => {
+    if (notification.getData().userInteraction === 1) { // click
+      props.navigation.navigate("JumPage")
     }
   });
 
   return (
-    <View style={{ margin:50, flexDirection: "column", justifyContent: "space-between" }}>
+    <View style={{ margin: 50, flexDirection: "column", justifyContent: "space-between" }}>
       <Button
         title="Add Notification Request"
         onPress={addNotificationRequest}
@@ -133,10 +133,10 @@ import PushNotification from "@react-native-community/push-notification-ios";
     </View>
   );
 };
-export default class PushPage extends React.Component{
+export default class PushPage extends React.Component {
   render() {
     return (
-      <App{...this.props}/>
+      <App {...this.props} />
     );
-}
+  }
 }

@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2025 Huawei Device Co., Ltd. All rights reserved
+ * Use of this source code is governed by a MIT license that can be
+ * found in the LICENSE file.
+ */
+
 import React from "react";
 import { NavigationContainer} from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
@@ -15,7 +21,6 @@ class PushAppDemo extends React.Component {
     };
 }
 
-//export default App
 export default {
     displayName: "Push-PushAppDemo",
     framework: "React",
