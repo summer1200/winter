@@ -49,7 +49,6 @@ function App() {
     return (
         <View style={{ backgroundColor: 'black', flexDirection: "column" }}>
             <StatusBar barStyle="light-content" />
-            <ScrollView style={{ width: '100%', height: 720 }}>
                 <SafeAreaView>
                     <NavigationContainer>
                         <PortalProvider>
@@ -160,7 +159,6 @@ function App() {
                         </PortalProvider>
                     </NavigationContainer>
                 </SafeAreaView>
-            </ScrollView>
         </View>
     );
 }
