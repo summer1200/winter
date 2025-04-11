@@ -2009,7 +2009,7 @@ export default () => {
           </TestCase>
         </TestSuite>
         <TestSuite name="TabView的minSwipeSpeed属性 设置minSwipeSpeed 滚动的最小速度 ">
-          <TestCase itShould="minSwipeRatio" tags={['C_API']}>
+          <TestCase itShould="minSwipeSpeed" tags={['C_API']}>
             <Tab
               value={Math.ceil(index28 > -1 ? index28 : 0)}
               onChange={e => setIndex28(e)}
