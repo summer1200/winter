@@ -419,7 +419,7 @@ export default function HeaderComponent(): JSX.Element{
                 color: 'yellow',
                 text: 'left',
                 type: 'font-awesome',
-                style: {color: 'yellow', alignSelf: 'center',width:200},
+                style: {color: 'yellow', alignSelf: 'center',width:200, textAlign: 'center'},
               }}
               leftContainerStyle={{
                 backgroundColor: 'pink',
@@ -442,7 +442,7 @@ export default function HeaderComponent(): JSX.Element{
                 color: 'yellow',
                 text:'center',
                 type: 'font-awesome',
-                style: {color: 'yellow', alignSelf: 'center',width:200},
+                style: {color: 'yellow', alignSelf: 'center',width:200, textAlign: 'center'},
 
               }}
               centerContainerStyle={{
@@ -466,7 +466,7 @@ export default function HeaderComponent(): JSX.Element{
                 color: 'yellow',
                 text: 'right',
                 type: 'font-awesome',
-                style: {color: 'yellow', alignSelf: 'center',width:200},
+                style: {color: 'yellow', alignSelf: 'center',width:200, textAlign: 'center'},
               }}
               rightContainerStyle={{
                 backgroundColor: 'pink',

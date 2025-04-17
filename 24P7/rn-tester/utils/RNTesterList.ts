@@ -21,6 +21,11 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Basic',
     module: require('../examples/react-native-video/test/index'),
   },
+  {
+    key: 'react-native-harmony-screens',
+    category: 'Navigation',
+    module: require('../examples/react-native-harmony-screens/Example').default,
+  },
 ];
 
 const APIs: Array<RNTesterModuleInfo> = [

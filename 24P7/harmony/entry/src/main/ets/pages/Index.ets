@@ -13,18 +13,21 @@ import {
 import font from '@ohos.font';
 import { createRNPackages } from '../RNPackagesFactory';
 import { RNCVideo, RNC_VIDEO_TYPE } from "@react-native-oh-tpl/react-native-video"
+import { componentBuilder } from "@react-native-oh-tpl/react-native-screens"
 
 const arkTsComponentNames: Array<string> = [
   "SampleView",
   "GeneratedSampleView",
   "PropsDisplayer",
-  RNC_VIDEO_TYPE
+  RNC_VIDEO_TYPE,
+  "RNSScreen", "RNSFullWindowOverlay", "RNSModalScreen", "RNSScreenContainer", "RNSScreenNavigationContainer", "RNSScreenStack", "RNSScreenStackHeaderSubview", "RNSSearchBar", "RNSScreenStackHeaderConfig", "RNSScreenStackHeaderSubview"
 ];
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
   // There seems to be a problem with the placement of ArkTS components in mixed mode. Nested Stack temporarily avoided.
   Stack() {
+    componentBuilder(ctx);
     if (ctx.componentName === RNC_VIDEO_TYPE) {
          RNCVideo({
              ctx: ctx.rnComponentContext,
