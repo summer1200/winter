@@ -156,6 +156,7 @@ const styles = StyleSheet.create({
     flex: 1,
     width: 340,
     height: 340,
-    backgroundColor: 'red'
+    backgroundColor: 'red',
+    padding: 10
   },
 });
