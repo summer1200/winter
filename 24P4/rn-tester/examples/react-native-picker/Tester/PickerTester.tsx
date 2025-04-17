@@ -712,7 +712,7 @@ export const PickerTester = () => {
                             return (
                                 <View style={{ minHeight: 220 }} >
                                     <View style={{ marginBottom: 20 }}>
-                                        <Text style={{ color: 'black', marginTop: 20 }}>onPickerConfirm: {JSON.stringify(select)}</Text>
+                                        <Text style={{ color: 'black', marginTop: 20 }}>onPickerConfirm: {select}</Text>
                                         <Text style={{ width: 160, height: 34, borderRadius: 8, backgroundColor: 'hsl(190,50%,70%)', lineHeight: 28, marginTop: 10, fontWeight: 'bold', textAlign: 'center' }} onPress={() => {
                                             Picker.init(data)
                                         }}>init picker</Text>
