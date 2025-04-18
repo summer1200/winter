@@ -152,6 +152,7 @@ const RNTesterApp = () => {
             theme={theme}
             onBack={activeModule ? handleBackPress : undefined}
             documentationURL={activeModule?.documentationURL}
+            isVisible={!activeModule?.isHidden}
           />
           <View
             style={StyleSheet.compose(styles.container, {

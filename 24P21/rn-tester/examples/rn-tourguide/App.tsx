@@ -55,6 +55,7 @@ export const category = "UI";
 export const title = "rn-tourguide";
 export const documentationURL = "https://github.com/react-native-oh-library/rn-tourguide";
 export const description = "Simple React Native tourguide component.";
+export const isHidden = true
 
 export const examples = [
   {

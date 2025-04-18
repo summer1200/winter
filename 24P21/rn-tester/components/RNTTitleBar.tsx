@@ -18,33 +18,38 @@ const HeaderIOS = ({
   title,
   documentationURL,
   theme,
+  isVisible
 }: {
   onBack?: any;
   title: string;
   documentationURL?: string;
   theme: RNTesterTheme;
+  isVisible: boolean
 }) => {
   return (
-    <SafeAreaView>
-      <View style={[styles.header, { backgroundColor: theme.SystemBackgroundColor }]}>
-        <View style={styles.headerCenter}>
-          <Text style={{ ...styles.title, ...{ color: theme.LabelColor } }}>{title}</Text>
-          {documentationURL && <RNTesterDocumentationURL documentationURL={documentationURL} />}
-        </View>
-        {onBack != null && (
-          <View>
-            <Button
-              title="Back"
-              onPress={onBack}
-              color={Platform.select({
-                ios: theme.LinkColor,
-                default: undefined,
-              })}
-            />
+    <>
+      {isVisible ?
+      <SafeAreaView>
+        <View style={[styles.header, { backgroundColor: theme.SystemBackgroundColor }]}>
+          <View style={styles.headerCenter}>
+            <Text style={{ ...styles.title, ...{ color: theme.LabelColor } }}>{title}</Text>
+            {documentationURL && <RNTesterDocumentationURL documentationURL={documentationURL} />}
           </View>
-        )}
-      </View>
-    </SafeAreaView>
+          {onBack != null && (
+            <View>
+              <Button
+                title="Back"
+                onPress={onBack}
+                color={Platform.select({
+                  ios: theme.LinkColor,
+                  default: undefined,
+                })}
+              />
+            </View>
+          )}
+        </View>
+      </SafeAreaView> : null}
+    </>
   );
 };
 
@@ -53,14 +58,16 @@ export default function RNTTitleBar({
   title,
   documentationURL,
   theme,
+  isVisible
 }: {
   onBack?: () => void;
   title: string;
   documentationURL?: string;
   theme: RNTesterTheme;
+  isVisible: boolean
 }) {
   return (
-    <HeaderIOS documentationURL={documentationURL} title={title} onBack={onBack} theme={theme} />
+    <HeaderIOS documentationURL={documentationURL} title={title} onBack={onBack} theme={theme} isVisible={isVisible}/>
   );
 }
 
