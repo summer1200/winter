@@ -132,20 +132,20 @@ function SnackbarDemo() {
       }
     },
     {
-      key: ' SnackBar style:duration ={10000}',
+      key: ' SnackBar style:duration ={1000}',
       buttonValue: {
         onPress: _showSnackbar("Snackbar7"),
         text: _getVisible("Snackbar7") ? 'Hide' : 'Show'
       },
       value: {
-        visible: _getVisible("Snackbar"),
+        visible: _getVisible("Snackbar7"),
         onDismiss: _showSnackbar("Snackbar7"),
         action: { label: 'Undo', onPress: () => { } },
-        duration: 10000
+        duration: 1000
       }
     },
     {
-      key: ' SnackBar style:duration ={50000}',
+      key: ' SnackBar style:duration ={5000}',
       buttonValue: {
         onPress: _showSnackbar("Snackbar8"),
         text: _getVisible("Snackbar8") ? 'Hide' : 'Show'
@@ -154,7 +154,7 @@ function SnackbarDemo() {
         visible: _getVisible("Snackbar8"),
         onDismiss: _showSnackbar("Snackbar8"),
         action: { label: 'Undo', onPress: () => { } },
-        duration: 50000
+        duration: 5000
       }
     },
     {

@@ -368,7 +368,7 @@ function TextInputDemo() {
       {
         key: ' TextInputProps style:underlineStyle ={backgroundColor:MD2Colors.blue100}',
         value: {
-          mode:'outlined' as 'flat' | 'outlined',
+          mode: 'Snackbar7',
           label:'Email',
           placeholder:"Type something1",
           textColor:MD2Colors.blue100 ,
@@ -486,14 +486,14 @@ function TextInputDemo() {
       {
         key: ' TextInputAffix style:accessibilityLabel ={"accessibility Label"}',
         value: {
-          text:"/100",
+          text:"accessibility Label",
           accessibilityLabel:'accessibility Label',
         }
       },
       {
         key: ' TextInputAffix style:accessibilityLabel ={"accessibility Label1"}',
         value: {
-          text:"/100",
+          text:"accessibility Label1",
           accessibilityLabel:'accessibility Label1',
         }
       },
