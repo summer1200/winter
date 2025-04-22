@@ -30,7 +30,7 @@
     "@react-native-oh-tpl/native-base": "^3.4.28-0.0.2",
     "@react-native-oh-tpl/nativewind": "^2.0.11-0.0.1",
     "@react-native-oh-tpl/netinfo": "^11.1.0-0.0.8",
-    "@react-native-oh-tpl/picker": "^2.6.1-nc.0.2.5",
+    "@react-native-oh-tpl/picker": "2.6.1-0.2.5",
     "@react-native-oh-tpl/react-native-apple-authentication": "^2.3.0-0.0.1",
     "@react-native-oh-tpl/react-native-audio-recorder-player": "^3.6.10-0.0.2",
     "@react-native-oh-tpl/react-native-background-timer": "^2.4.1-0.0.2",
