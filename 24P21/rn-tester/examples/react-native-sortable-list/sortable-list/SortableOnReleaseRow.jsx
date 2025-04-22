@@ -90,6 +90,7 @@ export default function SortableOnReleaseRow() {
                 setCurrentOrder(JSON.stringify(currentOrder));
               }}
             />
+            <View style={{height:174}}></View>
           </View>
         </TestCase>
       </TestSuite>

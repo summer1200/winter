@@ -343,6 +343,7 @@ const MyGallery = () => {
             images={images}
             imageComponent={CustomImageComponent} // 使用自定义图片组件  
             style={{ width: '100%', height: 300 }}
+            onPageSelected={() => {console.log('onPageSelected===')}}
         />
     );
 };
