@@ -23,6 +23,7 @@ const ModalTest = () => {
   const [isOpen4, setIsOpen4] = useState(false);
   const [isOpen6, setIsOpen6] = useState(false);
   const [isOpen7, setIsOpen7] = useState(false);
+  const [isOpen8, setIsOpen8] = useState(false);
   const [isOpen9, setIsOpen9] = useState(false);
   const [isOpen10, setIsOpen10] = useState(false);
   const [isOpen11, setIsOpen11] = useState(false);
@@ -359,17 +360,16 @@ const ModalTest = () => {
                       isOpen={isOpen6}
                       onClose={() => setIsOpen6(!isOpen6)}
                       initialFocusRef={initialRef}
-                      finalFocusRef={finalRef}>
                       <Modal.Content>
                         <Modal.CloseButton />
                         <Modal.Header>Contact Us</Modal.Header>
                         <Modal.Body>
                           <FormControl>
-                            <FormControl.Label>Name</FormControl.Label>
+                            <FormControl.Label>Name1</FormControl.Label>
                             <Input ref={initialRef} />
                           </FormControl>
                           <FormControl mt="3">
-                            <FormControl.Label>Email</FormControl.Label>
+                            <FormControl.Label>Email1</FormControl.Label>
                             <Input />
                           </FormControl>
                         </Modal.Body>
@@ -405,7 +405,6 @@ const ModalTest = () => {
                       </Button>
                       <Input
                         w="32"
-                        ref={finalRef}
                         placeholder="Enter the OTP"
                         _light={{
                           placeholderTextColor: 'blueGray.700',
@@ -428,20 +427,19 @@ const ModalTest = () => {
                 <View style={styles.subSection}>
                   <Center>
                     <Modal
-                      isOpen={isOpen6}
-                      onClose={() => setIsOpen6(!isOpen6)}
-                      initialFocusRef={initialRef}
+                      isOpen={isOpen8}
+                      onClose={() => setIsOpen8(!isOpen8)}
                       finalFocusRef={finalRef}>
                       <Modal.Content>
                         <Modal.CloseButton />
                         <Modal.Header>Contact Us</Modal.Header>
                         <Modal.Body>
                           <FormControl>
-                            <FormControl.Label>Name</FormControl.Label>
-                            <Input ref={initialRef} />
+                            <FormControl.Label>Name2</FormControl.Label>
+                            <Input />
                           </FormControl>
                           <FormControl mt="3">
-                            <FormControl.Label>Email</FormControl.Label>
+                            <FormControl.Label>Email2</FormControl.Label>
                             <Input />
                           </FormControl>
                         </Modal.Body>
@@ -451,13 +449,13 @@ const ModalTest = () => {
                               variant="ghost"
                               colorScheme="blueGray"
                               onPress={() => {
-                                setIsOpen6(!isOpen6);
+                                setIsOpen8(!isOpen8);
                               }}>
                               Cancel
                             </Button>
                             <Button
                               onPress={() => {
-                                setIsOpen6(!isOpen6);
+                                setIsOpen8(!isOpen8);
                               }}>
                               Save
                             </Button>
@@ -471,7 +469,7 @@ const ModalTest = () => {
                       alignItems="center">
                       <Button
                         onPress={() => {
-                          setIsOpen6(!isOpen6);
+                          setIsOpen8(!isOpen8);
                         }}>
                         Open Modal
                       </Button>
