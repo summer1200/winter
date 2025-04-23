@@ -359,7 +359,7 @@ const ModalTest = () => {
                       avoidKeyboard
                       isOpen={isOpen6}
                       onClose={() => setIsOpen6(!isOpen6)}
-                      initialFocusRef={initialRef}
+                      initialFocusRef={initialRef}>
                       <Modal.Content>
                         <Modal.CloseButton />
                         <Modal.Header>Contact Us</Modal.Header>
