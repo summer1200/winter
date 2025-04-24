@@ -1,4 +1,4 @@
-import React, { useState,} from 'react';
+import React, { useState, useEffect} from 'react';
 import { StyleSheet,Button,TextInput,Alert,ScrollView} from 'react-native';
 import {TestSuite, Tester,TestCase} from '@rnoh/testerino';
 import dgram from 'react-native-udp';
@@ -73,6 +73,14 @@ export function UDPTest() {
             if (err) Alert.alert("err:"+err);
         });
     }
+
+    useEffect(() => {
+        if(udpA) {
+            return () => {
+                udpA.close()
+            };
+        }
+    }, [udpA]);
 
     return (
         <ScrollView>
