@@ -12,6 +12,7 @@ export default () => {
   const [value4, setValue4] = useState('');
   const [value5, setValue5] = useState('');
   const [value6, setValue6] = useState('');
+  const [value7, setValue7] = useState('');
 
   return (
     <TestSuite name="TextareaItemTest">
@@ -26,8 +27,8 @@ export default () => {
         <TextareaItem value={value2} onChange={(value: any) => { setValue2(value) }} placeholder="please input..." />
       </TestCase>
       <TestCase itShould="TextareaItem editable=false, editable={true}" tags={['C_API']}>
-        <TextareaItem value="不可编辑 editable = {false}" editable={false} />
-        <TextareaItem value="可编辑 editable = {true}" editable={true} />
+        <TextareaItem placeholder="不可编辑 editable = {false}" editable={false} />
+        <TextareaItem value={value7} onChange={(value: any) => { setValue7(value) }} placeholder="可编辑 editable = {true}" editable={true} />
       </TestCase>
       <TestCase itShould="TextareaItem disabled={true}, disabled={false}" tags={['C_API']}>
         <TextareaItem placeholder='禁用' disabled={true} />

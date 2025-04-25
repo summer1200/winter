@@ -236,11 +236,6 @@ const Components: Array<RNTesterModuleInfo> = [
     module: require('../examples/react-native-country-picker-modal/App').default,
   },
   {
-    key: 'RNCountdownCircleTime',
-    category: 'UI',
-    module: require('../examples/react-countdown-circle-timer/test/countdownCircleTime'),
-  }, 
-  {
     key: 'RNCommunityHooks',
     category: 'UI',
     module: require('../examples/react-native-community-hooks/HooksTest'),
