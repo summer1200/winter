@@ -57,7 +57,7 @@ function App({ }): JSX.Element {
                     radius={6000}
                     fillColor='0000FF'
                     stroke={{ width: 12, color: 'AAEEFF11' }}
-                    center={{ latitude: 38.914935, longitude: 115.403119 }} />
+                    center={{ latitude: 38.814935, longitude: 115.403119 }} />
 					
 				<Overlay.Circle
 					radius={8000}
