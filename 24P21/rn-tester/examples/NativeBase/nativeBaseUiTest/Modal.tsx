@@ -356,7 +356,6 @@ const ModalTest = () => {
                 <View style={styles.subSection}>
                   <Center>
                     <Modal
-                      avoidKeyboard
                       isOpen={isOpen6}
                       onClose={() => setIsOpen6(!isOpen6)}
                       initialFocusRef={initialRef}>
