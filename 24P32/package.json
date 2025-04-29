@@ -29,7 +29,7 @@
     "react-native-button": "^3.1.0",
     "react-native-harmony": "file:rnoh_package/react-native-harmony/rnoh-react-native-harmony-0.72.40.tgz",
     "react-native-qrcode-svg": "^6.2.0",
-    "react-native-svg": "^15.0.0",
+    "react-native-svg": "15.0.0",
     "react-native-vector-icons": "^10.0.3"
   },
   "devDependencies": {
