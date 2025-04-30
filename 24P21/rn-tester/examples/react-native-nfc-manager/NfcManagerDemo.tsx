@@ -90,6 +90,7 @@ export default function NfcManagerDemo() {
   let background = await NfcManager.getBackgroundTag();
 
   console.info('background ===' + background)
+  setText('clearBackgroundTag == ' + JSON.stringify(background));
   return background;
  }
 
@@ -845,6 +846,7 @@ const RequestTechnologyProps = [
                } finally {
                  NfcManager.cancelTechnologyRequest();
                }
+               setText(JSON.stringify(tagInfo));
            }}>
         </Button>
         </TestCase>
