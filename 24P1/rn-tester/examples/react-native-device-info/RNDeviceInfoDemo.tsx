@@ -133,7 +133,6 @@ class App extends Component {
     try {
       deviceJSON.hasNotch = await DeviceInfo.hasNotch();
       deviceJSON.macAddress = await DeviceInfo.getMacAddress();
-      deviceJSON.uniqueId = await DeviceInfo.getUniqueId();
       deviceJSON.isLowRamDevice = await DeviceInfo.isLowRamDevice();
       deviceJSON.manufacturer = await DeviceInfo.getManufacturer();
       deviceJSON.powerStatus = await DeviceInfo.getPowerState();                                  
