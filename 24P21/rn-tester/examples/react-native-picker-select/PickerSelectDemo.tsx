@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { View, Text, Image, StyleSheet, ScrollView, TouchableWithoutFeedback } from 'react-native';
+import { View, Text, Image, StyleSheet, ScrollView, TouchableWithoutFeedback, Button } from 'react-native';
 import { Tester, TestSuite, TestCase as _TestCase } from '@rnoh/testerino';
 import { SmartManualTestCaseProps } from '@rnoh/testerino/src/react-native/ManualTestCase';
 import RNPickerSelect, { defaultStyles } from 'react-native-picker-select';
@@ -143,12 +143,15 @@ export default function PickerSelectDemo() {
             arrange={({ setState }) => {
               return (
                 <View>
-                  <Text style={{ color: "#000" }}>{selectVal.disabled}</Text>
+                  <View style={{ width: 100, marginTop: 9,marginBottom: 9 }}>
+                    <Button title={`切换disabled：${selectVal.disabled}`} onPress={() => {
+                      setSelectVal(selectVal=>({ ...selectVal, disabled: !selectVal.disabled }));
+                      setState(true);
+                    }}/>
+                  </View>
                   <RNPickerSelect
                     items={sports}
                     onValueChange={value => {
-                      setSelectVal({ ...selectVal, disabled: !selectVal.disabled });
-                      setState(true);
                     }}
                     disabled={selectVal.disabled}
                   />

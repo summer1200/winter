@@ -34,7 +34,7 @@ export const PNIPropsDemo = () => {
               <PhoneInput autoFocus={false} />
             </TestCase>
           </TestSuite>
-          <TestSuite name="defaultCode(选择默认的国家)">
+          <TestSuite name="defaultCode(选择默认的国家/地区)">
             <TestCase tags={['C_API']} itShould="defaultCode:'HK'">
               <PhoneInput
                 ref={phoneInput}
@@ -76,7 +76,7 @@ export const PNIPropsDemo = () => {
               />
             </TestCase>
           </TestSuite>
-          <TestSuite name="withDarkTheme(国家选择器主题色)">
+          <TestSuite name="withDarkTheme(国家/地区选择器主题色)">
             <TestCase tags={['C_API']} itShould="withDarkTheme:true">
               <PhoneInput withDarkTheme={true} />
             </TestCase>
@@ -294,11 +294,11 @@ export const PNIPropsDemo = () => {
               />
             </TestCase>
           </TestSuite>
-          <TestSuite name="onChangeCountry(国家选择事件)">
+          <TestSuite name="onChangeCountry(国家/地区选择事件)">
             <TestCase
               tags={['C_API']}
-              itShould="onChangeCountry(返回的当前国家)">
-              <Text>当前国家为：{valuea}</Text>
+              itShould="onChangeCountry(返回的当前国家/地区)">
+              <Text>当前国家/地区为：{valuea}</Text>
               <PhoneInput
                 onChangeCountry={valuea => {
                   setValuea(valuea.cca2);
@@ -621,7 +621,7 @@ export const PNIPropsDemo = () => {
               />
             </TestCase>
           </TestSuite>
-          <TestSuite name="codeTextStyle(国家电话区号的样式)">
+          <TestSuite name="codeTextStyle(国家/地区电话区号的样式)">
             <TestCase
               tags={['C_API']}
               itShould="codeTextStyle = {{color:'red',fontSize:20}}">
@@ -723,7 +723,7 @@ export const PNIPropsDemo = () => {
               />
             </TestCase>
           </TestSuite>
-          <TestSuite name="countryPickerButtonStyle(国家选择器按钮的样式)">
+          <TestSuite name="countryPickerButtonStyle(国家/地区选择器按钮的样式)">
             <TestCase
               tags={['C_API']}
               itShould="countryPickerButtonStyle = {{backgroundColor:'red',marginRight:20,marginTop:20}}">
@@ -779,7 +779,7 @@ export const PNIPropsDemo = () => {
               />
             </TestCase>
           </TestSuite>
-          <TestSuite name="layout(组件的布局，是否有国家icon)">
+          <TestSuite name="layout(组件的布局，是否有国家/地区icon)">
             <TestCase tags={['C_API']} itShould=" layout=first">
               <PhoneInput
                 ref={phoneInput}
@@ -821,29 +821,29 @@ export const PNIPropsDemo = () => {
               />
             </TestCase>
           </TestSuite>
-          <TestSuite name="filterProps(国家选择器入参筛选)">
+          <TestSuite name="filterProps(国家/地区选择器入参筛选)">
             <TestCase
               tags={['C_API']}
               itShould="filterProps={{placeholder: 'Enter ',color:'red'}}">
               <PhoneInput filterProps={{placeholder: 'Enter'}} />
             </TestCase>
           </TestSuite>
-          <TestSuite name="countryPickerProps(国家选择器入参)">
+          <TestSuite name="countryPickerProps(国家/地区选择器入参)">
             <TestCase
               tags={['C_API']}
-              itShould="countryPickerProps={{withAlphaFilter: true}}(国家选择器有索引)">
+              itShould="countryPickerProps={{withAlphaFilter: true}}(国家/地区选择器有索引)">
               <PhoneInput countryPickerProps={{withAlphaFilter: true}} />
             </TestCase>
             <TestCase
               tags={['C_API']}
-              itShould="countryPickerProps={{withAlphaFilter: false}}(国家选择器无索引)">
+              itShould="countryPickerProps={{withAlphaFilter: false}}(国家/地区选择器无索引)">
               <PhoneInput countryPickerProps={{withAlphaFilter: false}} />
             </TestCase>
           </TestSuite>
           <TestSuite name="API">
             <TestCase
               tags={['C_API']}
-              itShould="getCountryCode(获取国家代码)"
+              itShould="getCountryCode(获取国家/地区代码)"
               initialState={false}
               arrange={({setState, reset}) => (
                 <>
@@ -870,7 +870,7 @@ export const PNIPropsDemo = () => {
                   />
                   <View style={styles.view}>
                     <Button
-                      title="测试getCountryCode接口,获取国家代码"
+                      title="测试getCountryCode接口,获取国家/地区代码"
                       onPress={() => {
                         if (
                           phoneInput1.current?.getCountryCode() ==
@@ -890,7 +890,7 @@ export const PNIPropsDemo = () => {
             />
             <TestCase
               tags={['C_API']}
-              itShould="getCallingCode(获取国家电话区号，如+86)"
+              itShould="getCallingCode(获取国家/地区电话区号，如+86)"
               initialState={false}
               arrange={({setState, reset}) => (
                 <>
@@ -917,7 +917,7 @@ export const PNIPropsDemo = () => {
                   />
                   <View style={{marginBottom: 20}}>
                     <Button
-                      title="测试getCallingCode接口，获取国家电话区号，如+86"
+                      title="测试getCallingCode接口，获取国家/地区电话区号，如+86"
                       onPress={() => {
                         if (
                           phoneInput2.current?.getCallingCode() ==
