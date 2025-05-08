@@ -129,7 +129,7 @@ const SortableListScreen = () => {
   return (
     <TestSuite name="SortableList">
       <TestCase itShould="例子: flexMigration, scale={1.02}">
-        <View padding-20>
+        <View padding-20 style={[styles.height]}>
           <View flex bg-$backgroundDefault>
             {renderHeader('Sortable List', {'margin-10': true})}
             <View row center marginB-s2>
@@ -175,4 +175,7 @@ const styles = StyleSheet.create({
     borderLeftColor: Colors.$outlinePrimary,
     borderLeftWidth: 5,
   },
+  height:{
+    height: 1700,
+  }
 });
