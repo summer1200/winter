@@ -340,7 +340,7 @@ export function QuickBase64Test() {
                       }}
                       onChangeText={text => {
                         setText5(text);
-                        setText5Base64(btoa(text5));
+                        setText5Base64(btoa(text));
                       }}
                       placeholder="please input test text"
                       placeholderTextColor={'#674651'}
