@@ -88,6 +88,7 @@ export function QuickBase64Test() {
   const [text5, setText5] = useState('');
   const [text6, setText6] = useState('');
   const [text7, setText7] = useState('');
+  const [text5Base64, setText5Base64] = useState('');
 
   // 测试字符串转base64
   const [textTobase64, onChangeTextToBase64] = React.useState('');
@@ -337,7 +338,10 @@ export function QuickBase64Test() {
                         width: '100%',
                         backgroundColor: '#f5f5f5',
                       }}
-                      onChangeText={text => setText5(text)}
+                      onChangeText={text => {
+                        setText5(text);
+                        setText5Base64(btoa(text5));
+                      }}
                       placeholder="please input test text"
                       placeholderTextColor={'#674651'}
                       value={text5}
@@ -345,12 +349,12 @@ export function QuickBase64Test() {
                     <Button
                       label="trimBase64Padding"
                       onPress={() => {
-                        trimBase64Padding(btoa(text5));
+                        setText5Base64(trimBase64Padding(btoa(text5)));
                         setState(true);
                       }}
                     />
                     <Text style={{color: 'green'}}>
-                      base64 string:{trimBase64Padding(btoa(text5))}
+                      base64 string:{text5Base64}
                     </Text>
                   </View>
                 );
