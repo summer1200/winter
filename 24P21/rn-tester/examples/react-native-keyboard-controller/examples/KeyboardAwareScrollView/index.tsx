@@ -64,7 +64,11 @@ export function KeyboardAwareScrollViewExample() {
             <TestCase itShould="布局更改时的回调函数：onLayout" >
               <Text numberOfLines={8}>{layoutText}</Text>
               <Button title="布局更改" onPress={() => {
-                setStyle({ 'padding': 50 })
+                setStyle({
+                    width: width,
+                    height: height,
+                    'padding': 50
+                })
               }}></Button>
             </TestCase>
 
