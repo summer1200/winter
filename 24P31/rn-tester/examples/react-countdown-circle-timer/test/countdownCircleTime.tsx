@@ -8,13 +8,14 @@ function CountdownCircleTime() {
   const [count, setCount] = useState(15);
   const [result, setResult] = useState(0);
   const [update, setUpdate] = useState(0)
+  const [countTime, setCountTime] = useState(15);
 
   return (
     <Tester>
       <TestSuite name="CountdownCircleTimerDemo">
         <ScrollView style={{ height: 700 }} stickyHeaderIndices={[0]}>
           <View style={styles.inputArea}>
-            <Text style={styles.baseText}>{count}</Text>
+            <Text style={styles.baseText}>{countTime}</Text>
           </View>
           <View style={{ backgroundColor: '#000' }}>
             <TestCase
@@ -106,7 +107,9 @@ function CountdownCircleTime() {
                   trailStrokeWidth={10}
                   colors={['#004777', '#F7B801', '#A30000', '#A30000']}
                   colorsTime={[8, 6, 3, 0]}
-                  onUpdate={remainingTime => { }}
+                  onUpdate={remainingTime => {
+                     setCountTime(remainingTime)
+                   }}
                   onComplete={() => ({ shouldRepeat: true })}>
                   {({ remainingTime }) => {
                     return (
