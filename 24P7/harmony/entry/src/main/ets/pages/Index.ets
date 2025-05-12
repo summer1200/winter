@@ -11,6 +11,7 @@ import {
   RNOHCoreContext
 } from '@rnoh/react-native-openharmony';
 import font from '@ohos.font';
+import fileIo from '@ohos.file.fs';
 import { createRNPackages } from '../RNPackagesFactory';
 import { RNCVideo, RNC_VIDEO_TYPE } from "@react-native-oh-tpl/react-native-video"
 import { componentBuilder } from "@react-native-oh-tpl/react-native-screens"
@@ -62,6 +63,28 @@ struct Index {
   @StorageLink('RNOHCoreContext') private rnohCoreContext: RNOHCoreContext | undefined = undefined
   @State shouldShow: boolean = false
   private logger!: RNOHLogger
+  
+  // ========================== ffmpegkit test start ===============================
+
+  filesDir: string = getContext().filesDir + '/';
+
+  cacheDir: string = getContext().cacheDir + '/';
+  fontList: Array<string> = new Array<string>();
+
+  writeFile(path: string, value: ArrayBuffer): void {
+    // 写入相关文件
+    try {
+      // 通过文件路径（沙箱） 打开文件：注意，如果是第一次创建文件，需要授予权限 fileIo.OpenMode.CREATE
+      let file = fileIo.openSync(path, fileIo.OpenMode.CREATE | fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.READ_ONLY);
+      fileIo.truncateSync(path);
+      fileIo.writeSync(file.fd, value);
+      fileIo.fsyncSync(file.fd);
+      fileIo.close(file.fd);
+    } catch (e) {
+    }
+  }
+
+  // ========================== ffmpegkit test end =================================
 
   aboutToAppear() {
     this.logger = this.rnohCoreContext!.logger.clone("Index")
@@ -69,6 +92,41 @@ struct Index {
     for (const customFont of fonts) {
       font.registerFont(customFont)
     }
+
+    // ========================== ffmpegkit test start ===============================
+
+    getContext().resourceManager.getMediaContent($r('app.media.machupicchu').id, (error, value) => {
+      if (error == null) {
+        let arrayBuffer = value.buffer.slice(value.byteOffset, value.byteLength + value.byteOffset);
+        this.writeFile(this.cacheDir + 'machupicchu.jpg', arrayBuffer);
+      }
+    })
+
+    getContext().resourceManager.getMediaContent($r('app.media.pyramid').id, (error, value) => {
+      if (error == null) {
+        let arrayBuffer = value.buffer.slice(value.byteOffset, value.byteLength + value.byteOffset);
+        this.writeFile(this.cacheDir + 'pyramid.jpg', arrayBuffer);
+      }
+    })
+
+    getContext().resourceManager.getMediaContent($r('app.media.stonehenge').id, (error, value) => {
+      if (error == null) {
+        let arrayBuffer = value.buffer.slice(value.byteOffset, value.byteLength + value.byteOffset);
+        this.writeFile(this.cacheDir + 'stonehenge.jpg', arrayBuffer);
+      }
+    })
+
+    getContext().resourceManager.getMediaContent($r('app.media.subtitle').id, (error, value) => {
+      if (error == null) {
+        let arrayBuffer = value.buffer.slice(value.byteOffset, value.byteLength + value.byteOffset);
+        this.writeFile(this.cacheDir + 'subtitle.srt', arrayBuffer);
+      }
+    })
+
+    fileIo.openSync(this.cacheDir + 'transforms.trf', fileIo.OpenMode.CREATE | fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.READ_ONLY);
+
+
+    // ========================== ffmpegkit test end =================================
 
     this.shouldShow = true
     stopTracing()

@@ -26,6 +26,11 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Navigation',
     module: require('../examples/react-native-harmony-screens/Example').default,
   },
+  {
+    key: 'react-native-ffmpeg-kit',
+    category: 'Video',
+    module: require('../examples/react-native-ffmpeg-kit/main').default,
+  },
 ];
 
 const APIs: Array<RNTesterModuleInfo> = [
