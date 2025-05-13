@@ -368,7 +368,7 @@ function TextInputDemo() {
       {
         key: ' TextInputProps style:underlineStyle ={backgroundColor:MD2Colors.blue100}',
         value: {
-          mode: 'Snackbar7',
+          mode: 'flat' as 'flat' | 'outlined',
           label:'Email',
           placeholder:"Type something1",
           textColor:MD2Colors.blue100 ,
