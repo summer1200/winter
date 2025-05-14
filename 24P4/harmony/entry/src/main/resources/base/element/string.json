@@ -35,6 +35,10 @@
     {
       "name": "fs_reason",
       "value": "读取数据"
+    },
+    {
+      "name": "in_location",
+      "value": "定位权限"
     }
   ]
 }

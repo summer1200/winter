@@ -11,6 +11,10 @@
     {
       "name": "EntryAbility_label",
       "value": "rnmapdemo"
+    },
+    {
+      "name": "in_location",
+      "value": "定位权限"
     }
   ]
 }

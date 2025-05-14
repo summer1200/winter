@@ -77,6 +77,13 @@
           "when": "always"
         }
       },
+      {
+        "name": "ohos.permission.LOCATION_IN_BACKGROUND",
+        "reason": "$string:in_location",
+        "usedScene": {
+          "when": "inuse"
+        }
+      }
     ],
     "abilities": [
       {
