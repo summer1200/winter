@@ -15,12 +15,14 @@ import fileIo from '@ohos.file.fs';
 import { createRNPackages } from '../RNPackagesFactory';
 import { RNCVideo, RNC_VIDEO_TYPE } from "@react-native-oh-tpl/react-native-video"
 import { componentBuilder } from "@react-native-oh-tpl/react-native-screens"
+import { RNCPicker, PICKER_TYPE } from "@react-native-oh-tpl/picker"
 
 const arkTsComponentNames: Array<string> = [
   "SampleView",
   "GeneratedSampleView",
   "PropsDisplayer",
   RNC_VIDEO_TYPE,
+  PICKER_TYPE,
   "RNSScreen", "RNSFullWindowOverlay", "RNSModalScreen", "RNSScreenContainer", "RNSScreenNavigationContainer", "RNSScreenStack", "RNSScreenStackHeaderSubview", "RNSSearchBar", "RNSScreenStackHeaderConfig", "RNSScreenStackHeaderSubview"
 ];
 
@@ -31,6 +33,12 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
     componentBuilder(ctx);
     if (ctx.componentName === RNC_VIDEO_TYPE) {
          RNCVideo({
+             ctx: ctx.rnComponentContext,
+             tag: ctx.tag
+             })
+         }
+    if (ctx.componentName === PICKER_TYPE) {
+      RNCPicker({
              ctx: ctx.rnComponentContext,
              tag: ctx.tag
              })
@@ -125,7 +133,19 @@ struct Index {
 
     fileIo.openSync(this.cacheDir + 'transforms.trf', fileIo.OpenMode.CREATE | fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.READ_ONLY);
 
+    getContext().resourceManager.getMediaContent($r('app.media.testaac').id, (error, value) => {
+      if (error == null) {
+        let arrayBuffer = value.buffer.slice(value.byteOffset, value.byteLength + value.byteOffset);
+        this.writeFile(this.cacheDir + 'testaac.m4a', arrayBuffer);
+      }
+    })
 
+    getContext().resourceManager.getMediaContent($r('app.media.videoTest').id, (error, value) => {
+      if (error == null) {
+        let arrayBuffer = value.buffer.slice(value.byteOffset, value.byteLength + value.byteOffset);
+        this.writeFile(this.cacheDir + 'videoTest.webm', arrayBuffer);
+      }
+    })
     // ========================== ffmpegkit test end =================================
 
     this.shouldShow = true
