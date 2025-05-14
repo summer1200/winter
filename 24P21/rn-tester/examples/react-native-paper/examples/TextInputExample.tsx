@@ -486,14 +486,16 @@ function TextInputDemo() {
       {
         key: ' TextInputAffix style:accessibilityLabel ={"accessibility Label"}',
         value: {
-          text:"accessibility Label",
+          text:"/100",
+          onPress:_onPress,
           accessibilityLabel:'accessibility Label',
         }
       },
       {
         key: ' TextInputAffix style:accessibilityLabel ={"accessibility Label1"}',
         value: {
-          text:"accessibility Label1",
+          text:"/100",
+          onPress:_onPress,
           accessibilityLabel:'accessibility Label1',
         }
       },

@@ -259,6 +259,7 @@ export default function NfcManagerDemo() {
   } catch (ex) {
     handleException(ex);
   }
+   setText(JSON.stringify(wantInfo));
   return wantInfo;
 }
 
@@ -622,7 +623,7 @@ const RequestTechnologyProps = [
 ]
 
  return (
-   <View>
+   <View style={{styles.container}}>
       <View>
         <Text>Scan a Tag result:</Text>
         <Text style={styles.baseText}>
