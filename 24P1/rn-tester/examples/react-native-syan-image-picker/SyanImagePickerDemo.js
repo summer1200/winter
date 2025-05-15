@@ -34,6 +34,7 @@ class App extends Component<{}> {
                 quality: 10,
                 compress: true,
                 enableBase64: true,
+                isCrop: true,
             }, (err, photos) => {
                 if (!err) {
                 	  this.setState({video: []});
@@ -207,6 +208,7 @@ class App extends Component<{}> {
                 quality: 90,
                 compress: true,
                 enableBase64: true,
+                isCrop: true,
             }, (err, photos) => {
                 if (!err) {
                 	  this.setState({video: []});
