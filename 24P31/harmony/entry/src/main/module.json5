@@ -96,6 +96,12 @@
         "usedScene": {
           "when": "always"
         }
+      },
+      {
+        "name": "ohos.permission.FILE_ACCESS_PERSIST",
+        "usedScene": {
+          "when": "always"
+        }
       }
     ],
     "abilities": [

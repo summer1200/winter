@@ -50,7 +50,7 @@
     "react-native-harmony": "file:rnoh_package/react-native-harmony/rnoh-react-native-harmony-0.72.44.tgz",
     "react-native-pager-view": "^6.6.1",
     "react-native-qrcode-svg": "^6.2.0",
-    "react-native-reanimated": "^3.6.0",
+    "react-native-reanimated": "3.6.0",
     "react-native-svg": "^15.0.0",
     "react-native-swipe-gestures": "^1.0.5",
     "react-native-video-controls": "^2.8.1",

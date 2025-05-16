@@ -143,7 +143,7 @@ export default function PickerSelectDemo() {
             arrange={({ setState }) => {
               return (
                 <View>
-                  <View style={{ width: 100, marginTop: 9,marginBottom: 9 }}>
+                  <View style={{ width: 300, marginTop: 9,marginBottom: 9 }}>
                     <Button title={`切换disabled：${selectVal.disabled}`} onPress={() => {
                       setSelectVal(selectVal=>({ ...selectVal, disabled: !selectVal.disabled }));
                       setState(true);

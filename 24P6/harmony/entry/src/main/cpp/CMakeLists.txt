@@ -14,6 +14,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/realm/src/main/cpp" ./realm)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/picker/src/main/cpp" ./picker)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/rn-bugly/src/main/cpp" ./bugly)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-search-bar/src/main/cpp" ./search-bar)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-safe-area-context/src/main/cpp" ./safe-area)
@@ -34,4 +35,5 @@ target_link_libraries(rnoh_app PUBLIC rnoh_realm)
 target_link_libraries(rnoh_app PUBLIC rnoh_bugly)
 target_link_libraries(rnoh_app PUBLIC rnoh_search_bar)
 target_link_libraries(rnoh_app PUBLIC rnoh_safe_area)
+target_link_libraries(rnoh_app PUBLIC rnoh_picker)
 # RNOH_END: link_packages

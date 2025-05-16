@@ -315,11 +315,6 @@ const Components: Array<RNTesterModuleInfo> = [
     module: require('../examples/react-native-pickers/index'),
   },
   {
-    key: 'react-native-picker',
-    category: 'UI',
-    module: require('../examples/react-native-picker/Tester/PickerTester'),
-  },
-  {
     key: 'react-native-community/datetimepicker',
     category: 'UI',
     module: require('../examples/react-native-community/datetimepicker/demo/test/DateTimePickerTestDemo'),

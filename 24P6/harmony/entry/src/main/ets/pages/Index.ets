@@ -12,12 +12,14 @@ import {
 } from '@rnoh/react-native-openharmony';
 import font from '@ohos.font';
 import { createRNPackages } from '../RNPackagesFactory';
+import { RNCPicker, PICKER_TYPE } from "@react-native-oh-tpl/picker"
 import { RNCSearchBar } from "@react-native-oh-tpl/react-native-search-bar"
 
 const arkTsComponentNames: Array<string> = [
   "SampleView",
   "GeneratedSampleView",
   "PropsDisplayer",
+  PICKER_TYPE,
   RNCSearchBar.NAME
 ];
 
@@ -31,6 +33,12 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
        tag: ctx.tag,
      })
     }
+  }
+  if (ctx.componentName === PICKER_TYPE) {
+    RNCPicker({
+      ctx: ctx.rnComponentContext,
+      tag: ctx.tag
+    })
   }
   .position({ x: 0, y: 0 })
 
