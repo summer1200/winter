@@ -56,11 +56,11 @@ export function BgInfo() {
                 <TestSuite name="SignatureScreen">
                     <TestCase itShould="bgSrc/bgHeight:200/bgWidth:300" tags={['C_API']}>
                         <View style={{ height: 400 }}>
-                            <Text>bgSrc：https://via.placeholder.com/300x200/ff726b</Text>
+                            <Text>bgSrc：http://pngimg.com/uploads/circle/circle_PNG63.png</Text>
                             <Text>bgHeight:300</Text>
                             <Text>bgWidth:200</Text>
                             <SignatureScreen
-                                bgSrc="https://via.placeholder.com/300x200/ff726b"
+                                bgSrc="http://pngimg.com/uploads/circle/circle_PNG63.png"
                                 bgWidth={300}
                                 bgHeight={200}
                             />
@@ -174,9 +174,9 @@ export function DataURL() {
                         <View style={{ height: 400 }}>
                             <Text>
                                 默认为“”，Base64字符串，从dataURL中提取保存的签名
-                                dataURL="https://via.placeholder.com/300x200/ff726b"
+                                dataURL="http://pngimg.com/uploads/circle/circle_PNG63.png"
                             </Text>
-                            <SignatureScreen dataURL="https://via.placeholder.com/300x200/ff726b" />
+                            <SignatureScreen dataURL="http://pngimg.com/uploads/circle/circle_PNG63.png" />
                         </View>
                     </TestCase>
                 </TestSuite>
@@ -702,7 +702,7 @@ export function Rotated() {
                         <Text>下面示例展示将签名版旋转90</Text>
                         <SignatureScreen
                             style={{ height: 380 }}
-                            bgSrc="https://via.placeholder.com/300x200/ff726b"
+                            bgSrc="http://pngimg.com/uploads/circle/circle_PNG63.png"
                             bgWidth={300}
                             bgHeight={300}
                             rotated={true}

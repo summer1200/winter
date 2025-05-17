@@ -16,6 +16,9 @@ export function UDPTest() {
     const membershipAddress = '230.0.0.1'
 
     const createAndBindUDP = () =>{
+        if (udpA) {
+            return;
+        }
         let a = dgram.createSocket('udp4');
         a.bind(udpPort, function(err) {
             if (err) throw err;
