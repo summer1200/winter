@@ -10,7 +10,9 @@ export default function () {
   const scrollref = useRef();
   const [lineData, setLineData] = useState([{ value: 50, label: '50' }, { value: 80, label: '80' }, { value: 90, label: '90' }, { value: 70, label: '70' }]);
   const lineChartAxesProps = [
-    ...axesProps
+    ...axesProps,
+  { secondaryData: [0.055, 0.02, 0.1, 0.01, 0.05, 0.06], data: [{ value: 10 }, { value: 20 }, { value: 30 }], secondaryYAxis: { maxValue: 0.2, noOfSections: 4, showFractionalValues: true, roundToDigits: 3, yAxisColor: 'blue', showYAxisIndices: true, yAxisIndicesColor: 'blue', } },
+  { secondaryData: [0.02, 0.055, 0.01, 0.05, 0.06], data: [{ value: 10 }, { value: 20 }, { value: 30 }], secondaryYAxis: { maxValue: 0.2, noOfSections: 4, showFractionalValues: true, roundToDigits: 3, yAxisColor: 'red', showYAxisIndices: true, yAxisIndicesColor: 'red', } }
   ]
   return (
     <Tester>
