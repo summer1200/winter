@@ -255,9 +255,9 @@ const Components: Array<RNTesterModuleInfo> = [
     module: require('../examples/react-native-community-segmented-control/SegmentedControl'),
   },
   {
-    key: 'react-native-picker-picker',
-    category: 'Basic',
-    module: require('../examples/react-native-picker-picker/App'),
+    key: 'react-native-picker',
+    category: 'UI',
+    module: require('../examples/react-native-picker/Tester/PickerTester'),
   },
   {
     key: 'react-native-blob-util',

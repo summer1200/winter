@@ -15,7 +15,6 @@ import { ReanimatedPackage } from '@react-native-oh-tpl/react-native-reanimated/
 import { SoundPackage } from '@react-native-oh-tpl/react-native-sound/ts';
 import { RNTextSizePackage } from '@react-native-oh-tpl/react-native-text-size/ts';
 import { PushNotificationPackage } from '@react-native-ohos/push-notification-ios/ts';
-import { RNCPickerPackage } from '@react-native-oh-tpl/picker/ts';
 import { ViewPagerPackage } from '@react-native-oh-tpl/react-native-pager-view/ts';
 import { RNVideoCachePackage } from '@react-native-oh-tpl/react-native-video-cache/ts';
 import { CameraRollPackage } from '@react-native-oh-tpl/camera-roll/ts';
@@ -48,7 +47,6 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
     new SoundPackage(ctx),
     new RNTextSizePackage(ctx),
     new PushNotificationPackage(ctx),
-    new RNCPickerPackage(ctx),
     new ViewPagerPackage(ctx),
     new NetInfoPackage(ctx),
     new SafeAreaViewPackage(ctx),

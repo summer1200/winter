@@ -23,7 +23,6 @@ import {
 } from '@react-native-oh-tpl/toolbar-android/src/main/ets/RNCToolbarAndroid';
 import { RNC_VIDEO_TYPE, RNCVideo } from '@react-native-oh-tpl/react-native-video';
 import { PDF_VIEW_TYPE, RTNPdfView } from '@react-native-oh-tpl/react-native-pdf';
-import { PICKER_TYPE, RNCPicker } from '@react-native-oh-tpl/picker';
 import { PROGRESS_VIEW_TYPE, RNCProgressView } from '@react-native-oh-tpl/progress-view';
 import { DATETIME_PICKER_VIEW_TYPE, RNDateTimePicker } from '@react-native-oh-tpl/datetimepicker';
 import { LOTTIE_TYPE, LottieAnimationView } from '@react-native-oh-tpl/lottie-react-native';
@@ -69,7 +68,6 @@ const arkTsComponentNames: Array<string> = [
   RNC_VIDEO_TYPE,
   CHECKBOX_TYPE,
   PDF_VIEW_TYPE,
-  PICKER_TYPE,
   PROGRESS_VIEW_TYPE,
   LOTTIE_TYPE,
   AIR_MAP_TYPE,
@@ -162,12 +160,6 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
     }
     if (ctx.componentName === PROGRESS_VIEW_TYPE) {
       RNCProgressView({
-        ctx: ctx.rnComponentContext,
-        tag: ctx.tag
-      })
-    }
-    if (ctx.componentName === PICKER_TYPE) {
-      RNCPicker({
         ctx: ctx.rnComponentContext,
         tag: ctx.tag
       })

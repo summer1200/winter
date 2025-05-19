@@ -37,9 +37,9 @@ const Components: Array<RNTesterModuleInfo> = [
     module: require('../examples/react-native-search-bar/demo/search-bar').default,
   },
   {
-    key: 'react-native-picker',
-    category: 'UI',
-    module: require('../examples/react-native-picker/Tester/PickerTester'),
+    key: 'react-native-picker-picker',
+    category: 'Basic',
+    module: require('../examples/react-native-picker-picker/App'),
   },
 ];
 
