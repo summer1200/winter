@@ -53,6 +53,7 @@ import { RNOpSqlitePackage } from '@react-native-oh-tpl/op-sqlite/ts';
 import { FsPackage } from '@react-native-oh-tpl/react-native-fs/ts';
 import { RNKeepAwakePackage } from "@react-native-oh-tpl/react-native-keep-awake/ts";
 import { ViewPagerPackage } from '@react-native-oh-tpl/react-native-pager-view/ts';
+import { DocumentPickerPackage } from '@react-native-ohos/react-native-document-picker/ts';
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new FastImagePackage(ctx),
@@ -108,6 +109,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
     new RNOpSqlitePackage(ctx),
     new FsPackage(ctx),
     new RNKeepAwakePackage(ctx),
-    new ViewPagerPackage(ctx)
+    new ViewPagerPackage(ctx),
+    new DocumentPickerPackage(ctx)
   ];
 }

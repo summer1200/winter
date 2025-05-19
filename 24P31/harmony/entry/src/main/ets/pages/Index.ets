@@ -122,6 +122,7 @@ const permissions: Array<Permissions> = [
   'ohos.permission.ACCESS_BLUETOOTH',
   'ohos.permission.APPROXIMATELY_LOCATION',
   'ohos.permission.LOCATION',
+  'ohos.permission.FILE_ACCESS_PERSIST',
 ];
 
 

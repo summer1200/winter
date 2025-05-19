@@ -127,7 +127,7 @@
     "react-native-flash-message": "^0.4.2",
     "react-native-flip-card": "^3.5.7",
     "react-native-gesture-handler": "^2.14.1",
-    "react-native-gifted-chat": "^2.4.0",
+    "react-native-gifted-chat": "2.4.0",
     "react-native-harmony": "file:rnoh_package/react-native-harmony/rnoh-react-native-harmony-0.72.28.tgz",
     "react-native-htmlview": "^0.17.0",
     "react-native-http-bridge": "^0.6.1",

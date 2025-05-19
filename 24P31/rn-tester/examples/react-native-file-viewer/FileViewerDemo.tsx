@@ -2,28 +2,19 @@ import { Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import React from 'react';
 import { Tester, TestSuite, TestCase as _TestCase } from '@rnoh/testerino';
 import { SmartManualTestCaseProps } from '@rnoh/testerino/src/react-native/ManualTestCase';
-import FileViewer from 'react-native-file-viewer';
+import DocumentPicker from "react-native-document-picker";
+import FileViewer from "react-native-file-viewer";
 
-const FileUri = '/storage/Users/currentUser/Documents/1.jpg';
-const FileUriPDF = '/storage/Users/currentUser/Documents/1.pdf';
-const FileUriUND = '/storage/Users/currentUser/Documents/1.aaa';
-
-const openTest = (uri: string, option?: any): Promise<boolean> => {
-  return new Promise((resolve, reject) => {
-    try {
-      FileViewer?.open(uri, option)
-        .then(() => {
-          console.log('open resolve true');
-          resolve(true);
-        })
-        .catch(() => {
-          console.log('open resolve false');
-          resolve(false);
-        });
-    } catch (error) {
-      reject(error);
-    }
-  });
+const openTest = async (option?: any): Promise<void> => {
+  try {
+    // 使用react-native-document-picker来选择本地文件进行打开
+    const res: any = await DocumentPicker.pick({
+      type: [DocumentPicker.types.allFiles]
+    });
+    // uri 为本地文件绝对路径
+    await FileViewer?.open(res[0].uri, option);
+  } catch (error) {
+  }
 };
 
 export function FileViewerDemo() {
@@ -38,7 +29,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest(FileUri).then(res => setState(res))
+                    openTest().then(res => setState(res))
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile</Text>
@@ -57,7 +48,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest(FileUri, 'show_displayName string').then(res => setState(res))
+                    openTest('show_displayName string').then(res => setState(res))
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile(displayName)</Text>
@@ -76,7 +67,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest(FileUri, { displayName: 'show_displayName object' }).then(res => setState(res))
+                    openTest({ displayName: 'show_displayName object' }).then(res => setState(res))
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile(displayName)</Text>
@@ -95,7 +86,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest(FileUriPDF, { showOpenWithDialog: true }).then(res => setState(res));
+                    openTest({ showOpenWithDialog: true }).then(res => setState(res));
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile(showOpenWithDialog)</Text>
@@ -113,7 +104,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest(FileUriPDF, { showOpenWithDialog: false }).then(res => setState(res));
+                    openTest({ showOpenWithDialog: false }).then(res => setState(res));
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile(showOpenWithDialog)</Text>
@@ -132,7 +123,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest(FileUriPDF, {
+                    openTest({
                       showOpenWithDialog: true,
                       onDismiss: () => { setState(true) },
                     })
@@ -154,7 +145,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest(FileUriUND, { showAppsSuggestions: true }).then(res => setState(res))
+                    openTest({ showAppsSuggestions: true }).then(res => setState(res))
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile(showAppsSuggestions)</Text>
@@ -172,7 +163,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest(FileUriUND, { showAppsSuggestions: false }).then(res => setState(res))
+                    openTest({ showAppsSuggestions: false }).then(res => setState(res))
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile(showAppsSuggestions)</Text>

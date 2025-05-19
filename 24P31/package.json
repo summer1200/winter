@@ -91,6 +91,7 @@
     "@react-native-oh-tpl/stack": "^6.4.0-0.0.4",
     "@react-native-oh-tpl/ting": "^1.2.2-0.0.3",
     "@react-native-oh-tpl/voice": "^3.2.4-0.0.4",
+    "@react-native-ohos/react-native-document-picker": "^9.2.1-rc.1",
     "@react-native-segmented-control/segmented-control": "^2.5.5",
     "@react-navigation/bottom-tabs": "^6.5.20",
     "@react-navigation/core": "^6.4.16",
