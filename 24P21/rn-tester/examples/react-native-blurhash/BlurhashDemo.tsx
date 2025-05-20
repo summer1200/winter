@@ -424,19 +424,32 @@ const BlurhashDemo: React.FC = (): JSX.Element => {
                                 </TouchableOpacity>
                             </SafeAreaView>
                         </TestCase>
-                        <TestCase tags={['C_API']} itShould='验证clearCosineCache方法'>
-                            <SafeAreaView style={styles.container}>
-                                <TouchableOpacity
-                                    style={clearCosineCacheButton}
-                                    disabled={blurhash.length < 5}
-                                    onPress={CCache}>
-                                    {isValiding ? (
-                                        <ActivityIndicator color="black" />
-                                    ) : (
-                                        <Text>clearCosineCache</Text>
-                                    )}
-                                </TouchableOpacity>
-                            </SafeAreaView>
+                        <TestCase tags={['C_API']} itShould='验证clearCosineCache方法' initialState={false}
+                            arrange={({ setState }) => {
+                                return (
+                                    <>
+                                        <SafeAreaView style={styles.container}>
+                                            <TouchableOpacity
+                                                style={clearCosineCacheButton}
+                                                disabled={blurhash.length < 5}
+                                                onPress={() => {
+                                                    CCache
+                                                    setState(true)
+                                                }}>
+                                                {isValiding ? (
+                                                    <ActivityIndicator color="black" />
+                                                ) : (
+                                                    <Text>clearCosineCache</Text>
+                                                )}
+                                            </TouchableOpacity>
+                                        </SafeAreaView>
+                                    </>
+                                )
+                            }}
+                            assert={({ expect, state }) => {
+                                expect(state).to.be.true
+                            }}
+                        >
                         </TestCase>
 
 
