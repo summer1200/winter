@@ -48,7 +48,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest('show_displayName string').then(res => setState(res))
+                    openTest('string').then(res => setState(res))
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile(displayName)</Text>
@@ -67,7 +67,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest({ displayName: 'show_displayName object' }).then(res => setState(res))
+                    openTest({ displayName: 'object' }).then(res => setState(res))
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile(displayName)</Text>

@@ -27,18 +27,18 @@ const arkTsComponentNames: Array<string> = [
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
   // There seems to be a problem with the placement of ArkTS components in mixed mode. Nested Stack temporarily avoided.
   Stack() {
-	if (ctx.componentName === RNCSearchBar.NAME) {
-     RNCSearchBar({
+    if (ctx.componentName === RNCSearchBar.NAME) {
+      RNCSearchBar({
        ctx: ctx.rnComponentContext,
        tag: ctx.tag,
      })
     }
-  }
-  if (ctx.componentName === PICKER_TYPE) {
-    RNCPicker({
-      ctx: ctx.rnComponentContext,
-      tag: ctx.tag
-    })
+    if (ctx.componentName === PICKER_TYPE) {
+      RNCPicker({
+        ctx: ctx.rnComponentContext,
+        tag: ctx.tag
+      })
+    }
   }
   .position({ x: 0, y: 0 })
 
