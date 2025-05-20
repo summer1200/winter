@@ -623,7 +623,7 @@ const RequestTechnologyProps = [
 ]
 
  return (
-   <View style={{styles.container}}>
+   <View style={styles.container}>
       <View>
         <Text>Scan a Tag result:</Text>
         <Text style={styles.baseText}>
