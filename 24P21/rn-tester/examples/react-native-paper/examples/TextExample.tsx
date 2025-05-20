@@ -89,7 +89,7 @@ function TextDemo() {
       key: ' TextProps style:variant ={"bodyMedium"}',
       value: {
         variant: 'bodyMedium' as 'bodyLarge' | 'bodyMedium' | 'bodySmall',
-        value: '>Body Medium'
+        value: 'Body Medium'
       }
     },
     {

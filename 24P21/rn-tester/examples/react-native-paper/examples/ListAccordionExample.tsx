@@ -622,6 +622,15 @@ function ListAccordionDemo() {
       }
     },
     {
+      key: ' ListItemProps descriptionMaxFontSizeMultiplier=2',
+      value: {
+        title :'First Item ',
+        description:'Item description Item description Item description Item description Item description Item description',
+        left: (props: { color: string}) =><List.Icon {...props} icon="folder" />,
+        descriptionMaxFontSizeMultiplier:2
+      }
+    },
+    {
       key: ' ListItemProps testID=testID1',
       value: {
         title :'First Item ',

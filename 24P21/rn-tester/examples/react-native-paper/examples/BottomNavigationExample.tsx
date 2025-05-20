@@ -469,7 +469,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar style: getBadge =(props: { route: BaseRoute }) => 999',
+      key: 'BottomNavigationBar function: getBadge =(props: { route: BaseRoute }) => 999',
       value: {
         renderScene: renderScene,
         navigationState: { index: 1, routes },
@@ -479,7 +479,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar style: getBadge =(props: { route: BaseRoute }) => "..."',
+      key: 'BottomNavigationBar function: getBadge =(props: { route: BaseRoute }) => "..."',
       value: {
         renderScene: renderScene,
         navigationState: { index: 1, routes },
@@ -489,7 +489,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar style: getBadge =(props: { route: BaseRoute }) => true',
+      key: 'BottomNavigationBar function: getBadge =(props: { route: BaseRoute }) => true',
       value: {
         renderScene: renderScene,
         navigationState: { index: 1, routes },
@@ -499,7 +499,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar style: getColor =(props: { route: BaseRoute }) => "red"',
+      key: 'BottomNavigationBar function: getColor =(props: { route: BaseRoute }) => "red"',
       value: {
         renderScene: renderScene,
         navigationState: { index: 1, routes },
@@ -511,7 +511,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar style: getLabelText =(props: { route: BaseRoute }) => "LabelText"',
+      key: 'BottomNavigationBar function: getLabelText =(props: { route: BaseRoute }) => "LabelText"',
       value: {
         renderScene: renderScene,
         navigationState: { index: 1, routes },
@@ -521,7 +521,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar style: getTestID =(props: { route: BaseRoute }) => "BottomNavigationBar"',
+      key: 'BottomNavigationBar function: getTestID =(props: { route: BaseRoute }) => "BottomNavigationBar"',
       value: {
         renderScene: renderScene,
         navigationState: { index: 1, routes },
@@ -531,7 +531,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar style: onTabPress ={_onTabPress}',
+      key: 'BottomNavigationBar function: onTabPress ={_onTabPress}',
       value: {
         renderScene: renderScene,
         navigationState: { index: 1, routes },
@@ -540,7 +540,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar style: onTabLongPress ={_onTabLongPress}',
+      key: 'BottomNavigationBar function: onTabLongPress ={_onTabLongPress}',
       value: {
         renderScene: renderScene,
         navigationState: { index: 1, routes },
@@ -588,7 +588,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar fuction: renderLabel ={ <Text variant="displayLarge">Display Large</Text>}',
+      key: 'BottomNavigationBar function: renderLabel ={ <Text variant="displayLarge">Display Large</Text>}',
       value: {
         renderScene: renderScene,
         navigationState: { index: _getIndex('BottomNavigation6'), routes: routes },
@@ -598,7 +598,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar fuction: renderIcon ={<Icon source="camera" color={MD3Colors.error50} size={20} />}',
+      key: 'BottomNavigationBar function: renderIcon ={<Icon source="camera" color={MD3Colors.error50} size={20} />}',
       value: {
         renderScene: renderScene,
         navigationState: { index: _getIndex('BottomNavigation6'), routes: routes },
@@ -608,7 +608,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar fuction: renderTouchable ={<Icon source="camera" color={MD3Colors.error50} size={20} />}',
+      key: 'BottomNavigationBar function: renderTouchable ={<Icon source="camera" color={MD3Colors.error50} size={20} />}',
       value: {
         renderScene: renderScene,
         onTabPress: _onTabPress,
@@ -618,7 +618,7 @@ function BottomNavigationDemo() {
       }
     },
     {
-      key: 'BottomNavigationBar fuction: getAccessibilityLabel ={(props: { route: BaseRoute }) => "AccessibilityLabel"}',
+      key: 'BottomNavigationBar function: getAccessibilityLabel ={(props: { route: BaseRoute }) => "AccessibilityLabel"}',
       value: {
         renderScene: renderScene,
         onTabPress: _onTabPress,
