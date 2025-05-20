@@ -10,6 +10,8 @@ const data = [
   {label: 'Item 3', value: '3', image: imageSource},
   {label: 'Item 4', value: '4', image: imageSource},
   {label: 'Item 5', value: '5', image: imageSource},
+  {label: 'Item 6', value: '6', image: imageSource},
+  {label: 'Item 7', value: '7', image: imageSource},
 ];
 
 const Demo = (props: any) => {
