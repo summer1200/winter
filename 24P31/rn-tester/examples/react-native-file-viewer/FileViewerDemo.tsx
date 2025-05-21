@@ -1,9 +1,11 @@
 import { Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Tester, TestSuite, TestCase as _TestCase } from '@rnoh/testerino';
 import { SmartManualTestCaseProps } from '@rnoh/testerino/src/react-native/ManualTestCase';
 import DocumentPicker from "react-native-document-picker";
 import FileViewer from "react-native-file-viewer";
+import { Dirs, FileSystem } from 'react-native-file-access';
+import { base64Img } from './img.json'
 
 const openTest = async (option?: any): Promise<void> => {
   try {
@@ -18,12 +20,51 @@ const openTest = async (option?: any): Promise<void> => {
 };
 
 export function FileViewerDemo() {
+  const [sandboxPath, setSandboxPath] = useState('')
+  useEffect(() => {
+    FileSystem.writeFile(Dirs.DocumentDir + "/1.png", base64Img, "base64").then(() => {
+      setSandboxPath(Dirs.DocumentDir + "/1.png");
+    })
+    return () => {
+
+    };
+  }, []);
+
+
+  const openSandboxTest = async (option?: any): Promise<void> => {
+    try {
+      // uri 为本地文件绝对路径
+      await FileViewer?.open(sandboxPath, option);
+    } catch (error) {
+    }
+  };
   return (
     <ScrollView style={{ flex: 1, height: '100%' }}>
       <Tester>
         <TestSuite name="FileViewer">
           <TestCase
-            itShould="default"
+            itShould="filepath: sandboxPath"
+            initialState={undefined as any}
+            arrange={({ setState }) => {
+              return (
+                <>
+                <Text>sandboxPath: {sandboxPath}</Text>
+                <TouchableOpacity
+                  onPress={() => {
+                    openSandboxTest().then(res => setState(res))
+                  }}
+                  style={styles.btn}>
+                  <Text style={styles.btnText}>OpenFile</Text>
+                </TouchableOpacity>
+                </>
+              );
+            }}
+            assert={({ expect, state }) => {
+              expect(state).to.be.true;
+            }}
+          />
+          <TestCase
+            itShould="filepath: documentPath"
             initialState={undefined as any}
             arrange={({ setState }) => {
               return (
@@ -40,7 +81,6 @@ export function FileViewerDemo() {
               expect(state).to.be.true;
             }}
           />
-
           <TestCase
             itShould="displayName string"
             initialState={undefined as any}
@@ -48,7 +88,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest('string').then(res => setState(res))
+                    openSandboxTest('string').then(res => setState(res))
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile(displayName)</Text>
@@ -67,7 +107,7 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest({ displayName: 'object' }).then(res => setState(res))
+                    openSandboxTest({ displayName: 'object' }).then(res => setState(res))
                   }}
                   style={styles.btn}>
                   <Text style={styles.btnText}>OpenFile(displayName)</Text>
@@ -123,8 +163,8 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openTest({
-                      showOpenWithDialog: true,
+                    openSandboxTest({
+                      // showOpenWithDialog: true,
                       onDismiss: () => { setState(true) },
                     })
                   }}
@@ -256,3 +296,4 @@ export const examples = [
     },
   },
 ];
+

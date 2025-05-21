@@ -274,9 +274,11 @@ struct Index {
     let grantStatus1: abilityAccessCtrl.GrantStatus = await checkAccessToken(permissions[0]);
     let grantStatus2: abilityAccessCtrl.GrantStatus = await checkAccessToken(permissions[1]);
     let grantStatus3: abilityAccessCtrl.GrantStatus = await checkAccessToken(permissions[2]);
+    let grantStatus4: abilityAccessCtrl.GrantStatus = await checkAccessToken(permissions[3]);
     if (grantStatus1 === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED &&
       grantStatus2 === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED &&
-      grantStatus3 === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED
+      grantStatus3 === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED &&
+      grantStatus4 === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED
     ) {
       // 已经授权，可以继续访问目标操作
     } else {
