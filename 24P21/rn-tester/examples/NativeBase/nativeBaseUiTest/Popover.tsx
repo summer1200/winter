@@ -560,7 +560,7 @@ const PopoverTest = () => {
                           return (
                             <Button
                               colorScheme="danger"
-                              alignSelf="center"
+                              alignSelf="flex-start"
                               {...triggerProps}
                               onPress={() => setIsOpen11(!isOpen11)}>
                               trapFocus-true
@@ -605,7 +605,7 @@ const PopoverTest = () => {
                           return (
                             <Button
                               colorScheme="danger"
-                              alignSelf="center"
+                              alignSelf="flex-start"
                               {...triggerProps}
                               onPress={() => setIsOpen10(!isOpen10)}>
                               trapFocus-false
@@ -849,7 +849,7 @@ const PopoverTest = () => {
                           w="56">
                           <Popover.Arrow />
                           <Popover.CloseButton />
-                          <Popover.Header>
+                          <Popover.Header p="10">
                             shouldOverlapWithTrigger-值为true
                           </Popover.Header>
                           <Popover.Footer justifyContent="flex-end">
@@ -876,7 +876,7 @@ const PopoverTest = () => {
                           w="56">
                           <Popover.Arrow />
                           <Popover.CloseButton />
-                          <Popover.Header>
+                          <Popover.Header p="10">
                             shouldOverlapWithTrigger-值为false
                           </Popover.Header>
                           <Popover.Footer justifyContent="flex-end">
@@ -917,7 +917,7 @@ const PopoverTest = () => {
                           w="56">
                           <Popover.Arrow />
                           <Popover.CloseButton />
-                          <Popover.Header>
+                          <Popover.Header p="10">
                             shouldOverlapWithTrigger-值为true
                           </Popover.Header>
                           <Popover.Footer justifyContent="flex-end">
@@ -959,7 +959,7 @@ const PopoverTest = () => {
                             w="56">
                             <Popover.Arrow />
                             <Popover.CloseButton />
-                            <Popover.Header>
+                            <Popover.Header p="10">
                               shouldOverlapWithTrigger-值为true
                             </Popover.Header>
                             <Popover.Footer justifyContent="flex-end">
