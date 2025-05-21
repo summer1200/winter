@@ -672,7 +672,7 @@ const PopoverTest = () => {
                         }}
                         isOpen={isOpen12}
                         onClose={() => setIsOpen12(!isOpen12)}>
-                        <Popover.Content>
+                        <Popover.Content w="56">
                           <Popover.Arrow />
                           <Popover.CloseButton
                             onPress={() => setIsOpen12(!isOpen12)}
@@ -716,7 +716,7 @@ const PopoverTest = () => {
                         }}
                         isOpen={isOpen13}
                         onClose={() => setIsOpen13(!isOpen13)}>
-                        <Popover.Content>
+                        <Popover.Content w="56">
                           <Popover.Arrow />
                           <Popover.CloseButton
                             onPress={() => setIsOpen13(!isOpen13)}
