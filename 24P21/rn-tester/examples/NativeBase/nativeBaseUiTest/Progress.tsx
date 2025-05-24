@@ -15,7 +15,7 @@ const ProgressTest = () => {
                 <View style={styles.subSection}>
                   <Center w="100%">
                     <Box w="90%" maxW="400">
-                      <Progress value={45} mx="4" />
+                      <Progress value={50} mx="4" />
                     </Box>
                   </Center>
                 </View>
