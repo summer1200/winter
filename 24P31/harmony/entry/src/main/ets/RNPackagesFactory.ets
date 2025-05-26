@@ -43,7 +43,7 @@ import {RNTingPackage} from '@react-native-oh-tpl/ting';
 import {MapsPackage} from '@react-native-oh-tpl/react-native-maps/ts';
 import { RNCImageCapInsetsPackage } from '@react-native-oh-tpl/react-native-image-capinsets-next/ts';
 import { WorkletsPackage } from "@react-native-oh-tpl/react-native-worklets-core/ts";
-import { ImageCropPickerPackage } from '@react-native-oh-tpl/react-native-image-crop-picker/ts';
+import { ImageCropPickerPackage } from '@react-native-ohos/react-native-image-crop-picker/ts';
 import { RNCVideoPackage } from '@react-native-oh-tpl/react-native-video/ts';
 import { RNThemeSwitchPackage } from "@react-native-oh-tpl/react-native-theme-switch-animation/ts";
 import {ZipArchivePackage} from '@react-native-oh-tpl/react-native-zip-archive/ts';

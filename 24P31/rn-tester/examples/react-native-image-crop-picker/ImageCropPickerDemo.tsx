@@ -562,6 +562,52 @@ export function ImageCropPickerDemo() {
               }}
               assert={({ expect, state }) => { expect(state).to.be.true }}
             />
+            <TestCase
+              itShould="openPicker compressImageQuality"
+              initialState={undefined as any}
+              arrange={({ setState }) => {
+                return (
+                  <View style={styles.viewBos}>
+                    <Button
+                      title="compressImageQuality 0.1"
+                      onPress={() => {
+                        if (!image?.uri) return;
+                        ImagePicker.openPicker({
+                          compressImageQuality: 0.1
+                        }).then(image => {
+                          setImage({ ...image, uri: image.path })
+                          setState(true)
+                        });
+                      }}
+                    />
+                  </View>
+                );
+              }}
+              assert={({ expect, state }) => { expect(state).to.be.true }}
+            />
+            <TestCase
+              itShould="openPicker compressImageQuality 2"
+              initialState={undefined as any}
+              arrange={({ setState }) => {
+                return (
+                  <View style={styles.viewBos}>
+                    <Button
+                      title="compressImageQuality 0.8"
+                      onPress={() => {
+                        if (!image?.uri) return;
+                        ImagePicker.openCropper({
+                          compressImageQuality: 0.8
+                        }).then(image => {
+                          setImage({ ...image, uri: image.path })
+                          setState(true)
+                        });
+                      }}
+                    />
+                  </View>
+                );
+              }}
+              assert={({ expect, state }) => { expect(state).to.be.true }}
+            />
           </TestSuite>
 
           <TestSuite name="openCropper">

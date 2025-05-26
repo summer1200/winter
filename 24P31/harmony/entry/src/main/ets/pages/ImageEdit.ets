@@ -1,4 +1,4 @@
-import { ImageEditInfo } from '@react-native-oh-tpl/react-native-image-crop-picker';
+import { ImageEditInfo } from '@react-native-ohos/react-native-image-crop-picker';
 @Entry
 @Component
 struct ImageEdit {
