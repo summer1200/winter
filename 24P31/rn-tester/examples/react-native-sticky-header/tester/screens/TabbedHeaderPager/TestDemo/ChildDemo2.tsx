@@ -127,6 +127,27 @@ const TabbedHeaderPagerDemoChild2: React.FC = () => {
     setCallbackInfo(newInfo);
   };
 
+  const testMomentumScrollBegin = () => {
+      'worklet';
+      console.log('TabbedHeaderPager-worklet:onMomentumScrollBegin回调已执行');
+    };
+    const testMomentumScrollEnd = () => {
+      'worklet';
+      console.log('TabbedHeaderPager-worklet:onMomentumScrollEnd回调已执行');
+    };
+    const onScroll = () => {
+      'worklet';
+      console.log('TabbedHeaderPager-worklet:onScroll回调已执行');
+    };
+    const onScrollBeginDrag = () => {
+      'worklet';
+      console.log('TabbedHeaderPager-worklet:onScrollBeginDrag回调已执行');
+    };
+    const onScrollEndDrag = () => {
+      'worklet';
+      console.log('TabbedHeaderPager-worklet:onScrollEndDrag回调已执行');
+    };
+
   return (
     <>
       <StatusBar
@@ -147,6 +168,11 @@ const TabbedHeaderPagerDemoChild2: React.FC = () => {
         onChangeTab={handleChangeTab}
         onTabsLayout={onTabsLayout}
         onTopReached={onTopReached}
+        onMomentumScrollBegin={testMomentumScrollBegin}
+        onMomentumScrollEnd={testMomentumScrollEnd}
+        onScroll={onScroll}
+        onScrollBeginDrag={onScrollBeginDrag}
+        onScrollEndDrag={onScrollEndDrag}
         logoContainerStyle={styles.logoContainer}
         enableSafeAreaTopInset={false}
         title={"Mornin' Mark! \nReady for a quiz?"}
