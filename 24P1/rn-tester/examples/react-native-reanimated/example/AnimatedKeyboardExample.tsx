@@ -42,10 +42,10 @@ export default function AnimatedKeyboardExample() {
         animatedStyles,
         { backgroundColor: colorScheme === 'light' ? '#fff' : '#000' },
       ]}>
-       <Animated.View style={[styles.box_a, animatedStylesOffset]} />
       <View style={styles.box}>
         <TextInput placeholder="Text Input" />
       </View>
+	   <Animated.View style={[styles.box_a, animatedStylesOffset]} />
     </Animated.View>
   );
 }
@@ -53,7 +53,7 @@ export default function AnimatedKeyboardExample() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'bottom',
     borderWidth: 5,
     borderColor: '#782aeb',
     borderRadius: 2,

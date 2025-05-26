@@ -51,7 +51,7 @@ export function NavigationContainer({
                 },
                 registeredPageNames,
             }}>
-            <View style={{ width: '100%', height: '100%', flexDirection: 'column', paddingBottom: 50 }}>
+            <View style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
                 <Page name="INDEX">
                     <IndexPage />
                 </Page>
@@ -75,7 +75,7 @@ export function Page({ name, children }: { name: string; children: any }) {
     }, [name]);
 
     return name === currentPageName ? (
-        <View style={{ width: '100%', height: '100%' }}>
+        <View style={{ width: '100%', height: 1100 }}>
             {name !== 'INDEX' && (
                 <View style={{ backgroundColor: PALETTE.REACT_CYAN_DARK }}>
                     <TouchableOpacity
