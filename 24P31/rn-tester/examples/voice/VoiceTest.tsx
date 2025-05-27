@@ -107,7 +107,7 @@ class VoiceTest extends Component<Props, State> {
     });
 
     try {
-      await Voice.start('zh-CN').then((res)=>console.log(res));
+      await Voice.start('zh-CN').then((res)=>console.log('start-succes:'+res));
     } catch (e) {
       console.error(e);
     }
@@ -115,7 +115,7 @@ class VoiceTest extends Component<Props, State> {
 
   _stopRecognizing = async () => {
     try {
-      await Voice.stop().then((res)=>console.log(res));
+      await Voice.stop().then((res)=>console.log('stop-succes:'+res));
     } catch (e) {
       console.error(e);
     }
@@ -124,7 +124,7 @@ class VoiceTest extends Component<Props, State> {
   _cancelRecognizing = async (setCancelState: any) => {
     try {
       setCancelState(true);
-      await Voice.cancel().then((res)=>console.log(res));
+      await Voice.cancel().then((res)=>console.log('cancel-succes:'+res));
     } catch (e) {
       console.error(e);
     }
@@ -133,7 +133,7 @@ class VoiceTest extends Component<Props, State> {
   _destroyRecognizer = async (setDestroyState: any) => {
     try {
       setDestroyState(true);
-      await Voice.destroy().then((res)=>(console.log(res)));
+      await Voice.destroy().then((res)=>(console.log('destroy-succes:'+res)));
       Voice.removeAllListeners()
     } catch (e) {
       console.error(e);
