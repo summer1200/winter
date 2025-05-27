@@ -87,7 +87,6 @@ export const ShareToTimeline = () => {
 
 
   return (
-    <Tester style={{ flex: 1 }}>
       <ScrollView>
         <TestSuite name="注册应用">
           <TestCase itShould="Click the button to register the app, and true will pop up when successful.">
@@ -124,7 +123,6 @@ Click the button to pull up the WeChat moments and share a resource image">
         </TestSuite>
         <View style={{ height: 150 }} />
       </ScrollView>
-    </Tester>
   );
 };
 
