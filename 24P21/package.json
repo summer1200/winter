@@ -137,7 +137,7 @@
     "react-native-marquee-ab": "^1.2.6",
     "react-native-material-design-styles": "^0.2.7",
     "react-native-offline": "^6.0.2",
-    "react-native-paper": "^5.12.3",
+    "react-native-paper": "5.12.3",
     "react-native-qrcode-svg": "^6.2.0",
     "react-native-ratings": "^8.1.0",
     "react-native-reanimated": "^3.6.0",
