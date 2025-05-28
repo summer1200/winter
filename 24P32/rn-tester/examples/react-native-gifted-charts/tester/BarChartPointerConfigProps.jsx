@@ -44,10 +44,10 @@ export default function () {
 
   const pointerConfigProps = [
     ...commonPointerProps,
-    { pointerConfig: { pointerEvents: 'box-none',barTouchable: true},},
-    { pointerConfig: { pointerEvents: 'none' ,barTouchable: true} },
-    { pointerConfig: { pointerEvents: 'box-only' ,barTouchable: true} },
-    { pointerConfig: { pointerEvents: 'auto' ,barTouchable: true} },
+    { pointerConfig: { pointerEvents: 'box-none', barTouchable: true }, },
+    { pointerConfig: { pointerEvents: 'none', barTouchable: true } },
+    { pointerConfig: { pointerEvents: 'box-only', barTouchable: true } },
+    { pointerConfig: { pointerEvents: 'auto', barTouchable: true } },
     { pointerConfig: { barTouchable: true } },
     { pointerConfig: { barTouchable: false } }
   ]
@@ -65,7 +65,7 @@ export default function () {
             return (
               <TestCase key={JSON.stringify(item)} itShould={JSON.stringify(item)} tags={['C_API']}>
                 <Text>{item?.pointerConfig.activatePointersOnLongPress ? '长按并滑动' : '请点击'}条形图，观察效果</Text>
-                <BarChart data={data}  {...item} onPress={()=>{item.pointerConfig.pointerEvents || item.pointerConfig.barTouchable?console.log(item):'';}}></BarChart>
+                <BarChart data={data}  {...item} onPress={() => { item.pointerConfig.pointerEvents || item.pointerConfig.barTouchable ? console.log(item) : ''; }}></BarChart>
               </TestCase>
             )
           })
@@ -83,8 +83,8 @@ export default function () {
           <BarChart data={data} {...{
             pointerConfig: {
               pointerComponent: (items) => {
-                return (
-                  <Text style={{ width: 30, height: 15, backgroundColor: '#000000', color: '#ffffff', borderRadius: 5 }}>pointerComponent</Text>
+                return (<View>
+                  <Text style={{ width: 30, height: 15, backgroundColor: '#000000', color: '#ffffff', borderRadius: 5 }}>pointerComponent</Text></View>
                 )
               }
             }
@@ -111,13 +111,13 @@ export default function () {
               shiftPointerLabelX: 10,
               pointerLabelComponent: (items) => {
                 return (
-                  <Text style={{
+                  <View><Text style={{
                     backgroundColor: 'black',
                     color: 'white',
                     fontSize: 14,
                     marginBottom: 6,
                     textAlign: 'center',
-                  }}>{items[0].value}</Text>
+                  }}>{items[0].value}</Text></View>
                 )
               }
             }
@@ -152,14 +152,14 @@ export default function () {
               pointerLabelHeight: 30,
               autoAdjustPointerLabelPosition: true,
               pointerLabelComponent: (items) => {
-                return (
+                return (<View>
                   <Text style={{
                     backgroundColor: 'black',
                     color: 'white',
                     fontSize: 14,
                     marginBottom: 6,
                     textAlign: 'center',
-                  }}>{items[0].value}</Text>
+                  }}>{items[0].value}</Text></View>
                 )
               }
             }
@@ -194,20 +194,20 @@ export default function () {
               pointerLabelHeight: 30,
               autoAdjustPointerLabelPosition: false,
               pointerLabelComponent: (items) => {
-                return (
+                return (<View>
                   <Text style={{
                     backgroundColor: 'black',
                     color: 'white',
                     fontSize: 14,
                     marginBottom: 6,
                     textAlign: 'center',
-                  }}>{items[0].value}</Text>
+                  }}>{items[0].value}</Text></View>
                 )
               }
             }
           }}></BarChart>
         </TestCase>
-        <View style={{height:100}}></View>
+        <View style={{ height: 100 }}></View>
       </ScrollView>
     </Tester >
 
