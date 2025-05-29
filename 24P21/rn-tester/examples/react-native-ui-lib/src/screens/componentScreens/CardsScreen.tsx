@@ -105,7 +105,7 @@ export default class CardsScreen extends Component<
         borderRadius={borderRadius}
         bg-$backgroundElevated
         activeOpacity={1}
-        activeScale={isImageOnLeft ? 0.96 : 1.04}>
+        >
         {isImageOnLeft && (
           <Card.Section
             imageSource={cardImage}
@@ -146,7 +146,7 @@ export default class CardsScreen extends Component<
         height={160}
         onPress={() => {}}
         activeOpacity={1}
-        activeScale={0.96}>
+        >
         <Card.Section
           bg-$backgroundDangerHeavy
           padding-20
@@ -187,7 +187,7 @@ export default class CardsScreen extends Component<
         marginV-10
         onPress={() => {}}
         activeOpacity={1}
-        activeScale={0.96}>
+        >
         {image}
         <Card.Section
           bg-$backgroundElevated
