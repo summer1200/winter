@@ -63,7 +63,7 @@ export default function (props) {
           valueAccessor={({ item }) => item.amount}
           data={data}
           spacing={0}
-          outerRadius={'95%'}
+          outerRadius={'85%'}
           sort={(a, b) => b.amount - a.amount}
         >
           <Labels />
@@ -72,7 +72,7 @@ export default function (props) {
           valueAccessor={({ item }) => item.amount}
           data={data}
           spacing={0}
-          outerRadius={'95%'}
+          outerRadius={'85%'}
         >
           <Labels />
         </PieChart>
