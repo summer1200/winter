@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
-import { View, ScrollView, Button } from 'react-native';
+import { View, ScrollView, Button, StyleSheet, TextInput } from 'react-native';
 import { BarChart } from 'react-native-gifted-charts';
 import { TestCase, Tester } from "@rnoh/testerino";
+import { useState } from 'react'
 
 const BarChartTest = () => {
     const scrollRef = useRef(null);
@@ -81,8 +82,32 @@ const BarChartTest = () => {
     },
   ]
 
+  const [selectedIndex, setSelectedIndex] = useState(null)
+  const [searchValue, setSearchValue] = useState('')
+  const [layoutList, setLayoutList] = useState(barChartConfig)
+
+  const handleSearch = (value) => {
+    const index = barChartConfig.findIndex(item => JSON.stringify(item).includes(value))
+    setSelectedIndex(null)
+    if(index !== -1) {
+      setLayoutList(barChartConfig.filter(item => JSON.stringify(item).includes(value)))
+    } else {
+      alert('未找到匹配的图表')
+      setLayoutList(barChartConfig)
+    }
+  }
+
   return (
     <Tester style={{ paddingBottom: 30 }}>
+      <View style={styles.serachContainer}>
+        <TextInput 
+          style={styles.searchInput}
+          placeholder='筛选图表属性'
+          value={searchValue}
+          onChangeText={setSearchValue}
+          onSubmitEditing={() => handleSearch(searchValue)}
+        />
+      </View>
       <ScrollView>
         <TestCase itShould='test 
             referenceLine2Position 
@@ -289,10 +314,13 @@ const BarChartTest = () => {
           </View>
         </TestCase>
         {
-          barChartConfig.map((item, index) => {
+          layoutList.map((item, index) => {
             return (
               <TestCase itShould={JSON.stringify(item)} key={JSON.stringify(item)} tags={['C_API']}>
-                <BarChart data={barData}  {...item}></BarChart>
+                {selectedIndex === index?
+                  <BarChart data={barData}  {...item}></BarChart>
+                  : (<Button title='点击显示图表' onPress={() => setSelectedIndex(index)} />)
+                }
               </TestCase>
             )
           })
@@ -301,5 +329,19 @@ const BarChartTest = () => {
     </Tester>
   );
 };
+
+const styles = StyleSheet.create({
+  serachContainer: {
+    padding: 10,
+    backgroundColor: '#f5f5f5'
+  },
+  searchInput: {
+    height: 40,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingHorizontal: 10
+  }
+})
 
 export default BarChartTest;

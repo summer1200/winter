@@ -1,7 +1,8 @@
-import { ScrollView, Text ,View} from "react-native";
+import { ScrollView, Text ,View, StyleSheet, TextInput, Button} from "react-native";
 import { BarChart } from "react-native-gifted-charts";
 import { Tester, TestCase } from "@rnoh/testerino";
 import { Pattern, Rect } from "react-native-svg";
+import { useState } from 'react'
 
 const MyPattern = () => {
   return (
@@ -76,16 +77,44 @@ export default function () {
     { barMarginBottom: 5 }, { barMarginBottom: 10 },
     { minHeight: 100 }, { minHeight: 200 },
   ]
+
+  const [selectedIndex, setSelectedIndex] = useState(null)
+  const [searchValue, setSearchValue] = useState('')
+  const [layoutList, setLayoutList] = useState(barChartProps)
+
+  const handleSearch = (value) => {
+    const index = barChartProps.findIndex(item => JSON.stringify(item).includes(value))
+    setSelectedIndex(null)
+    if(index !== -1) {
+      setLayoutList(barChartProps.filter(item => JSON.stringify(item).includes(value)))
+    } else {
+      alert('未找到匹配的图表')
+      setLayoutList(barChartProps)
+    }
+  }
+
   return (
     <Tester>
+      <View style={styles.serachContainer}>
+        <TextInput 
+          style={styles.searchInput}
+          placeholder='筛选图表属性'
+          value={searchValue}
+          onChangeText={setSearchValue}
+          onSubmitEditing={() => handleSearch(searchValue)}
+        />
+      </View>
       <ScrollView>
         {
-          barChartProps.map((item, index) => {
+          layoutList.map((item, index) => {
             return (<TestCase itShould={JSON.stringify(item)} key={JSON.stringify(item)} tags={['C_API']}>
               {item.focusBarOnPress ? <Text>请点击条形图子项，观察效果为focusedBarConfig配置信息</Text> : null}
               {item.activeOpacity ? <Text>请点击条形图子项，观察透明度变化</Text> : null}
               {item.disablePress ? <Text>值为true,取消按钮事件，条形图子项不可点击</Text> : null}
-              <BarChart data={(item.mostNegativeValue || item.negativeStepValue || item.negativeStepHeight) ? data1 : data}  {...item}></BarChart>
+              {selectedIndex === index?
+                <BarChart data={(item.mostNegativeValue || item.negativeStepValue || item.negativeStepHeight) ? data1 : data}  {...item}></BarChart>
+                : (<Button title='点击显示图表' onPress={() => setSelectedIndex(index)} />)
+              }
             </TestCase>)
           })
         }
@@ -117,3 +146,17 @@ export default function () {
     </Tester >
   )
 }
+
+const styles = StyleSheet.create({
+  serachContainer: {
+    padding: 10,
+    backgroundColor: '#f5f5f5'
+  },
+  searchInput: {
+    height: 40,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingHorizontal: 10
+  }
+})

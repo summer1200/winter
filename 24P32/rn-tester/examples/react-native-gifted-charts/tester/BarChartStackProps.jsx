@@ -1,4 +1,4 @@
-import { Button, ScrollView, Easing, Text, View } from "react-native";
+import { Button, ScrollView, Easing, Text, View, StyleSheet, TextInput } from "react-native";
 import { BarChart } from "react-native-gifted-charts";
 import { Tester, TestCase } from "@rnoh/testerino";
 import { G, Circle, Pattern, Rect } from "react-native-svg";
@@ -134,13 +134,41 @@ export default function () {
       autoShiftLabelsForNegativeStacks: false, stackData: stackDatas,
     },
   ]
+
+  const [selectedIndex, setSelectedIndex] = useState(null)
+  const [searchValue, setSearchValue] = useState('')
+  const [layoutList, setLayoutList] = useState(stackBarChartProps)
+
+  const handleSearch = (value) => {
+    const index = stackBarChartProps.findIndex(item => JSON.stringify(item).includes(value))
+    setSelectedIndex(null)
+    if(index !== -1) {
+      setLayoutList(stackBarChartProps.filter(item => JSON.stringify(item).includes(value)))
+    } else {
+      alert('未找到匹配的图表')
+      setLayoutList(stackBarChartProps)
+    }
+  }
+
   return (
     <Tester>
+      <View style={styles.serachContainer}>
+        <TextInput 
+          style={styles.searchInput}
+          placeholder='筛选图表属性'
+          value={searchValue}
+          onChangeText={setSearchValue}
+          onSubmitEditing={() => handleSearch(searchValue)}
+        />
+      </View>
       <ScrollView>
         {
-          stackBarChartProps.map((item, index) => {
+          layoutList.map((item, index) => {
             return (<TestCase itShould={JSON.stringify(item)} key={JSON.stringify(item)} tags={['C_API']}>
-              <BarChart  {...item}></BarChart>
+              {selectedIndex === index?
+                <BarChart {...item}></BarChart>
+                : (<Button title='点击显示图表' onPress={() => setSelectedIndex(index)} />)
+              }
             </TestCase>)
           })
         }
@@ -150,3 +178,17 @@ export default function () {
 
   )
 }
+
+const styles = StyleSheet.create({
+  serachContainer: {
+    padding: 10,
+    backgroundColor: '#f5f5f5'
+  },
+  searchInput: {
+    height: 40,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingHorizontal: 10
+  }
+})
