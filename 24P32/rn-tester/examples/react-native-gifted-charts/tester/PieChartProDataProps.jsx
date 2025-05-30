@@ -1,6 +1,7 @@
 import { PieChartPro } from "react-native-gifted-charts";
 import { TestCase, Tester } from "@rnoh/testerino";
-import { ScrollView ,View} from "react-native";
+import { ScrollView ,View, StyleSheet, TextInput, Button} from "react-native";
+import { useState } from 'react';
 
 export default function () {
 
@@ -167,15 +168,41 @@ export default function () {
     },
   ]
 
+  const [selectedIndex, setSelectedIndex] = useState(null)
+  const [searchValue, setSearchValue] = useState('')
+  const [layoutList, setLayoutList] = useState(pieChartProDataPro)
+
+  const handleSearch = (value) => {
+    const index = pieChartProDataPro.findIndex(item => JSON.stringify(item).includes(value))
+    setSelectedIndex(null)
+    if(index !== -1) {
+      setLayoutList(pieChartProDataPro.filter(item => JSON.stringify(item).includes(value)))
+    } else {
+      alert('未找到匹配的图表')
+      setLayoutList(pieChartProDataPro)
+    }
+  }
+
   return (
     <Tester>
-
+      <View style={styles.serachContainer}>
+        <TextInput 
+          style={styles.searchInput}
+          placeholder='筛选图表属性'
+          value={searchValue}
+          onChangeText={setSearchValue}
+          onSubmitEditing={() => handleSearch(searchValue)}
+        />
+      </View>
       <ScrollView >
         {
-          pieChartProDataPro.map((item, index) => {
+          layoutList.map((item, index) => {
             return (
               <TestCase itShould={JSON.stringify(item)} key={index + '_' + JSON.stringify(item)} tags={['C_API']}>
-                <PieChartPro data={pieData} {...item}></PieChartPro>
+                {selectedIndex === index?
+                  <PieChartPro data={pieData} {...item}></PieChartPro>
+                  : (<Button title='点击显示图表' onPress={() => setSelectedIndex(index)} />)
+                }
               </TestCase>
             )
           })
@@ -185,3 +212,17 @@ export default function () {
     </Tester>
   )
 }
+
+const styles = StyleSheet.create({
+  serachContainer: {
+    padding: 10,
+    backgroundColor: '#f5f5f5'
+  },
+  searchInput: {
+    height: 40,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingHorizontal: 10
+  }
+})
