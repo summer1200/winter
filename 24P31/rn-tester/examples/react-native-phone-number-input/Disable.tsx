@@ -7,7 +7,7 @@ export const Disable = () => {
   const [disabled1, setDisabled1] = useState(false);
   return (
     <Tester>
-      <TestSuite name="disable(禁用国家选择器)">
+      <TestSuite name="disable(禁用国家/地区选择器)">
         <TestCase tags={['C_API']} itShould="disable:true">
           <PhoneInput disabled={disabled1} />
           <Button
