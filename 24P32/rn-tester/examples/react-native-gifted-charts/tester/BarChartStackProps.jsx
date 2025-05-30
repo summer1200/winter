@@ -2,6 +2,7 @@ import { Button, ScrollView, Easing, Text, View, StyleSheet, TextInput } from "r
 import { BarChart } from "react-native-gifted-charts";
 import { Tester, TestCase } from "@rnoh/testerino";
 import { G, Circle, Pattern, Rect } from "react-native-svg";
+import { useState } from 'react'
 
 export default function () {
 

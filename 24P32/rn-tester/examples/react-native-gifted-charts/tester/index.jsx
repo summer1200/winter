@@ -15,13 +15,16 @@ import BarChartPropsFunction from './BarChartPropsFunction';
 import BarChartPropsTooltip from './BarChartPropsTooltip';
 import BarChartStackProps from './BarChartStackProps';
 import BarChartAxesProps from './BarChartAxesProps';
+import BarChartAxesProps2 from './BarChartAxesProps2';
 import BarChartPointerConfigProps from './BarChartPointerConfigProps';
 import BarChartTest from './BarChartTest';
 
 import LineChartDataItem from './LineChartDataItem';
 import LineChartProps from './LineChartProps';
+import LineChartProps2 from './LineChartProps2';
 import LineChartPropsScrollToEnd from './LineChartPropsScrollToEnd';
 import LineChartAxesProps from './LineChartAxesProps';
+import LineChartAxesProps2 from './LineChartAxesProps2';
 import LineChartArrowProps from './LineChartArrowProps';
 import LineChartFocusProps from './LineChartFocusProps';
 import LineChartAreaChartProps from './LineChartAreaChartProps';
@@ -37,6 +40,7 @@ import PieChartProDataProps from './PieChartProDataProps';
 import PieChartProProps from './PieChartProProps';
 
 import PopulationPyramid from "./PopulationPyramid";
+import PopulationPyramid2 from "./PopulationPyramid2";
 import PopulationPyramidYAxis from './PopulationPyramidYAxis';
 import PopulationPyramidXAxis from './PopulationPyramidXAxis';
 import PopulationPyramidBarLabel from './PopulationPyramidBarLabel';
@@ -60,13 +64,16 @@ export default {
   BarChartPropsTooltip,
   BarChartStackProps,
   BarChartAxesProps,
+  BarChartAxesProps2,
   BarChartPointerConfigProps,
   BarChartTest,
 
   LineChartDataItem,
   LineChartProps,
+  LineChartProps2,
   LineChartPropsScrollToEnd,
   LineChartAxesProps,
+  LineChartAxesProps2,
   LineChartArrowProps,
   LineChartFocusProps,
   LineChartAreaChartProps,
@@ -81,6 +88,7 @@ export default {
   PieChartProProps,
 
   PopulationPyramid,
+  PopulationPyramid2,
   PopulationPyramidYAxis,
   PopulationPyramidXAxis,
   PopulationPyramidBarLabel,

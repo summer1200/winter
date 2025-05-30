@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, ScrollView, Text, View } from 'react-native';
+import { Button, ScrollView, Text, View, StyleSheet, TextInput } from 'react-native';
 import { Path } from 'react-native-svg';
 import { PieChart } from 'react-native-gifted-charts';
 import { TestCase, Tester } from "@rnoh/testerino";
@@ -52,14 +52,42 @@ export default function () {
     { paddingVertical: 100, labelsPosition: 'onBorder', backgroundColor: 'red', textBackgroundRadius: 10, showValuesAsLabels: true, showText: true },
     { paddingVertical: 400, labelsPosition: 'onBorder', backgroundColor: 'red', textBackgroundRadius: 30, showValuesAsLabels: true, showText: true },
   ]
+
+  const [selectedIndex, setSelectedIndex] = useState(null)
+  const [searchValue, setSearchValue] = useState('')
+  const [layoutList, setLayoutList] = useState(pieChartProps)
+
+  const handleSearch = (value) => {
+    const index = pieChartProps.findIndex(item => JSON.stringify(item).includes(value))
+    setSelectedIndex(null)
+    if(index !== -1) {
+      setLayoutList(pieChartProps.filter(item => JSON.stringify(item).includes(value)))
+    } else {
+      alert('未找到匹配的图表')
+      setLayoutList(pieChartProps)
+    }
+  }
+
   return (
     <Tester>
+      <View style={styles.serachContainer}>
+        <TextInput 
+          style={styles.searchInput}
+          placeholder='筛选图表属性'
+          value={searchValue}
+          onChangeText={setSearchValue}
+          onSubmitEditing={() => handleSearch(searchValue)}
+        />
+      </View>
       <ScrollView >
         {
-          pieChartProps.map(item => {
+          layoutList.map((item,index) => {
             return (
               <TestCase key={JSON.stringify(item)} itShould={JSON.stringify(item)} tags={['C_API']}>
-                <PieChart data={pieData} {...item}></PieChart>
+                {selectedIndex === index?
+                  <PieChart data={pieData} {...item}></PieChart>
+                  : (<Button title='点击显示图表' onPress={() => setSelectedIndex(index)} />)
+                }
               </TestCase>
             )
           })
@@ -125,3 +153,17 @@ export default function () {
     </Tester>
   )
 }
+
+const styles = StyleSheet.create({
+  serachContainer: {
+    padding: 10,
+    backgroundColor: '#f5f5f5'
+  },
+  searchInput: {
+    height: 40,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingHorizontal: 10
+  }
+})

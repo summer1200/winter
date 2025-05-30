@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { PieChartPro } from "react-native-gifted-charts";
 import { TestCase, Tester } from "@rnoh/testerino";
-import { Button, ScrollView, View, useAnimatedValue } from "react-native";
+import { Button, ScrollView, View, useAnimatedValue, StyleSheet, TextInput } from "react-native";
 
 export default function () {
 
@@ -36,8 +36,33 @@ export default function () {
     setIsAnimated(false)
     setAnimationDuration(500)
   }
+
+  const [selectedIndex, setSelectedIndex] = useState(null)
+  const [searchValue, setSearchValue] = useState('')
+  const [layoutList, setLayoutList] = useState(pieChartProProps)
+
+  const handleSearch = (value) => {
+    const index = pieChartProProps.findIndex(item => JSON.stringify(item).includes(value))
+    setSelectedIndex(null)
+    if(index !== -1) {
+      setLayoutList(pieChartProProps.filter(item => JSON.stringify(item).includes(value)))
+    } else {
+      alert('未找到匹配的图表')
+      setLayoutList(pieChartProProps)
+    }
+  }
+
   return (
     <Tester>
+      <View style={styles.serachContainer}>
+        <TextInput 
+          style={styles.searchInput}
+          placeholder='筛选图表属性'
+          value={searchValue}
+          onChangeText={setSearchValue}
+          onSubmitEditing={() => handleSearch(searchValue)}
+        />
+      </View>
       <ScrollView>
         <TestCase itShould={'isAnimated,animationDuration'} tags={['C_API']}>
           <View style={{ flex: 1, gap: 10 }}>
@@ -84,10 +109,13 @@ export default function () {
           ></PieChartPro> : null}</View>
         </TestCase>
         {
-          pieChartProProps.map((item, index) => {
+          layoutList.map((item, index) => {
             return (
               <TestCase itShould={JSON.stringify(item)} key={index + '_' + JSON.stringify(item)} tags={['C_API']}>
-                <PieChartPro data={pieData} {...item}></PieChartPro>
+                {selectedIndex === index?
+                  <PieChartPro data={pieData} {...item}></PieChartPro>
+                  : (<Button title='点击显示图表' onPress={() => setSelectedIndex(index)} />)
+                }
               </TestCase>
             )
           })
@@ -97,3 +125,17 @@ export default function () {
     </Tester>
   )
 }
+
+const styles = StyleSheet.create({
+  serachContainer: {
+    padding: 10,
+    backgroundColor: '#f5f5f5'
+  },
+  searchInput: {
+    height: 40,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingHorizontal: 10
+  }
+})

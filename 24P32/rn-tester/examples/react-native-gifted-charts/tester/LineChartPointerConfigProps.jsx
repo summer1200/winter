@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Button, ScrollView, Text, View } from 'react-native';
+import { Button, ScrollView, Text, View, StyleSheet, TextInput } from 'react-native';
 import { Path, Stop, LinearGradient } from 'react-native-svg';
 import { LineChart } from 'react-native-gifted-charts';
 import { CurveType } from 'gifted-charts-core'
@@ -68,15 +68,42 @@ export default function () {
     },
   ]
 
+  const [selectedIndex, setSelectedIndex] = useState(null)
+  const [searchValue, setSearchValue] = useState('')
+  const [layoutList, setLayoutList] = useState(pointerConfigProps)
+
+  const handleSearch = (value) => {
+    const index = pointerConfigProps.findIndex(item => JSON.stringify(item).includes(value))
+    setSelectedIndex(null)
+    if(index !== -1) {
+      setLayoutList(pointerConfigProps.filter(item => JSON.stringify(item).includes(value)))
+    } else {
+      alert('未找到匹配的图表')
+      setLayoutList(pointerConfigProps)
+    }
+  }
+
   return (
     <Tester>
+      <View style={styles.serachContainer}>
+        <TextInput 
+          style={styles.searchInput}
+          placeholder='筛选图表属性'
+          value={searchValue}
+          onChangeText={setSearchValue}
+          onSubmitEditing={() => handleSearch(searchValue)}
+        />
+      </View>
       <ScrollView>
         {
-          pointerConfigProps.map(item => {
+          layoutList.map((item, index) => {
             return (
               <TestCase key={JSON.stringify(item)} itShould={JSON.stringify(item)} tags={['C_API']}>
                 <Text>请点击并滑动条形图数据点，观察效果</Text>
-                <LineChart scrollRef={scrollref} data={lineData} {...item}></LineChart>
+                {selectedIndex === index?
+                  <LineChart scrollRef={scrollref} data={lineData} {...item}></LineChart>
+                  : (<Button title='点击显示图表' onPress={() => setSelectedIndex(index)} />)
+                }
               </TestCase>
             )
           })
@@ -215,3 +242,17 @@ export default function () {
     </Tester>
   )
 }
+
+const styles = StyleSheet.create({
+  serachContainer: {
+    padding: 10,
+    backgroundColor: '#f5f5f5'
+  },
+  searchInput: {
+    height: 40,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingHorizontal: 10
+  }
+})

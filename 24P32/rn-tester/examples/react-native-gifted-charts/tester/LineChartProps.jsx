@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Button, ScrollView, Text, View } from 'react-native';
+import { Button, ScrollView, Text, View, StyleSheet, TextInput } from 'react-native';
 import { Path, Stop, LinearGradient } from 'react-native-svg';
 import { LineChart } from 'react-native-gifted-charts';
 import { CurveType } from 'gifted-charts-core'
@@ -316,180 +316,64 @@ export default function () {
       data5: [{ value: 10 }, { value: 20 }, { value: 30 }, { value: 40 }],
     },
   ]
+
+  const [selectedIndex, setSelectedIndex] = useState(null)
+  const [searchValue, setSearchValue] = useState('')
+  const [layoutList, setLayoutList] = useState(LineChartProps)
+
+  const handleSearch = (value) => {
+    const index = LineChartProps.findIndex(item => JSON.stringify(item).includes(value))
+    setSelectedIndex(null)
+    if(index !== -1) {
+      setLayoutList(LineChartProps.filter(item => JSON.stringify(item).includes(value)))
+    } else {
+      alert('未找到匹配的图表')
+      setLayoutList(LineChartProps)
+    }
+  }
+
   return (
     <Tester>
+      <View style={styles.serachContainer}>
+        <TextInput 
+          style={styles.searchInput}
+          placeholder='筛选图表属性'
+          value={searchValue}
+          onChangeText={setSearchValue}
+          onSubmitEditing={() => handleSearch(searchValue)}
+        />
+      </View>
       <ScrollView>
         {
-          LineChartProps.map(item => {
+          layoutList.slice(0, 50).map((item,index) => {
             return (
               <TestCase key={JSON.stringify(item)} itShould={JSON.stringify(item)} tags={['C_API']}>
                 {item.disableScroll ? <Text>disableScroll:true时禁止左右图表滑动</Text> : null}
                 {item.focusEnabled ? <Text>请点击图形上显示的数据点，观察效果</Text> : null}
-                <LineChart scrollRef={scrollref} data={lineData} {...item}></LineChart>
+                {selectedIndex === index?
+                  <LineChart scrollRef={scrollref} data={lineData} {...item}></LineChart>
+                  : (<Button title='点击显示图表' onPress={() => setSelectedIndex(index)} />)
+                }
               </TestCase>
             )
           })
         }
-
-        <TestCase itShould='{overflowTop:0}'>
-          <LineChart scrollRef={scrollref} data={lineData}
-            showVerticalLines
-            verticalLinesColor={'white'}
-            overflowTop={0}
-            noOfSections={5}
-            pointerConfig={{
-              initialPointerIndex: 0,
-              stripBehindBars: false,
-              pointerStripHeight: 207,
-              pointerLabelComponent: items => {
-                return (
-                  <View
-                    style={{
-                      width: 36,
-                      padding: 6,
-                      borderWidth: 1,
-                      borderRadius: 8,
-                      backgroundColor: '#eee',
-                    }}>
-                    <Text>{items[0].value}</Text>
-                  </View>
-                );
-              },
-            }}></LineChart>
-        </TestCase>
-        <TestCase itShould='{overflowTop:20}'>
-          <LineChart scrollRef={scrollref} data={lineData}
-            showVerticalLines
-            verticalLinesColor={'white'}
-            overflowTop={20}
-            noOfSections={5}
-            pointerConfig={{
-              initialPointerIndex: 0,
-              stripBehindBars: false,
-              pointerStripHeight: 207,
-              pointerLabelComponent: items => {
-                return (
-                  <View
-                    style={{
-                      width: 36,
-                      padding: 6,
-                      borderWidth: 1,
-                      borderRadius: 8,
-                      backgroundColor: '#eee',
-                    }}>
-                    <Text>{items[0].value}</Text>
-                  </View>
-                );
-              },
-            }}></LineChart>
-        </TestCase>
-
-        <TestCase itShould="{focusEnabled: true,delayBeforeUnFocus: 500,
-              onFocus: (item, index) => { 
-                setPressText('onFocus被触发');
-               },
-            }">
-          <Text>请点击图形上显示的数据点触发onFocus，{pressText}</Text>
-          <LineChart scrollRef={scrollref} data={lineData} {...{
-            focusEnabled: true,
-            delayBeforeUnFocus: 500,
-            onFocus: (item, index) => {
-              setPressText('onFocus被触发');
-            },
-          }}></LineChart>
-        </TestCase>
-        <TestCase itShould="{focusEnabled: true,delayBeforeUnFocus: 3000,
-              onFocus: (item, index) => { 
-                setPressText('onFocus被触发');
-               },
-            }">
-          <Text>请点击图形上显示的数据点触发onFocus，{pressText}</Text>
-          <LineChart scrollRef={scrollref} data={lineData} {...{
-            focusEnabled: true,
-            delayBeforeUnFocus: 3000,
-            onFocus: (item, index) => {
-              setPressText('onFocus被触发');
-            },
-          }}></LineChart>
-        </TestCase>
-        {
-          <TestCase itShould="{
-            focusEnabled: true,
-            focusedCustomDataPoint: (item, index) => { return (<Text style={{ fontSize: 14, color: 'red', width: 20, height: 50 }}>{item.value}</Text>) },
-          }">
-            <Text>请点击图形上显示的数据点，观察效果</Text>
-            <LineChart scrollRef={scrollref} data={lineData} {...{
-              focusEnabled: true,
-              focusedCustomDataPoint: (item, index) => { return (<Text style={{ fontSize: 14, color: 'red', width: 20, height: 50 }}>{item.value}</Text>) },
-            }}></LineChart>
-          </TestCase>
-        }
-        {
-          <TestCase itShould="{
-            customDataPoint: (item, index) => { return (<Text>{item.value}</Text>) },
-            data: [
-              { value: 50, dataPointText: '50' },
-              { value: 80, dataPointText: '80' },
-              { value: 90, dataPointText: '90' },
-              { value: 70, dataPointText: '70' }]
-          }">
-
-            <LineChart scrollRef={scrollref} data={lineData} {...{
-              customDataPoint: (item, index) => { return (<Text>{item.value}</Text>) },
-              data: [
-                { value: 50, dataPointText: '50' },
-                { value: 80, dataPointText: '80' },
-                { value: 90, dataPointText: '90' },
-                { value: 70, dataPointText: '70' }]
-            }}></LineChart>
-
-          </TestCase>
-        }
-        <TestCase itShould="{
-              lineGradient: true,
-              lineGradientId: 'ggrd',
-              lineGradientComponent: () =>
-                <LinearGradient
-                  id='ggrd'
-                  x1='0'
-                  y1='0'
-                  x2={'0'}
-                  y2={'1'}
-                >
-                  <Stop
-                    offset='0'
-                    stopColor={'blue'}
-                  />
-                  <Stop
-                    offset='1'
-                    stopColor={'yellow'}
-                  />
-                </LinearGradient>
-            }" tags={['C_API']}>
-          <LineChart scrollRef={scrollref} data={lineData} {...{
-            lineGradient: true,
-            lineGradientId: 'ggrd',
-            lineGradientComponent: () =>
-              <LinearGradient
-                id='ggrd'
-                x1='0'
-                y1='0'
-                x2={'0'}
-                y2={'1'}
-              >
-                <Stop
-                  offset='0'
-                  stopColor={'blue'}
-                />
-                <Stop
-                  offset='1'
-                  stopColor={'yellow'}
-                />
-              </LinearGradient>
-          }}></LineChart>
-        </TestCase>
         <View style={{height:100}}></View>
       </ScrollView>
     </Tester>
   )
 }
+
+const styles = StyleSheet.create({
+  serachContainer: {
+    padding: 10,
+    backgroundColor: '#f5f5f5'
+  },
+  searchInput: {
+    height: 40,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingHorizontal: 10
+  }
+})
