@@ -48,12 +48,12 @@ const props = [
     value: { left: 40, isZone: true },
   },
   {
-    key: 'right:20',
-    value: { right: 20, isZone: true },
-  },
-  {
     key: 'right:40',
     value: { right: 40, isZone: true },
+  },
+  {
+    key: 'right:60',
+    value: { right: 60, isZone: true },
   },
   {
     key: 'bottom:100',
