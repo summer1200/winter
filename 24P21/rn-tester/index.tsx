@@ -147,13 +147,17 @@ const RNTesterApp = () => {
     <PaperProvider theme={theme}>
       <NativeBaseProvider>
         <RNTesterThemeContext.Provider value={theme}>
-          <RNTTitleBar
-            title={title}
-            theme={theme}
-            onBack={activeModule ? handleBackPress : undefined}
-            documentationURL={activeModule?.documentationURL}
-            isVisible={!activeModule?.isHidden}
-          />
+        <View>
+          { title == 'react-native-dropdownalert' ? <View></View> :
+            (<RNTTitleBar
+                title={title}
+                theme={theme}
+                onBack={activeModule ? handleBackPress : undefined}
+                documentationURL={activeModule?.documentationURL}
+                isVisible={!activeModule?.isHidden}
+            />)
+          }
+        </View>
           <View
             style={StyleSheet.compose(styles.container, {
               backgroundColor: theme.GroupedBackgroundColor,

@@ -72,19 +72,6 @@ export function Page({name, children}: {name: string; children: any}) {
 
   return name === currentPageName ? (
     <View style={{width: '100%', height: '100%'}}>
-      {name !== 'INDEX' && (
-        <View style={{backgroundColor: PALETTE.REACT_CYAN_DARK}}>
-          <TouchableOpacity
-            onPress={() => {
-              navigateTo('INDEX');
-            }}>
-            <Text
-              style={[styles.buttonText, {color: PALETTE.REACT_CYAN_LIGHT}]}>
-              {'‹ Back'}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      )}
       <View style={{width: '100%', flex: 1}}>{children}</View>
     </View>
   ) : null;
