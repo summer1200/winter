@@ -100,12 +100,13 @@ export default class CardsScreen extends Component<
       <Card
         row
         height={160}
+        width={300}
         style={{marginBottom: 15}}
         onPress={() => {}}
         borderRadius={borderRadius}
         bg-$backgroundElevated
         activeOpacity={1}
-        >
+        activeScale={isImageOnLeft ? 0.96 : 1.04}>
         {isImageOnLeft && (
           <Card.Section
             imageSource={cardImage}
@@ -144,9 +145,10 @@ export default class CardsScreen extends Component<
         {...cardProps}
         flex
         height={160}
+        width={130}
         onPress={() => {}}
         activeOpacity={1}
-        >
+        activeScale={0.96}>
         <Card.Section
           bg-$backgroundDangerHeavy
           padding-20
@@ -184,10 +186,12 @@ export default class CardsScreen extends Component<
       <Card
         {...cardProps}
         flex
+        height={160}
+        width={130}
         marginV-10
         onPress={() => {}}
         activeOpacity={1}
-        >
+        activeScale={0.96}>
         {image}
         <Card.Section
           bg-$backgroundElevated
@@ -201,12 +205,12 @@ export default class CardsScreen extends Component<
 
   renderComplexImages = () => {
     return (
-      <View row spread height={160}>
+      <View row spread>
         {
           // Icon
           // @ts-expect-error
           this.renderComplexImage(
-            {'marginR-5': true},
+            {'marginR-10': true},
             <Card.Section
               flex
               imageSource={featureIcon}
@@ -226,7 +230,7 @@ export default class CardsScreen extends Component<
           // Image with overlay content
           // @ts-expect-error
           this.renderComplexImage(
-            {'marginL-5': true},
+            {'marginL-10': true},
             <Card.Section
               flex
               imageSource={cardImage2}
