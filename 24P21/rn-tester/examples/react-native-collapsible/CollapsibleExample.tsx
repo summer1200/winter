@@ -64,10 +64,10 @@ export function CollapsibleExample() {
   function renderHeader(section: any, _: any, isActive: any) {
     renderHeaderRef.current = 'pass'
     return (
-      <View style={{padding:10}}>
-        <Pressable onPress={() => { setSections(_); }}>
+      <View style={{padding:10}} onTouchStart={() => { setSections(_); }}>
+        {/* <Pressable onPress={() => { setSections(_); }}> */}
           <Text style={styles.headerText}>{section.title}</Text>
-        </Pressable>
+        {/* </Pressable> */}
       </View>
     );
   }
