@@ -537,6 +537,9 @@ export default function BleManagerDemos() {
                   ReactNativeBleManager.disconnect(item.id, true).then(() => {
                     setResult("成功断开连接");
                     setState(true);
+                  }).catch((err)=>{
+                    setResult("还未连接,不能断开连接");
+                    console.log("还未连接,不能断开连接",err)
                   });
                 }}
                 title={"disconnect"}
