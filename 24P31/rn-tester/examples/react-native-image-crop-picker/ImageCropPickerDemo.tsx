@@ -571,7 +571,7 @@ export function ImageCropPickerDemo() {
                     <Button
                       title="compressImageQuality 0.1"
                       onPress={() => {
-                        if (!image?.uri) return;
+                        // if (!image?.uri) return;
                         ImagePicker.openPicker({
                           compressImageQuality: 0.1
                         }).then(image => {
@@ -594,8 +594,8 @@ export function ImageCropPickerDemo() {
                     <Button
                       title="compressImageQuality 0.8"
                       onPress={() => {
-                        if (!image?.uri) return;
-                        ImagePicker.openCropper({
+                        // if (!image?.uri) return;
+                        ImagePicker.openPicker({
                           compressImageQuality: 0.8
                         }).then(image => {
                           setImage({ ...image, uri: image.path })
