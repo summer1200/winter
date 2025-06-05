@@ -42,8 +42,8 @@ export const FontFamilyTest = () => {
         </TestCase>
       </TestSuite>
       <TestSuite name="FontFamily">
-        <TestCase itShould={`fontFamily:FontAwesome`}>
-          <Demo fontFamily="FontAwesome" />
+        <TestCase itShould={`fontFamily:Pacifico-Regular`}>
+          <Demo fontFamily="Pacifico-Regular" />
         </TestCase>
       </TestSuite>
     </Tester>
