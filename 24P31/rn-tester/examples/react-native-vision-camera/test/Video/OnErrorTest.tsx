@@ -62,6 +62,30 @@ export function onErrorTest() {
       videoCodec: videoCodec,
     });
   };
+  const onStartByErrorType = async () => {
+    setVideoPath('');
+    setVideoFile('');
+    // seteStartStatus('start');
+    await camera.current?.startRecording({
+      fileType: 'mp3',
+      flash: flash,
+      onRecordingError: error => {
+        seteStartStatus('end');
+        console.log(
+          `videoStartParmas CameraSession: onRecordingError.${JSON.stringify(
+            error,
+          )}`,
+        );
+      },
+      onRecordingFinished: video => {
+        seteStartStatus('end');
+        video && setVideoFile(JSON.stringify(video));
+        video?.path && setVideoPath(video.path);
+      },
+      videoBitRate: 'extra-low',
+      videoCodec: videoCodec,
+    });
+  };
   const onPause = async () => {
     seteStartStatus('pause');
     camera.current?.pauseRecording();
@@ -121,7 +145,10 @@ export function onErrorTest() {
               ) : (
                 <>
                   {startStatus === 'end' ? (
-                    <Button title="开始" onPress={onStart}></Button>
+                    <>
+                    <Button title="录制mp4" onPress={onStart}></Button>
+                    <Button title="录制mp3" onPress={onStartByErrorType}></Button>
+                    </>
                   ) : (
                     ''
                   )}
