@@ -1,28 +1,31 @@
-import React, {useState, useEffect} from 'react';
-import {ScrollView, View, Text} from 'react-native';
-import {Tooltip, Icon, List, Button, Toast} from '@ant-design/react-native';
-import {TestSuite, TestCase} from '@rnoh/testerino';
-import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import React, { useState, useEffect } from 'react';
+import { ScrollView, View, Text } from 'react-native';
+import { Tooltip, Icon, List, Button, Toast } from '@ant-design/react-native';
+import { TestSuite, TestCase } from '@rnoh/testerino';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 export default () => {
   const [clickItemStr, setClickItemStr] = React.useState('');
+  const [count, setCount] = React.useState(1);
+  const [defaultVisible, setDefaultVisible] = React.useState(false);
+  const [visible, setVisible] = React.useState(false);
   const actions = [
-    {key: 'scan', icon: <Icon name="scan" />, text: '扫一扫'},
-    {key: 'payment', icon: <Icon name="pay-circle" />, text: '付钱/收钱'},
-    {key: 'bus', icon: <Icon name="qrcode" />, text: '乘车码'},
-    {key: 'assistant', icon: <Icon name="ant-design" />, text: '智能助理'},
+    { key: 'scan', icon: <Icon name="scan" />, text: '扫一扫' },
+    { key: 'payment', icon: <Icon name="pay-circle" />, text: '付钱/收钱' },
+    { key: 'bus', icon: <Icon name="qrcode" />, text: '乘车码' },
+    { key: 'assistant', icon: <Icon name="ant-design" />, text: '智能助理' },
   ];
 
   const actions1 = [
-    {key: 'scan', icon: <Icon name="scan" />, text: '扫一扫', disabled: true},
-    {key: 'payment', icon: <Icon name="pay-circle" />, text: '付钱/收钱'},
-    {key: 'assistant', icon: <Icon name="ant-design" />, text: '智能助理'},
+    { key: 'scan', icon: <Icon name="scan" />, text: '扫一扫', disabled: true },
+    { key: 'payment', icon: <Icon name="pay-circle" />, text: '付钱/收钱' },
+    { key: 'assistant', icon: <Icon name="ant-design" />, text: '智能助理' },
   ];
 
   const actions2 = [
-    {key: 'scan', icon: <Icon name="scan" />, text: '扫一扫', disabled: true},
-    {key: 'payment', icon: <Icon name="pay-circle" />, text: '付钱/收钱'},
-    {key: 'assistant', text: '智能助理'},
+    { key: 'scan', icon: <Icon name="scan" />, text: '扫一扫', disabled: true },
+    { key: 'payment', icon: <Icon name="pay-circle" />, text: '付钱/收钱' },
+    { key: 'assistant', text: '智能助理' },
   ];
 
   const actions4 = [
@@ -30,7 +33,7 @@ export default () => {
       key: 'scan',
       icon: <Icon name="scan" />,
       text: '扫一扫',
-      onPress: () => {console.log(123);setClickItemStr('扫一扫')},
+      onPress: () => { console.log(123); setClickItemStr('扫一扫') },
     },
     {
       key: 'payment',
@@ -53,39 +56,43 @@ export default () => {
   ];
 
   return (
-    <View style={{marginBottom: 300}}>
+    <View style={{ marginBottom: 300 }}>
       <TestSuite name="TooltipTest">
         <TestCase
           itShould="render Tooltip children=<Button>点我</Button>"
           tags={['C_API']}>
           <Tooltip content="Hello" trigger="onPress" placement="right">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>
         </TestCase>
         <TestCase
           itShould="render Tooltip content='Hello World'"
           tags={['C_API']}>
           <Tooltip content="Hello World" trigger="onPress" placement="right">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>
         </TestCase>
         <TestCase
           itShould="render Tooltip defaultVisible={true},defaultVisible={false}"
           tags={['C_API']}>
-          <Tooltip
+          <Text onPress={() => {
+            setDefaultVisible(!defaultVisible)
+            setCount(count + 1)
+          }}>defaultVisible: ${defaultVisible}</Text>
+          {count % 2 !== 0 && <Tooltip
             content="Hello World"
             trigger="onPress"
             placement="right"
             defaultVisible={true}>
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
-          </Tooltip>
-          <Tooltip
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
+          </Tooltip>}
+          {count % 2 === 0 && <Tooltip
             content="Hello World"
             trigger="onPress"
             placement="right"
             defaultVisible={false}>
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
-          </Tooltip>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
+          </Tooltip>}
         </TestCase>
         <TestCase
           itShould="render Tooltip mode='dark', mode='light'"
@@ -95,21 +102,21 @@ export default () => {
             trigger="onPress"
             placement="right"
             mode="dark">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>
           <Tooltip
             content="Hello World"
             trigger="onPress"
             placement="right"
             mode="light">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>
         </TestCase>
         <TestCase
           itShould="render Tooltip onVisibleChange()"
           tags={['C_API']}
           initialState={false}
-          arrange={({setState}: any) => (
+          arrange={({ setState }: any) => (
             <Tooltip
               content="Hello World"
               trigger="onPress"
@@ -117,23 +124,23 @@ export default () => {
               onVisibleChange={() => {
                 setState(true);
               }}>
-              <Button style={{alignSelf: 'flex-start', margin: 10}}>
+              <Button style={{ alignSelf: 'flex-start', margin: 10 }}>
                 点我
               </Button>
             </Tooltip>
           )}
-          assert={({expect, state}) => {
+          assert={({ expect, state }) => {
             expect(state).to.be.eq(true);
           }}></TestCase>
         <TestCase itShould="render Tooltip placement='right', placement='bottom-start'">
           <Tooltip content="Hello World" trigger="onPress" placement="right">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>
           <Tooltip
             content="Hello World"
             trigger="onPress"
             placement="bottom-start">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>
         </TestCase>
         <TestCase itShould="render Tooltip styles={{tooltip:{backgroundColor:'pink'}}}">
@@ -141,40 +148,36 @@ export default () => {
             content="Hello World"
             trigger="onPress"
             placement="right"
-            styles={{tooltip: {backgroundColor: 'pink'}}}>
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            styles={{ tooltip: { backgroundColor: 'pink' } }}>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>
         </TestCase>
         <TestCase itShould="render Tooltip trigger='onPress',trigger='onLongPress'">
           <Tooltip content="Hello World" trigger="onPress" placement="right">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>
           <Tooltip
             content="Hello World"
             trigger="onLongPress"
             placement="right">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>
         </TestCase>
         <TestCase itShould="render Tooltip  visible={true},visible={false}">
+          <Text onPress={()=>{
+            setVisible(!visible)
+          }}>visible: ${visible}</Text>
           <Tooltip
             content="Hello World"
             trigger="onPress"
             placement="right"
-            visible={true}>
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
-          </Tooltip>
-          <Tooltip
-            content="Hello World"
-            trigger="onPress"
-            placement="right"
-            visible={false}>
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            visible={visible}>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>
         </TestCase>
         <TestCase itShould="render Tooltip.Menu actions=['扫一扫','付钱/收钱', '乘车码', '智能助理']">
           <Tooltip.Menu actions={actions} placement="right" trigger="onPress">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip.Menu>
         </TestCase>
         <TestCase itShould="render Tooltip.Menu maxCount={2}">
@@ -183,13 +186,13 @@ export default () => {
             maxCount={2}
             placement="right"
             trigger="onPress">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip.Menu>
         </TestCase>
         <TestCase
           itShould="render Tooltip.Menu onAction()"
           initialState={false}
-          arrange={({setState}: any) => (
+          arrange={({ setState }: any) => (
             <Tooltip.Menu
               actions={actions}
               maxCount={2}
@@ -198,12 +201,12 @@ export default () => {
               }}
               placement="right"
               trigger="onPress">
-              <Button style={{alignSelf: 'flex-start', margin: 10}}>
+              <Button style={{ alignSelf: 'flex-start', margin: 10 }}>
                 点我
               </Button>
             </Tooltip.Menu>
           )}
-          assert={({expect, state}) => {
+          assert={({ expect, state }) => {
             expect(state).to.be.eq(true);
           }}></TestCase>
         <TestCase itShould="render Tooltip.Menu Action disabled">
@@ -212,7 +215,7 @@ export default () => {
               actions={actions1}
               placement="right"
               trigger="onPress">
-              <Button style={{alignSelf: 'flex-start', margin: 10}}>
+              <Button style={{ alignSelf: 'flex-start', margin: 10 }}>
                 点我
               </Button>
             </Tooltip.Menu>
@@ -220,7 +223,7 @@ export default () => {
         </TestCase>
         <TestCase itShould="render Tooltip.Menu Action icon">
           <Tooltip.Menu actions={actions2} placement="right" trigger="onPress">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip.Menu>
         </TestCase>
         <TestCase itShould="render Tooltip.Menu actions.onPress()">
@@ -230,7 +233,7 @@ export default () => {
               actions={actions4}
               placement="right"
               trigger="onPress">
-              <Button style={{alignSelf: 'flex-start', margin: 10}}>
+              <Button style={{ alignSelf: 'flex-start', margin: 10 }}>
                 点我
               </Button>
             </Tooltip.Menu>
@@ -242,7 +245,7 @@ export default () => {
               actions={actions4}
               placement="right"
               trigger="onPress">
-              <Button style={{alignSelf: 'flex-start', margin: 10}}>
+              <Button style={{ alignSelf: 'flex-start', margin: 10 }}>
                 点我
               </Button>
             </Tooltip.Menu>
@@ -250,7 +253,7 @@ export default () => {
         </TestCase>
         <TestCase itShould="render Tooltip.Menu text=['扫一扫','付钱/收钱', '乘车码', '智能助理']">
           <Tooltip.Menu actions={actions} placement="right" trigger="onPress">
-            <Button style={{alignSelf: 'flex-start', margin: 10}}>点我</Button>
+            <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip.Menu>
         </TestCase>
       </TestSuite>
