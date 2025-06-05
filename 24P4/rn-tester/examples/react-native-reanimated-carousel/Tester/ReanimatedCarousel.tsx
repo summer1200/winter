@@ -490,11 +490,11 @@ export function ReanimatedCarouselExample() {
                 />
                 <Button
                   title="max 1"
-                  onPress={() => setMaxScrollDistance(PAGE_WIDTH)}
+                  onPress={() => setMaxScrollDistance(PAGE_WIDTH/4)}
                 />
                 <Button
                   title="max 2"
-                  onPress={() => setMaxScrollDistance(PAGE_WIDTH * 2)}
+                  onPress={() => setMaxScrollDistance(PAGE_WIDTH/3)}
                 />
               </View>
             </TestCase>
