@@ -78,7 +78,7 @@ export default () => {
           <Text onPress={() => {
             setDefaultVisible(!defaultVisible)
             setCount(count + 1)
-          }}>defaultVisible: ${defaultVisible}</Text>
+          }}>defaultVisible: {JSON.stringify(defaultVisible)}</Text>
           {count % 2 !== 0 && <Tooltip
             content="Hello World"
             trigger="onPress"
@@ -166,7 +166,7 @@ export default () => {
         <TestCase itShould="render Tooltip  visible={true},visible={false}">
           <Text onPress={()=>{
             setVisible(!visible)
-          }}>visible: ${visible}</Text>
+          }}>visible: {JSON.stringify(visible)}</Text>
           <Tooltip
             content="Hello World"
             trigger="onPress"
