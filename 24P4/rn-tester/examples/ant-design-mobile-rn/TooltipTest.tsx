@@ -79,14 +79,14 @@ export default () => {
             setDefaultVisible(!defaultVisible)
             setCount(count + 1)
           }}>defaultVisible: {JSON.stringify(defaultVisible)}</Text>
-          {count % 2 !== 0 && <Tooltip
+          {count % 2 === 0 && <Tooltip
             content="Hello World"
             trigger="onPress"
             placement="right"
             defaultVisible={true}>
             <Button style={{ alignSelf: 'flex-start', margin: 10 }}>点我</Button>
           </Tooltip>}
-          {count % 2 === 0 && <Tooltip
+          {count % 2 !== 0 && <Tooltip
             content="Hello World"
             trigger="onPress"
             placement="right"
