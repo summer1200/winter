@@ -82,7 +82,7 @@ function TooltipDemo() {
       {TooltippProps.map((item) => {
           return (
             <TestCase itShould={item.key}  key={item.key}>
-              <Tooltip {...item.value} title='Selected Camera'>
+              <Tooltip {...item.value} title='camera'>
                 <IconButton icon="camera" selected size={24} onPress={() => {}} />
               </Tooltip>
             </TestCase>
