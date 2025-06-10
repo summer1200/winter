@@ -15,6 +15,7 @@ export default class AudioTab extends React.Component {
             selectedCodec: 'mp2 (twolame)',
             outputText: '',
             testlog:'',
+            asynclog:'',
         };
 
         this.progressModalReference = React.createRef();
@@ -115,15 +116,15 @@ export default class AudioTab extends React.Component {
         ffprint(`Testing AUDIO encoding with '${audioCodec}' codec`);
 
         let ffmpegCommand = this.generateAudioEncodeScript();
-
         this.hideProgressDialog();
         this.showProgressDialog();
 
         this.clearOutput();
 
         ffprint(`FFmpeg process started with arguments: \'${ffmpegCommand}\'.`);
-
         FFmpegKit.executeAsync(ffmpegCommand, async (session) => {
+            ffprint("executeAsync 异步顺序: 2");
+            this.setState({asynclog: this.state.asynclog + ",2."});
             const state = FFmpegKitConfig.sessionStateToString(await session.getState());
             const returnCode = await session.getReturnCode();
             const failStackTrace = await session.getFailStackTrace();
@@ -163,7 +164,9 @@ export default class AudioTab extends React.Component {
 
         }, statistics => {
 
-        }).then(session => ffprint(`Async FFmpeg process started with sessionId ${session.getSessionId()}.`));;
+        }).then(session => ffprint(`Async FFmpeg process started with sessionId ${session.getSessionId()}.`));
+        ffprint("executeAsync 异步顺序: 1");
+        this.setState({asynclog: this.state.asynclog + "executeAsync: 1"});
     }
 
 
@@ -299,7 +302,8 @@ export default class AudioTab extends React.Component {
                 <ProgressModal
                     visible={false}
                     ref={this.progressModalReference}/>
-                 <Text>test log 在这里：{this.state.testlog}</Text>   
+                 <Text>test log 在这里：{this.state.testlog}</Text>
+                 <Text>异步执行顺序 log 在这里：{this.state.asynclog}</Text>
                 <View style={styles.outputViewStyle}>
                     <ScrollView
                         ref={(view) => {
