@@ -157,13 +157,13 @@ const RNTesterApp = () => {
           />
         )}
       </View>
-      <View style={styles.bottomNavbar}>
+      {/* <View style={styles.bottomNavbar}>
         <RNTesterNavBar
           screen={screen || Screens.COMPONENTS}
           isExamplePageOpen={!!activeModule}
           handleNavBarPress={handleNavBarPress}
         />
-      </View>
+      </View> */}
     </RNTesterThemeContext.Provider>
   );
 };
