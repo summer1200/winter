@@ -26,7 +26,7 @@ export function CollapsibleExample() {
   const [buttonEvent,setButtonEvent] = useState('');
 
   const [data, setData] = useState({
-    underlayColor:true,
+    underlayColor:"",
     expandMultiple: true,
     duration: true,
     renderAsFlatList: true,
@@ -63,8 +63,12 @@ export function CollapsibleExample() {
 
   function renderHeader(section: any, _: any, isActive: any) {
     renderHeaderRef.current = 'pass'
+    let pressObj = {}
+    if(!data.underlayColor){
+      pressObj['onTouchStart'] = () => { setSections(_); }
+    }
     return (
-      <View style={{padding:10}} onTouchStart={() => { setSections(_); }}>
+      <View style={{padding:10}} {...pressObj}>
         {/* <Pressable onPress={() => { setSections(_); }}> */}
           <Text style={styles.headerText}>{section.title}</Text>
         {/* </Pressable> */}
@@ -141,7 +145,7 @@ export function CollapsibleExample() {
         </TestSuite>
         <TestSuite name="Accordion">
           <Accordion
-            underlayColor = {data.underlayColor?'black':'red'}
+            underlayColor = {data.underlayColor}
             activeSections={activeSections}
             sections={data.sections ? CONTENT : CONTENT1}
             touchableComponent={ data.touchableComponent ? TouchableHighlight : TouchableOpacity }
@@ -205,8 +209,8 @@ export function CollapsibleExample() {
           {tester_change("容器样式 sectionContainerStyle: {backgroundColor:#54cc00}",'{backgroundColor:#54cc00}',()=>{ setData({...data, sectionContainerStyle: { backgroundColor: '#54cc00'}}) })}
           {tester_change("展开动画锚点 align: 'top'",'top',()=>{setData({...data, align: 'top'})})}
           {tester_change("展开动画锚点 align: 'bottom'",'bottom',()=>{setData({...data, align: 'bottom'})})}
-          {tester_change("点击头部时背景色 underlayColor: true",'black',()=>{ setData({...data, underlayColor: true}) })}
-          {tester_change("点击头部时背景色 underlayColor: false",'red',()=>{ setData({...data, underlayColor: false}) })}
+          {tester_change("点击头部时背景色 underlayColor: black",'black',()=>{ setData({...data, underlayColor: 'black'}) })}
+          {tester_change("点击头部时背景色 underlayColor: red",'red',()=>{ setData({...data, underlayColor: 'red'}) })}
           {tester_change("sections 数据源 sections: {CONTENT}",'CONTENT',()=>{ setData({...data, sections: true}) })}
           {tester_change("sections 数据源 sections: {CONTENT1}",'CONTENT1',()=>{ setData({...data, sections: false}) })}
           {tester_change("交互组件 touchableComponent :TouchableHighlight",'TouchableHighlight',()=>{ setData({...data, touchableComponent: true}) })}
