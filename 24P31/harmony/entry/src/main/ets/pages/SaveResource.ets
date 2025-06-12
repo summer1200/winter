@@ -3,7 +3,7 @@ import { fileIo as fs, fileUri, picker } from "@kit.CoreFileKit";
 
 export  async  function  saveResource(context: Context) {
   const fileList = await context.resourceManager.getRawFileList('documents')
-  const documentOptions = new picker.documentsaveOptions()
+  const documentOptions = new picker.DocumentSaveOptions()
   const viewPicker = new picker.DocumentViewPicker(context)
 
   let uris = []
