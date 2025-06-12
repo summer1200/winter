@@ -46,6 +46,7 @@ import {
 import { IMAGE_CAP_INSETS, RNCImageCapInsets } from "@react-native-oh-tpl/react-native-image-capinsets-next"
 import { RNCVideo, RNC_VIDEO_TYPE } from "@react-native-oh-tpl/react-native-video"
 import { RNCSkiaDomView, SKIA_DOM_VIEW_TYPE } from '@react-native-oh-tpl/react-native-skia';
+import { saveResource } from './SaveResource';
 
 const arkTsComponentNames: Array<string> = [
   "SampleView",
@@ -281,6 +282,7 @@ struct Index {
       grantStatus4 === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED
     ) {
       // 已经授权，可以继续访问目标操作
+      saveResource(context)
     } else {
       // 申请权限
       reqPermissionsFromUser(permissions, context);
