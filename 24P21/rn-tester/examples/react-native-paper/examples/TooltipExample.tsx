@@ -15,7 +15,7 @@ function TooltipDemo() {
 
   const TooltippProps = [
     {
-      key: 'Tooltipp style:title={Selected Camera}',
+      key: 'Tooltipp style:title={camera}',
       value: {
       }
     },
