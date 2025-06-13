@@ -60,7 +60,9 @@ export function ModalDemo() {
   const toggleModal = (type: keyof typeof isModalVisible) => {
     return new Promise((resolve, reject) => {
       setModalVisible({ ...isModalVisible, [type]: !isModalVisible[type] });
-      resolve(!isModalVisible[type])
+      setTimeout(() => {
+        resolve(!isModalVisible[type])
+      }, 500)
     })
   };
 
