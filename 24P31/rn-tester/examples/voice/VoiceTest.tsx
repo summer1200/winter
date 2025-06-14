@@ -78,7 +78,7 @@ class VoiceTest extends Component<Props, State> {
   onSpeechError = (e: SpeechErrorEvent) => {
     console.log('onSpeechError: ', e);
     this.setState({
-      error: JSON.stringify(e.error),
+      error: JSON.stringify(e),
     });
   };
 
