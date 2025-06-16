@@ -163,8 +163,8 @@ export function FileViewerDemo() {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    openSandboxTest({
-                      // showOpenWithDialog: true,
+                    openTest({
+                      showOpenWithDialog: true,
                       onDismiss: () => { setState(true) },
                     })
                   }}
