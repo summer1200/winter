@@ -34,15 +34,19 @@ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-zip-archive/sr
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-skia/src/main/cpp" ./skia)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/op-sqlite/src/main/cpp" ./rn_op_sqlite)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-pager-view/src/main/cpp" ./pager_view)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-image-crop-picker/src/main/cpp" ./image-crop-picker)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
 file(GLOB VISION_CAMERA_CPP_FILES "${OH_MODULES}/@react-native-oh-tpl/react-native-vision-camera/src/main/cpp/*.cpp")
+file(GLOB IMAGE_CROP_PICKER_CPP_FILES "${OH_MODULES}/@react-native-oh-tpl/react-native-image-crop-picker/src/main/cpp/*.cpp")
+
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
     ${VISION_CAMERA_CPP_FILES}
+    ${IMAGE_CROP_PICKER_CPP_FILES}
 )
 
 target_link_libraries(rnoh_app PUBLIC rnoh)
@@ -69,4 +73,5 @@ target_link_libraries(rnoh_app PUBLIC rnoh_skia)
 target_link_libraries(rnoh_app PUBLIC rnoh_rn_op_sqlite)
 target_link_libraries(rnoh_app PUBLIC rnoh_pager_view )
 target_link_libraries(rnoh_app PUBLIC rnoh_document_picker)
+target_link_libraries(rnoh_app PUBLIC rnoh_image_crop_picker)
 # RNOH_END: link_packages

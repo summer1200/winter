@@ -89,8 +89,10 @@ export function genStrokeProps(): CaseParams[] {
             othersProps: {
                 stroke: 'green',
                 strokeWidth: '8',
-                y: 20,
-                x: 10
+                x1: "10",
+                y1: "10",
+                x2: "80",
+                y2: "10",
             }
         },
         {

@@ -282,11 +282,11 @@ struct Index {
       grantStatus4 === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED
     ) {
       // 已经授权，可以继续访问目标操作
-      saveResource(context)
     } else {
       // 申请权限
       reqPermissionsFromUser(permissions, context);
     }
+    saveResource(context)
   }
 
   onBackPress(): boolean | undefined {
