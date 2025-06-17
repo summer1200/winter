@@ -3,7 +3,7 @@
  * @flow strict-local
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   SafeAreaView,
   StyleSheet,
@@ -11,8 +11,6 @@ import {
   View,
   Text,
   StatusBar,
-  useEffect,
-
   Button,
   Alert,
   Platform,
