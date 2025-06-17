@@ -148,7 +148,7 @@ function CalendarDemo() {
                   onPress={() => {
                     RNCalendarEvents.saveCalendar(calendarOptions).then(
                       (result) => {
-                        Alert.alert('Save Calendar', result + "");
+                        Alert.alert('Save Calendar', JSON.stringify(result));
                       },
                       (result) => {
                         console.error(result);
@@ -163,7 +163,7 @@ function CalendarDemo() {
                       (result) => {
                         RNCalendarEvents.removeCalendar(result.length > 1 ? result[1].id : "1").then(
                           (result) => {
-                            Alert.alert('Remove Calendar', result + "");
+                            Alert.alert('Remove Calendar', JSON.stringify(result));
                           },
                           (result) => {
                             console.error(result);
@@ -184,7 +184,7 @@ function CalendarDemo() {
                       (result) => {
                         RNCalendarEvents.findEventById(result.length > 0 ? result[0].id : "1").then(
                           (result) => {
-                            Alert.alert('find Event', result + "");
+                            Alert.alert('find Event', JSON.stringify(result));
                           },
                           (result) => {
                             console.error(result);
@@ -203,7 +203,7 @@ function CalendarDemo() {
                   onPress={() => {
                     RNCalendarEvents.fetchAllEvents(fetchAllEventStartTime, fetchAllEventEndTime).then(
                       (result) => {
-                        Alert.alert('fetch all event', result + "");
+                        Alert.alert('fetch all event', JSON.stringify(result));
                       },
                       (result) => {
                         console.error(result);
@@ -217,7 +217,7 @@ function CalendarDemo() {
                   onPress={() => {
                     RNCalendarEvents.saveEvent("test23", calendarEventWritable).then(
                       (result) => {
-                        Alert.alert('save event', result + "");
+                        Alert.alert('save event', JSON.stringify(result));
                       },
                       (result) => {
                         console.error(result);
@@ -233,7 +233,7 @@ function CalendarDemo() {
                       (result) => {
                         RNCalendarEvents.removeEvent(result.length > 0 ? result[0].id : "1").then(
                           (result) => {
-                            Alert.alert('Remove event', result + "");
+                            Alert.alert('Remove event', JSON.stringify(result));
                           },
                           (result) => {
                             console.error(result);
