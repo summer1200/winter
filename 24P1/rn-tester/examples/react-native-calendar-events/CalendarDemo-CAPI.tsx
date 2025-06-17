@@ -11,11 +11,13 @@ import {
   View,
   Text,
   StatusBar,
+  useEffect,
+
   Button,
   Alert,
   Platform,
 } from 'react-native';
-import {Header, Colors} from 'react-native/Libraries/NewAppScreen';
+import { Header, Colors } from 'react-native/Libraries/NewAppScreen';
 import RNCalendarEvents from 'react-native-calendar-events';
 
 
@@ -55,6 +57,18 @@ const calendarEventWritable = {
   timeZone: "timeZone",
 }
 function CalendarDemo() {
+  async function deleteAllEvents() {
+    let events = await RNCalendarEvents.fetchAllEvents(fetchAllEventStartTime, fetchAllEventEndTime);
+    if (events.length > 0) {
+      for (let event of events) {
+        //删除每一个事件
+        RNCalendarEvents.removeEvent(event.id);
+      }
+    }
+  }
+  useEffect(() => {
+    deleteAllEvents()
+  }, [])
   return (
     <>
       <StatusBar barStyle="dark-content" />
@@ -66,7 +80,7 @@ function CalendarDemo() {
           <View style={styles.engine}>
             <Text style={styles.footer}>Engine: Hermes</Text>
           </View>
-          
+
           <View style={styles.body}>
             <View style={styles.sectionContainer}>
               <Text style={styles.sectionTitle}>Read/Write Auth</Text>
@@ -75,10 +89,10 @@ function CalendarDemo() {
                   title="Request auth"
                   onPress={() => {
                     RNCalendarEvents.requestPermissions().then(
-                      (result:string) => {
+                      (result: string) => {
                         Alert.alert('Auth requested', result);
                       },
-                      (result:string) => {
+                      (result: string) => {
                         console.error(result);
                       },
                     );
@@ -89,10 +103,10 @@ function CalendarDemo() {
                   title="Check auth"
                   onPress={() => {
                     RNCalendarEvents.checkPermissions().then(
-                      (result:string) => {
+                      (result: string) => {
                         Alert.alert('Auth check', result);
                       },
-                      (result:string) => {
+                      (result: string) => {
                         console.error(result);
                       },
                     );
@@ -129,7 +143,7 @@ function CalendarDemo() {
             <View style={styles.sectionContainer}>
               <Text style={styles.sectionTitle}>other function</Text>
               <Text style={styles.sectionDescription}>
-              <Button
+                <Button
                   title="saveCalendar"
                   onPress={() => {
                     RNCalendarEvents.saveCalendar(calendarOptions).then(
