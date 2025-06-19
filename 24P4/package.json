@@ -10,6 +10,8 @@
     "pack:pkg": "",
     "install:pkg": "",
     "dev": "npm run codegen && react-native bundle-harmony --dev --minify=false",
+    "dev:dev": "set APP_ENV=dev && npm run codegen && react-native bundle-harmony --dev --minify=false",
+    "dev:test": "set APP_ENV=test && npm run codegen && react-native bundle-harmony --dev --minify=false",
     "android": "react-native run-android"
   },
   "resolutions": {

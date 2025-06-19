@@ -27,8 +27,24 @@ export function Button({ label, onPress }: { onPress: () => void; label: string 
     </TouchableHighlight>
   );
 }
+const env = process.env.APP_ENV.trim() | 'default';
+const envData = {
+  'default': {
+    API_URL:'xxx.com',
+    API_TOKEN:'123456'
+  },
+  'dev': {
+    API_URL:'development.com',
+    API_TOKEN:'123456development'
+  },
+  'test': {
+    API_URL:'test.com',
+    API_TOKEN:'123456test'
+  }
+}[env]
 
 export function DotEnvTest() {
+  console.log('BLOCK_LIST ',BLOCK_LIST)
   return (
     <Tester style={{ paddingBottom: 80 }}>
       <TestSuite name="DotEnv">
@@ -51,7 +67,7 @@ export function DotEnvTest() {
             );
           }}
           assert={({ state, expect }) => {
-            expect(state).to.be.eq('xxx.com');
+            expect(state).to.be.eq(envData?.API_URL);
           }}
           tags={['C_API']}
           itShould="Get API_URL Value"
@@ -72,7 +88,7 @@ export function DotEnvTest() {
             );
           }}
           assert={({ state, expect }) => {
-            expect(state).to.be.eq('123456');
+            expect(state).to.be.eq(envData?.API_TOKEN);
           }}
           tags={['C_API']}
           itShould="Get API_TOKEN Value"
