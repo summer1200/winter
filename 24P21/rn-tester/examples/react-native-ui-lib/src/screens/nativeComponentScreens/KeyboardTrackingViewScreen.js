@@ -1,3 +1,4 @@
+// 本页面属性鸿蒙均不支持
 import _ from 'lodash';
 import React, {PureComponent} from 'react';
 import {ScrollView, StyleSheet} from 'react-native';
