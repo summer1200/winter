@@ -27,7 +27,7 @@ export function Button({ label, onPress }: { onPress: () => void; label: string 
     </TouchableHighlight>
   );
 }
-const env = process.env.APP_ENV.trim() | 'default';
+const env = process.env.APP_ENV?.trim() || 'default';
 const envData = {
   'default': {
     API_URL:'xxx.com',
