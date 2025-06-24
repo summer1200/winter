@@ -10,9 +10,10 @@ export default () => {
   }
   return (
     <TestSuite name="TagTest">
-      <TestCase itShould="Tag small" tags={['C_API']}>
+      <TestCase itShould="Tag small={true}, small={false}" tags={['C_API']}>
         <View style={{ backgroundColor: 'red' }}>
           <Tag small>{'small'}</Tag>
+          <Tag small={false}>{'no small'}</Tag>
         </View>
       </TestCase>
       <TestCase itShould="Tag disabled={true}, disabled={false}" tags={['C_API']}>

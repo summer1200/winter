@@ -33,9 +33,10 @@ export default () => {
         <Switch disabled={true} />
         <Switch disabled={false} />
       </TestCase>
-      <TestCase itShould="render a Switch loading" tags={['C_API']}>
+      <TestCase itShould="render a Switch loading={true}, loading={false}" tags={['C_API']}>
         <View>
           <Switch checked loading />
+          <Switch checked loading={false} />
         </View>
       </TestCase>
       <TestCase itShould="render a Switch onChange()" tags={['C_API']} initialState={false}

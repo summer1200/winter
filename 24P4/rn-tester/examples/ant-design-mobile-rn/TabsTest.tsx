@@ -10,8 +10,19 @@ export default () => {
       <TestCase itShould="render a Tabs tabs" tags={['C_API']}>
         <Tabs tabs={tabs}></Tabs>
       </TestCase>
-      <TestCase itShould="render a Tabs tabBarPosition='bottom'" tags={['C_API']}>
+      <TestCase itShould="render a Tabs tabBarPosition='bottom', tabBarPosition='top'" tags={['C_API']}>
         <Tabs tabs={tabs} tabBarPosition='bottom'>
+          <View style={style}>
+            <Text>Content of First Tab</Text>
+          </View>
+          <View style={style}>
+            <Text>Content of Second Tab</Text>
+          </View>
+          <View style={style}>
+            <Text>Content of Third Tab</Text>
+          </View>
+        </Tabs>
+        <Tabs tabs={tabs} tabBarPosition='top'>
           <View style={style}>
             <Text>Content of First Tab</Text>
           </View>

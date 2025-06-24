@@ -23,6 +23,9 @@ export function CheckboxTest() {
             <TestCase itShould={'checkbox testID=test'}>
               <CheckBox testID='test' />;
             </TestCase>
+            <TestCase itShould={'checkbox disabled=true'}>
+              <CheckBox disabled='true' />;
+            </TestCase>
             <TestCase itShould={'checkbox onCheckColor=red'}>
               <CheckBox value={true} onCheckColor={'red'}/>;
             </TestCase>
@@ -47,11 +50,23 @@ export function CheckboxTest() {
             <TestCase itShould={'checkbox strokeWidth=10'}>
               <CheckBox value={true} strokeWidth={10} />;
             </TestCase>
+            <TestCase itShould={'checkbox lineWidth=5'}>
+              <CheckBox value={true} lineWidth={5} />;
+            </TestCase>
+            <TestCase itShould={'checkbox lineWidth=10'}>
+              <CheckBox value={true} lineWidth={10} />;
+            </TestCase>
             <TestCase itShould={'checkbox strokeColor=yellow'}>
               <CheckBox value={true} strokeColor={'yellow'} />;
             </TestCase>
             <TestCase itShould={'checkbox strokeColor=red'}>
               <CheckBox value={true} strokeColor={'red'} />;
+            </TestCase>
+            <TestCase itShould={'checkbox boxType=circle'}>
+              <CheckBox value={true} boxType={'circle'} />;
+            </TestCase>
+            <TestCase itShould={'checkbox boxType=square'}>
+              <CheckBox value={true} boxType={'square'} />;
             </TestCase>
             <TestCase
                 itShould="Invoked on change with the native event."

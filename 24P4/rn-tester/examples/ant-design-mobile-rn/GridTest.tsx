@@ -43,18 +43,31 @@ export default () => {
           <Grid data={data} hasLine={true} />
         </View>
       </TestCase>
-      <TestCase itShould="render a Grid isCarousel" tags={['C_API']}>
-        <Grid
-          data={data}
-          isCarousel={true}
-          carouselMaxRow={1}
-          carouselProps={{
-            style: {
-              width: '100%',
-              height: 200,
-            }
-          }}
-        />
+      <TestCase itShould="render a Grid isCarousel={true}, hasLine={false}" tags={['C_API']}>
+        <View style={[{ padding: 10 }]}>
+          <Grid
+            data={data}
+            isCarousel={true}
+            carouselMaxRow={1}
+            carouselProps={{
+              style: {
+                width: '100%',
+                height: 200,
+              }
+            }}
+          />
+          <Grid
+            data={data}
+            isCarousel={false}
+            carouselMaxRow={1}
+            carouselProps={{
+              style: {
+                width: '100%',
+                height: 200,
+              }
+            }}
+          />
+        </View>
       </TestCase>
       <TestCase itShould="render a Grid carouselProps width: '100%', height:200,backgroundColor: 'pink'" tags={['C_API']}>
         <Grid
