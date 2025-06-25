@@ -43,7 +43,7 @@ export default () => {
           <Grid data={data} hasLine={true} />
         </View>
       </TestCase>
-      <TestCase itShould="render a Grid isCarousel={true}, hasLine={false}" tags={['C_API']}>
+      <TestCase itShould="render a Grid isCarousel={true}, isCarousel={false}" tags={['C_API']}>
         <View style={[{ padding: 10 }]}>
           <Grid
             data={data}

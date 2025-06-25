@@ -36,9 +36,60 @@ export function BarChartTest() {
   const [lableStr, setLableStr] = useState('');
   const [suffixStr, setSuffixStr] = useState('');
   const [rotation, setRotation] = useState(0);
+  const [widthVal, setWidthVal] = useState(screenWidth);
+  const [heightVal, setHeightVal] = useState(220);
 
   return (
     <ScrollView>
+      <Tester>
+        <TestSuite name="width">
+          <TestCase itShould="test Bar Chart width property with screen width">
+            <BarChart
+              data={data}
+              width={widthVal}
+              height={220}
+              chartConfig={chartConfig}
+              yAxisLabel=""
+              yAxisSuffix=""
+            />
+            <Button
+              onPress={() => {
+                if (widthVal === screenWidth) {
+                  setWidthVal(screenWidth / 2);
+                } else {
+                  setWidthVal(screenWidth);
+                }
+              }}
+              title={'Check'}
+            />
+          </TestCase>
+        </TestSuite>
+      </Tester>
+
+      <Tester>
+        <TestSuite name="height">
+          <TestCase itShould="test Bar Chart height property with value 220">
+            <BarChart
+              data={data}
+              width={screenWidth}
+              height={heightVal}
+              chartConfig={chartConfig}
+              yAxisLabel=""
+              yAxisSuffix=""
+            />
+            <Button
+              onPress={() => {
+                if (heightVal === 220) {
+                  setHeightVal(heightVal / 2);
+                } else {
+                  setHeightVal(220);
+                }
+              }}
+              title={'Check'}
+            />
+          </TestCase>
+        </TestSuite>
+      </Tester>
       <Tester>
         <TestSuite name="withVerticalLabels">
           <TestCase itShould="test Bar Chart withVerticalLabels property with value true or false">

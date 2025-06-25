@@ -1,10 +1,46 @@
-import React from 'react';
-import {Dimensions, ScrollView} from 'react-native';
+import React, {useState} from 'react';
+import {Dimensions, ScrollView, Button} from 'react-native';
 import {BarChart, LineChart} from 'react-native-chart-kit';
 import {Tester, TestCase, TestSuite} from '@rnoh/testerino';
 
 export function ChartConfigTest3() {
   const screenWidth = Dimensions.get('window').width - 40;
+
+  const chartConfigVal = {
+    backgroundColor: '#e26a00',
+    backgroundGradientFrom: '#fb8c00',
+    backgroundGradientTo: '#ffa726',
+    decimalPlaces: 2, // optional, defaults to 2dp
+    color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+    labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
+    style: {
+      borderRadius: 16,
+    },
+    propsForDots: {
+      r: '6',
+      strokeWidth: '2',
+      stroke: '#ffa726',
+    },
+    barPercentage: 1,
+  };
+
+  const chartConfigVal2 = {
+    backgroundColor: '#e26a00',
+    backgroundGradientFrom: '#fb8c00',
+    backgroundGradientTo: '#ffa726',
+    decimalPlaces: 2, // optional, defaults to 2dp
+    color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
+    labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
+    style: {
+      borderRadius: 16,
+    },
+    propsForDots: {
+      r: '6',
+      strokeWidth: '2',
+      stroke: '#ffa726',
+    },
+    barPercentage: 0.5,
+  };
 
   const useShadowColorConfig = {
     backgroundGradientFrom: '#ffffff',
@@ -195,6 +231,9 @@ export function ChartConfigTest3() {
     ],
   };
 
+  const [config, setConfig] = useState(chartConfigVal);
+  const [configState, setConfigState] = useState(false);
+
   return (
     <ScrollView>
       <Tester>
@@ -231,6 +270,33 @@ export function ChartConfigTest3() {
               width={screenWidth}
               height={220}
               chartConfig={strokeWidthConfig}
+            />
+          </TestCase>
+        </TestSuite>
+      </Tester>
+
+      <Tester>
+        <TestSuite name="barPercentage">
+          <TestCase itShould="test StackedBar Chart barPercentage property with value is 1 or 0.5">
+            <BarChart
+              data={barData}
+              width={screenWidth}
+              height={220}
+              chartConfig={config}
+              yAxisLabel=""
+              yAxisSuffix=""
+            />
+            <Button
+              onPress={() => {
+                if (!configState) {
+                  setConfig(chartConfigVal2);
+                  setConfigState(true);
+                } else {
+                  setConfig(chartConfigVal);
+                  setConfigState(false);
+                }
+              }}
+              title={'Check'}
             />
           </TestCase>
         </TestSuite>
