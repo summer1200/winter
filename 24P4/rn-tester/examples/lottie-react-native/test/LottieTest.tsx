@@ -336,11 +336,29 @@ export default function LottieTest() {
                                 />
                             </View>
                         </TestCase>
+                        <TestCase itShould={'LottieView loop prop is false.'}>
+                            <View style={{ flex: 1, width: 300, height: 300 }}>
+                                <LottieView 
+                                    style={{ width: 300, height: 300 }} 
+                                    source={require("../assets/data_base64s.json")} 
+                                    autoPlay
+                                    loop={false}
+                                />
+                            </View>
+                        </TestCase>
                         <TestCase itShould={'LottieView autoPlay prop is true.'}>
                             <View style={{ flex: 1, width: 300, height: 300 }}>
                                 <LottieView style={{ width: 300, height: 300 }}
                                     source={require("../assets/data_base64s.json")}
                                     autoPlay={true}
+                                />
+                            </View>
+                        </TestCase>
+                        <TestCase itShould={'LottieView autoPlay prop is false.'}>
+                            <View style={{ flex: 1, width: 300, height: 300 }}>
+                                <LottieView style={{ width: 300, height: 300 }}
+                                    source={require("../assets/data_base64s.json")}
+                                    autoPlay={false}
                                 />
                             </View>
                         </TestCase>
@@ -413,6 +431,16 @@ export default function LottieTest() {
                                 expect(state).to.be.eq(true);
                             }}
                         />
+                        <TestCase itShould={'LottieView cacheComposition prop is true.'}>
+                            <View style={{ flex: 1 }}>
+                                <LottieView style={{ width: 300, height: 300 }}
+                                    source={require("../assets/data_base64s.json")}
+                                    duration={1000}
+                                    imageAssetsFolder={"../assets"}
+                                    cacheComposition={true}
+                                    autoPlay loop />
+                            </View>
+                        </TestCase>
                         <TestCase itShould={'LottieView cacheComposition prop is false.'}>
                             <View style={{ flex: 1 }}>
                                 <LottieView style={{ width: 300, height: 300 }}

@@ -58,9 +58,58 @@ export function StackedBarChartTest() {
   const [config, setConfig] = useState(chartConfigVal);
   const [configState, setConfigState] = useState(false);
   const [isHideLegend, setIsHideLegend] = useState(false);
+  const [widthVal, setWidthVal] = useState(screenWidth);
+  const [heightVal, setHeightVal] = useState(220);
 
   return (
     <ScrollView>
+      <Tester>
+        <TestSuite name="width">
+          <TestCase itShould="test StackedBar Chart width property with screen width">
+            <StackedBarChart
+              data={data}
+              width={widthVal}
+              height={220}
+              chartConfig={chartConfigVal}
+              hideLegend={false}
+            />
+            <Button
+              onPress={() => {
+                if (widthVal === screenWidth) {
+                  setWidthVal(screenWidth / 2);
+                } else {
+                  setWidthVal(screenWidth);
+                }
+              }}
+              title={'Check'}
+            />
+          </TestCase>
+        </TestSuite>
+      </Tester>
+
+      <Tester>
+        <TestSuite name="height">
+          <TestCase itShould="test StackedBar Chart height property with value 220">
+            <StackedBarChart
+              data={data}
+              width={screenWidth}
+              height={heightVal}
+              chartConfig={chartConfigVal}
+              hideLegend={false}
+            />
+            <Button
+              onPress={() => {
+                if (heightVal === 220) {
+                  setHeightVal(heightVal / 2);
+                } else {
+                  setHeightVal(220);
+                }
+              }}
+              title={'Check'}
+            />
+          </TestCase>
+        </TestSuite>
+      </Tester>
       <Tester>
         <TestSuite name="withVerticalLabels">
           <TestCase itShould="test StackedBar Chart withVerticalLabels property with value is true or false">

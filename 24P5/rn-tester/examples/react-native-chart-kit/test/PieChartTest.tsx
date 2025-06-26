@@ -65,9 +65,56 @@ export function PieChartTest() {
   const [padLeft, setPadLeft] = useState<string>('0');
   const [centerArr, setCenterArr] = useState<number[]>([10, 10]);
   const [chartState, setChartState] = useState(false);
+  const [widthVal, setWidthVal] = useState(screenWidth);
+  const [heightVal, setHeightVal] = useState(220);
 
   return (
     <ScrollView>
+      <Tester>
+        <TestSuite name="width">
+          <TestCase itShould="test Pie Chart width property with screen width">
+            <PieChart
+              data={data}
+              width={widthVal}
+              height={220}
+              chartConfig={chartConfig}
+            />
+            <Button
+              onPress={() => {
+                if (widthVal === screenWidth) {
+                  setWidthVal(screenWidth / 2);
+                } else {
+                  setWidthVal(screenWidth);
+                }
+              }}
+              title={'Check'}
+            />
+          </TestCase>
+        </TestSuite>
+      </Tester>
+
+      <Tester>
+        <TestSuite name="height">
+          <TestCase itShould="test Pie Chart height property with value 220">
+            <PieChart
+              data={data}
+              width={screenWidth}
+              height={heightVal}
+              chartConfig={chartConfig}
+            />
+            <Button
+              onPress={() => {
+                if (heightVal === 220) {
+                  setHeightVal(heightVal / 2);
+                } else {
+                  setHeightVal(220);
+                }
+              }}
+              title={'Check'}
+            />
+          </TestCase>
+        </TestSuite>
+      </Tester>
       <Tester>
         <TestSuite name="accessor">
           <TestCase itShould="test Pie Chart accessor property with value population or legendFontSize">

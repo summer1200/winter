@@ -32,9 +32,56 @@ export function ProgressChartTest() {
   const [strokeWidthVal, setStrokeWidthVal] = useState(16);
   const [radiusVal, setRadiusVal] = useState(32);
   const [isHideLegend, setIsHideLegend] = useState(false);
+  const [widthVal, setWidthVal] = useState(screenWidth);
+  const [heightVal, setHeightVal] = useState(220);
 
   return (
     <ScrollView>
+      <Tester>
+        <TestSuite name="width">
+          <TestCase itShould="test Progress Ring width property with screen width">
+            <ProgressChart
+              data={data}
+              width={widthVal}
+              height={220}
+              chartConfig={chartConfig}
+            />
+            <Button
+              onPress={() => {
+                if (widthVal === screenWidth) {
+                  setWidthVal(screenWidth / 2);
+                } else {
+                  setWidthVal(screenWidth);
+                }
+              }}
+              title={'Check'}
+            />
+          </TestCase>
+        </TestSuite>
+      </Tester>
+
+      <Tester>
+        <TestSuite name="height">
+          <TestCase itShould="test Progress Ring height property with value 220">
+            <ProgressChart
+              data={data}
+              width={screenWidth}
+              height={heightVal}
+              chartConfig={chartConfig}
+            />
+            <Button
+              onPress={() => {
+                if (heightVal === 220) {
+                  setHeightVal(heightVal / 2);
+                } else {
+                  setHeightVal(220);
+                }
+              }}
+              title={'Check'}
+            />
+          </TestCase>
+        </TestSuite>
+      </Tester>
       <Tester>
         <TestSuite name="strokeWidth">
           <TestCase itShould="test Progress Ring strokeWidth property with value is 16 or 8">
