@@ -568,13 +568,12 @@ function VideoControlsTest() {
       <Stack.Navigator initialRouteName="VideoPlayer Props Test"
         screenOptions={{
           header: ({ navigation, route, options, back }) => {
-
             return (
               <View style={[{ display: 'flex', alignItems: 'center', flexDirection: 'row', height: 60, backgroundColor: 'white' }]}>
                 {
                   back ? <Button title='返回' onPress={navigation.goBack} /> : undefined
                 }
-                <Text style={{paddingLeft: 10}}>{title}</Text>
+                <Text style={{paddingLeft: 10}}>{route.name}</Text>
               </View>
             );
           }
