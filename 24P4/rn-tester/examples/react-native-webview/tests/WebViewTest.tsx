@@ -35,7 +35,7 @@ import WebViewTestSetThirdPartyCookiesEnabled from "./webviewTest/SetThirdPartyC
 import WebViewTestForceDarkOn from "./webviewTest/ForceDarkOn"
 import WebViewTestMinimumFontSize from "./webviewTest/MinimumFontSize"
 import WebViewTestOnLoadStart from "./webviewTest/OnLoadStart"
-
+import WebViewTestOnBody from "./webviewTest/Body"
 
 
 
@@ -155,6 +155,10 @@ function TestPage() {
             </Page> 
             <Page name="EXAMPLE: WebViewTestOnLoadStart">
               <WebViewTestOnLoadStart />
+            </Page> 
+
+            <Page name="EXAMPLE: WebViewTestOnBody">
+              <WebViewTestOnBody />
             </Page> 
             
           </View>
