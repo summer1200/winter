@@ -7,7 +7,7 @@ import {
   NativeModules,
   TouchableHighlight,
   FlatList,
-  Alert,
+  ScrollView,
   Button,
   Platform,
 } from "react-native";
@@ -27,14 +27,14 @@ type TesterHarmonySkipProp =
   | boolean
   | string
   | {
-      arkTS: string | boolean;
-      cAPI: string | boolean;
-    };
+    arkTS: string | boolean;
+    cAPI: string | boolean;
+  };
 type TesterSkipProp =
   | {
-      android: string | boolean;
-      harmony: TesterHarmonySkipProp;
-    }
+    android: string | boolean;
+    harmony: TesterHarmonySkipProp;
+  }
   | string;
 
 function prepareSkipProp(
@@ -52,9 +52,9 @@ function prepareSkipProp(
     ? typeof skipProp === "string"
       ? skipProp
       : Platform.select({
-          android: skipProp?.android,
-          harmony: prepareHarmonySkipProp(skipProp?.harmony),
-        })
+        android: skipProp?.android,
+        harmony: prepareHarmonySkipProp(skipProp?.harmony),
+      })
     : undefined;
 }
 
@@ -157,6 +157,83 @@ export default function BleManagerDemos() {
       handleDiscoverPeripheral
     ),
   ];
+  const ListHeaderComponent = () => {
+    return <>
+      <TestCase.Manual
+        itShould="enableBluetooth:打开蓝牙"
+        tags={["C_API"]}
+        initialState={false}
+        arrange={({ setState }) => (
+          <Button
+            onPress={() => {
+              ReactNativeBleManager.enableBluetooth()
+                .then(() => {
+                  setResult("成功打开蓝牙");
+                  setState(true);
+                })
+                .catch(() => {
+                  setResult("蓝牙已打开");
+                  setState(true);
+                });
+            }}
+            title={"enableBluetooth"}
+          ></Button>
+        )}
+        assert={({ expect, state }) => {
+          expect(state).to.be.eq(true);
+        }}
+      />
+      <TestCase.Manual
+        itShould="start:初始化蓝牙"
+        tags={["C_API"]}
+        initialState={false}
+        arrange={({ setState }) => (
+          <Button
+            onPress={() => {
+              ReactNativeBleManager.start().then(() => {
+                setResult("蓝牙初始化成功");
+                setState(true);
+              });
+            }}
+            title="start"
+          ></Button>
+        )}
+        assert={({ expect, state }) => {
+          expect(state).to.be.eq(true);
+        }}
+      />
+      <TestCase.Manual
+        itShould="scan:扫描蓝牙"
+        tags={["C_API"]}
+        initialState={false}
+        arrange={({ setState }) => (
+          <Button
+            onPress={() => {
+              ReactNativeBleManager.scan(
+                ["00001888-0000-1000-8000-00805F9B34FB"],
+                0,
+                true,
+                {
+                  companion: true,
+                  matchMode: BleScanMatchMode.Aggressive,
+                  scanMode: BleScanMode.Balanced,
+                  reportDelay: 1,
+                  exactAdvertisingName: "",
+                }
+              ).then(() => {
+                setResult("扫描蓝牙中");
+                setState(true);
+              });
+            }}
+            title={"scan"}
+          ></Button>
+        )}
+        assert={({ expect, state }) => {
+          expect(state).to.be.eq(true);
+        }}
+      />
+    </>
+  }
 
   const renderItem = ({ item }: { item: Peripheral }) => {
     return (
@@ -398,7 +475,7 @@ export default function BleManagerDemos() {
                       setState(res !== 0 ? true : false);
                       setResult(res + "");
                     })
-                    .catch(() => {});
+                    .catch(() => { });
                 }}
                 title={"readRSSI"}
               ></Button>
@@ -537,9 +614,9 @@ export default function BleManagerDemos() {
                   ReactNativeBleManager.disconnect(item.id, true).then(() => {
                     setResult("成功断开连接");
                     setState(true);
-                  }).catch((err)=>{
+                  }).catch((err) => {
                     setResult("还未连接,不能断开连接");
-                    console.log("还未连接,不能断开连接",err)
+                    console.log("还未连接,不能断开连接", err)
                   });
                 }}
                 title={"disconnect"}
@@ -594,87 +671,17 @@ export default function BleManagerDemos() {
   return (
     <View>
       <Tester>
-        <View style={styles.inputArea}>
-          <Text style={styles.baseText}>{result}</Text>
-        </View>
+        <ScrollView style={styles.inputArea}>
+          <View style={styles.inputArea}>
+            <Text style={styles.baseText}>{result}</Text>
+          </View>
+        </ScrollView>
         <TestSuite name="Ble.manager">
-          <TestCase.Manual
-            itShould="enableBluetooth:打开蓝牙"
-            tags={["C_API"]}
-            initialState={false}
-            arrange={({ setState }) => (
-              <Button
-                onPress={() => {
-                  ReactNativeBleManager.enableBluetooth()
-                    .then(() => {
-                      setResult("成功打开蓝牙");
-                      setState(true);
-                    })
-                    .catch(() => {
-                      setResult("蓝牙已打开");
-                      setState(true);
-                    });
-                }}
-                title={"enableBluetooth"}
-              ></Button>
-            )}
-            assert={({ expect, state }) => {
-              expect(state).to.be.eq(true);
-            }}
-          />
-          <TestCase.Manual
-            itShould="start:初始化蓝牙"
-            tags={["C_API"]}
-            initialState={false}
-            arrange={({ setState }) => (
-              <Button
-                onPress={() => {
-                  ReactNativeBleManager.start().then(() => {
-                    setResult("蓝牙初始化成功");
-                    setState(true);
-                  });
-                }}
-                title="start"
-              ></Button>
-            )}
-            assert={({ expect, state }) => {
-              expect(state).to.be.eq(true);
-            }}
-          />
-          <TestCase.Manual
-            itShould="scan:扫描蓝牙"
-            tags={["C_API"]}
-            initialState={false}
-            arrange={({ setState }) => (
-              <Button
-                onPress={() => {
-                  ReactNativeBleManager.scan(
-                    ["00001888-0000-1000-8000-00805F9B34FB"],
-                    0,
-                    true,
-                    {
-                      companion: true,
-                      matchMode: BleScanMatchMode.Aggressive,
-                      scanMode: BleScanMode.Balanced,
-                      reportDelay: 1,
-                      exactAdvertisingName: "",
-                    }
-                  ).then(() => {
-                    setResult("扫描蓝牙中");
-                    setState(true);
-                  });
-                }}
-                title={"scan"}
-              ></Button>
-            )}
-            assert={({ expect, state }) => {
-              expect(state).to.be.eq(true);
-            }}
-          />
           <FlatList
             data={Array.from(peripherals.values())}
             contentContainerStyle={{ rowGap: 12 }}
             renderItem={renderItem}
+            ListHeaderComponent={ListHeaderComponent}
             keyExtractor={(item) => item.id}
             style={{ width: "100%", height: 280 }}
           />
@@ -704,8 +711,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#F1F3F5",
   },
   baseText: {
-    width: "100%",
-    height: "100%",
+    // width: "100%",
+    // height: "100%",
     fontWeight: "bold",
     textAlign: "center",
     fontSize: 16,
@@ -734,8 +741,8 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: "#000000",
     marginTop: 8,
-    justifyContent: "center",
-    alignItems: "center",
+    // justifyContent: "center",
+    // alignItems: "center",
     backgroundColor: "white",
   },
   baseArea: {
