@@ -6,7 +6,7 @@ import { TestCase, Tester } from '@rnoh/testerino';
 
 const WebViewDemo1 = (): ReactElement => {
     let uri = 'https://jsonplaceholder.typicode.com/posts';
-    let p = "Name=test&Password=test";
+    let p = "Name1#=test2!&Password3,=test4^";
     let source = { uri: uri, method: 'POST', body: p };
 
   return (
@@ -18,7 +18,7 @@ const WebViewDemo1 = (): ReactElement => {
 
 export default function WebViewTestOnBody() {
     let uri = 'https://jsonplaceholder.typicode.com/posts';
-    let p = "Name=test&Password=test";
+    let p = "Name1#=test2!&Password3,=test4^";
     let source = { uri: uri, method: 'POST', body: p, html: '' };
 
     let [start, setstart] = useState<number>(0);
