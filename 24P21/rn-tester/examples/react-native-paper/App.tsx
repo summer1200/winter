@@ -46,7 +46,7 @@ import BannerExample2 from './examples/BannerExample2';
 import BannerExample3 from './examples/BannerExample3';
 import CheckboxAndroid from './examples/CheckboxAndroid';
 import CheckboxIOS from './examples/CheckboxIOS';
-import CheckboxItem from './examples/CheckboxItem';
+// import CheckboxItem from './examples/CheckboxItem';
 import ListAccordion from './examples/ListAccordion';
 import ListAccordionBox from './examples/ListAccordionBox';
 import DataTableHeader from './examples/DataTableHeader';
@@ -103,9 +103,9 @@ function App() {
             <Page name="EXAMPLE: CheckboxIOS">
               <CheckboxIOS/>
             </Page>
-            <Page name="EXAMPLE: CheckboxItem">
+            {/* <Page name="EXAMPLE: CheckboxItem">
               <CheckboxItem/>
-            </Page>
+            </Page> */}
 
             <Page name="EXAMPLE: ChipExample">
               <ChipExample/>

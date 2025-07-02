@@ -480,6 +480,14 @@ export default function SwitchDemo() {
                             />
                         </View>
                     </TestCase>
+                    <TestCase itShould="testID:testID为test" tags={['C_API']} >
+                        <View style={{ height: 30 }}>
+                            <Switch
+                                value={true}
+                                testID={'test'}
+                            />
+                        </View>
+                    </TestCase>
                 </View>
             </Tester>
         </ScrollView>

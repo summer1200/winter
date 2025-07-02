@@ -318,7 +318,7 @@ export function CheckboxText() {
                 label:'Default ',
                 status:_getVisible('checkedDefault15') ? 'checked' : 'unchecked' as status,
                 onPress:_showCheckbox('checkedDefault15'),
-                onLongPress:_onLongPress
+                onLongPress:_showCheckbox('checkedDefault15')
             } 
         },
         {

@@ -349,7 +349,7 @@ export default function BlobUtilFetch() {
             />
               <TestCase
               key={`getInitStatus_9  `}
-              itShould={"fetch unloadprogress"}
+              itShould={"fetch uploadprogress"}
               tags={['C_API']}
               initialState={false}
               arrange={({ setState }) => {

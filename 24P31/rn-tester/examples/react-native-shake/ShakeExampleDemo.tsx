@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text } from 'react-native'
+import { Text, Button } from 'react-native'
 import { Tester, TestSuite, TestCase } from '@rnoh/testerino'
 import RNShake from 'react-native-shake';
 
@@ -16,6 +16,25 @@ export function ShakeExampleDemo() {
                         myComponent(setState, setResult)
                         return (
                             <Text>{result}</Text>
+                        );
+                    }}
+                    assert={async ({ expect, state }) => {
+                        expect(state).to.be.eq(true);
+                    }}
+                />
+                <TestCase
+                    itShould="remove(移除监听)"
+                    tags={['C_API']}
+                    initialState={false}
+                    arrange={({ setState }) => {
+                        return (
+                            <Button 
+                                title='removeAllListeners'
+                                onPress={async () => {
+                                    RNShake.removeAllListeners()
+                                    setState(true)
+                                }}
+                            />
                         );
                     }}
                     assert={async ({ expect, state }) => {
