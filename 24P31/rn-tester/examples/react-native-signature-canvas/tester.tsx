@@ -71,12 +71,12 @@ export function BgInfo() {
                             <Text>
                                 bgSrc：http://pngimg.com/uploads/circle/circle_PNG63.png
                             </Text>
-                            <Text>bgHeight:200</Text>
-                            <Text>bgWidth:300</Text>
+                            <Text>bgHeight:400</Text>
+                            <Text>bgWidth:400</Text>
                             <SignatureScreen
                                 bgSrc="http://pngimg.com/uploads/circle/circle_PNG63.png"
-                                bgWidth={200}
-                                bgHeight={300}
+                                bgWidth={400}
+                                bgHeight={400}
                             />
                         </View>
                     </TestCase>

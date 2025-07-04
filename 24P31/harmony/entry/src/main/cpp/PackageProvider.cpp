@@ -21,6 +21,7 @@
 #include "ViewPagerPackage.h"
 #include "DocumentPickerPackage.h"
 #include "ImageCropPickerPackage.h"
+#include "WebViewPackage.h"
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
@@ -47,6 +48,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
     std::make_shared<RNOpSqlitePackage>(ctx),
     std::make_shared<ViewPagerPackage>(ctx),
     std::make_shared<DocumentPickerPackage>(ctx),
+    std::make_shared<WebViewPackage>(ctx),
     std::make_shared<ImageCropPickerPackage>(ctx)
   };
 } 

@@ -35,6 +35,7 @@ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-skia/src/main/
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/op-sqlite/src/main/cpp" ./rn_op_sqlite)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-pager-view/src/main/cpp" ./pager_view)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-image-crop-picker/src/main/cpp" ./image-crop-picker)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-webview/src/main/cpp" ./webview)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -74,4 +75,5 @@ target_link_libraries(rnoh_app PUBLIC rnoh_rn_op_sqlite)
 target_link_libraries(rnoh_app PUBLIC rnoh_pager_view )
 target_link_libraries(rnoh_app PUBLIC rnoh_document_picker)
 target_link_libraries(rnoh_app PUBLIC rnoh_image_crop_picker)
+target_link_libraries(rnoh_app PUBLIC rnoh_webview)
 # RNOH_END: link_packages
