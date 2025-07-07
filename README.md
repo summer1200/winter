@@ -16,6 +16,8 @@ rntpc-tester-native
 ├── 2024-phase4-tester #（周文斌）支撑 RN 框架 CAPI 平台方案
 ├── 2024-phase5-tester # (黄腾坤) 支撑 4796 补充需求
 ├── 2024-phase6-tester # （丁成杰）润和 支撑 top225 应用体验优化
+├── 2024-phase7-tester # 自研库+新增需求库
+├── 2024-phase8-tester # （宋玉辉）-FP-4期-易宝
 ├── README.md
 └── tester # 公共工程
 ```
