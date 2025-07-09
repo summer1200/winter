@@ -55,12 +55,12 @@ export default class ScrollToAndOnScrollExample extends React.Component {
               'onMomentumScrollEnd' work well!
             </Text>
           ))}
-          <Animated.View style={this._stickyHeaderStyle}>
-          <TouchableOpacity  onPress={this._onNativeContentOffsetExtract}>
-            <Text>Test `onNativeContentOffsetExtract`</Text>
-           </TouchableOpacity>
-          </Animated.View>
         </SpringScrollView>
+        <Animated.View style={this._stickyHeaderStyle}>
+        <TouchableOpacity  onPress={this._onNativeContentOffsetExtract}>
+          <Text>Test `onNativeContentOffsetExtract`</Text>
+          </TouchableOpacity>
+        </Animated.View>
       </View>
     );
   }
