@@ -70,7 +70,7 @@ export default () => {
       <TestCase itShould="TabBar.Item selectedIcon" tags={['C_API']}>
         <TabBarSelectedIconTest />
       </TestCase>
-      <TestCase itShould="TabBar.Item iconStyle={ backgroundColor: 'blue' }, iconStyle={{ backgroundColor: 'green' }}" tags={['C_API']}>
+      <TestCase itShould="TabBar.Item iconStyle={{ width: 50, height: 50 }}, iconStyle={{ width: 20, height: 20 }}" tags={['C_API']}>
         <TabBarIconStyleTest />
       </TestCase>
     </TestSuite>
