@@ -1728,7 +1728,7 @@ export default () => {
                   <Text h1>Favorite 1</Text>
                 </TabView.Item>
                 <TabView.Item>
-                  <Text h1>Cart 2${Math.random()}</Text>
+                  <Text h1>Cart 2$0.2585</Text>
                 </TabView.Item>
               </TabView>
             </View>
