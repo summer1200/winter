@@ -18,7 +18,6 @@ import { componentBuilder } from "@react-native-oh-tpl/react-native-screens"
 import { RNCPicker, PICKER_TYPE } from "@react-native-oh-tpl/picker"
 import { WebView, WEB_VIEW } from "@react-native-oh-tpl/react-native-webview"
 import { LottieAnimationView, LOTTIE_TYPE } from "@react-native-oh-tpl/lottie-react-native"
-import { SVG_VIEW_TYPE_NAME, SVGView } from "@react-native-oh-tpl/svg"
 
 const arkTsComponentNames: Array<string> = [
   "SampleView",
@@ -28,7 +27,6 @@ const arkTsComponentNames: Array<string> = [
   PICKER_TYPE,
   WEB_VIEW,
   LOTTIE_TYPE,
-  SVG_VIEW_TYPE_NAME,
   "RNSScreen", "RNSFullWindowOverlay", "RNSModalScreen", "RNSScreenContainer", "RNSScreenNavigationContainer", "RNSScreenStack", "RNSScreenStackHeaderSubview", "RNSSearchBar", "RNSScreenStackHeaderConfig", "RNSScreenStackHeaderSubview"
 ];
 
@@ -57,12 +55,6 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
          }
     if (ctx.componentName === LOTTIE_TYPE) {
       LottieAnimationView({
-             ctx: ctx.rnComponentContext,
-             tag: ctx.tag
-             })
-        }
-	else if (ctx.componentName === SVG_VIEW_TYPE_NAME) {
-      SVGView({
              ctx: ctx.rnComponentContext,
              tag: ctx.tag
              })
