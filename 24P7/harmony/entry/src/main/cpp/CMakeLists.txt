@@ -22,6 +22,11 @@ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-safe-area-cont
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-ffmpeg-kit/src/main/cpp" ./ffmpeg-kit)
 add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-fs/src/main/cpp" ./fs)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/picker/src/main/cpp" ./picker)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-nested-scroll/src/main/cpp" ./nested-scroll)
+add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-webview/src/main/cpp" ./webview)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/lottie-react-native/src/main/cpp" ./lottie)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-pager-view/src/main/cpp" ./pager_view)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-svg/src/main/cpp" ./svg)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -44,4 +49,9 @@ target_link_libraries(rnoh_app PUBLIC rnoh_safe_area)
 target_link_libraries(rnoh_app PUBLIC rnoh_ffmpeg_kit)
 target_link_libraries(rnoh_app PUBLIC rnoh_fs)
 target_link_libraries(rnoh_app PUBLIC rnoh_picker)
+target_link_libraries(rnoh_app PUBLIC rnoh_nested_scroll)
+target_link_libraries(rnoh_app PUBLIC rnoh_webview)
+target_link_libraries(rnoh_app PUBLIC rnoh_lottie)
+target_link_libraries(rnoh_app PUBLIC rnoh_pager_view)
+target_link_libraries(rnoh_app PUBLIC rnoh_svg)
 # RNOH_END: link_packages

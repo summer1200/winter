@@ -9,6 +9,11 @@
 #include "FFmpegKitPackage.h"
 #include "RNFSPackage.h"
 #include "PickerPackage.h"
+#include "NestedScrollViewPackage.h"
+#include "WebViewPackage.h"
+#include "LottieAnimationViewPackage.h"
+#include "ViewPagerPackage.h"
+#include "SVGPackage.h"
 
 
 using namespace rnoh;
@@ -26,5 +31,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 	std::make_shared<FFmpegKitPackage>(ctx),
 	std::make_shared<RNFSPackage>(ctx),
 	std::make_shared<PickerPackage>(ctx),
+	std::make_shared<NestedScrollViewPackage>(ctx),
+	std::make_shared<WebViewPackage>(ctx),
+	std::make_shared<LottieAnimationViewPackage>(ctx),
+	std::make_shared<ViewPagerPackage>(ctx),
+	std::make_shared<SVGPackage>(ctx),
   };
 } 
