@@ -16,6 +16,38 @@ class AvoidKeyboard extends Component {
                 placeholder="Write your message"
                 underlineColorAndroid="transparent"
                 style={styles.input}/>
+            <TextInput
+                placeholder="Write your message"
+                underlineColorAndroid="transparent"
+                style={styles.input}/>
+            <TextInput
+                placeholder="Write your message"
+                underlineColorAndroid="transparent"
+                style={styles.input}/>
+            <TextInput
+                placeholder="Write your message"
+                underlineColorAndroid="transparent"
+                style={styles.input}/>
+            <TextInput
+                placeholder="Write your message"
+                underlineColorAndroid="transparent"
+                style={styles.input}/>
+            <TextInput
+                placeholder="Write your message"
+                underlineColorAndroid="transparent"
+                style={styles.input}/>
+            <TextInput
+                placeholder="Write your message"
+                underlineColorAndroid="transparent"
+                style={styles.input}/>
+            <TextInput
+                placeholder="Write your message"
+                underlineColorAndroid="transparent"
+                style={styles.input}/>
+            <TextInput
+                placeholder="Write your message"
+                underlineColorAndroid="transparent"
+                style={styles.input}/>
         </ScrollView>
         <KeyboardAccessoryView
           avoidKeyboard={true}

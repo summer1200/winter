@@ -11,12 +11,44 @@ class AvoidKeyboard2 extends Component {
     const { text } = this.state;
     return (
       <View style={styles.container}>
-        <ScrollView>
-            <TextInput
-                placeholder="Write your message"
-                underlineColorAndroid="transparent"
-                style={styles.input}/>
-        </ScrollView>
+              <ScrollView>
+                  <TextInput
+                      placeholder="Write your message"
+                      underlineColorAndroid="transparent"
+                      style={styles.input}/>
+                  <TextInput
+                      placeholder="Write your message"
+                      underlineColorAndroid="transparent"
+                      style={styles.input}/>
+                  <TextInput
+                      placeholder="Write your message"
+                      underlineColorAndroid="transparent"
+                      style={styles.input}/>
+                  <TextInput
+                      placeholder="Write your message"
+                      underlineColorAndroid="transparent"
+                      style={styles.input}/>
+                  <TextInput
+                      placeholder="Write your message"
+                      underlineColorAndroid="transparent"
+                      style={styles.input}/>
+                  <TextInput
+                      placeholder="Write your message"
+                      underlineColorAndroid="transparent"
+                      style={styles.input}/>
+                  <TextInput
+                      placeholder="Write your message"
+                      underlineColorAndroid="transparent"
+                      style={styles.input}/>
+                  <TextInput
+                      placeholder="Write your message"
+                      underlineColorAndroid="transparent"
+                      style={styles.input}/>
+                  <TextInput
+                      placeholder="Write your message"
+                      underlineColorAndroid="transparent"
+                      style={styles.input}/>
+              </ScrollView>
         <KeyboardAccessoryView
           avoidKeyboard={false}
           >
