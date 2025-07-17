@@ -16,6 +16,8 @@ import { createRNPackages } from '../RNPackagesFactory';
 import { RNCVideo, RNC_VIDEO_TYPE } from "@react-native-oh-tpl/react-native-video"
 import { componentBuilder } from "@react-native-oh-tpl/react-native-screens"
 import { RNCPicker, PICKER_TYPE } from "@react-native-oh-tpl/picker"
+import { WebView, WEB_VIEW } from "@react-native-oh-tpl/react-native-webview"
+import { LottieAnimationView, LOTTIE_TYPE } from "@react-native-oh-tpl/lottie-react-native"
 
 const arkTsComponentNames: Array<string> = [
   "SampleView",
@@ -23,6 +25,8 @@ const arkTsComponentNames: Array<string> = [
   "PropsDisplayer",
   RNC_VIDEO_TYPE,
   PICKER_TYPE,
+  WEB_VIEW,
+  LOTTIE_TYPE,
   "RNSScreen", "RNSFullWindowOverlay", "RNSModalScreen", "RNSScreenContainer", "RNSScreenNavigationContainer", "RNSScreenStack", "RNSScreenStackHeaderSubview", "RNSSearchBar", "RNSScreenStackHeaderConfig", "RNSScreenStackHeaderSubview"
 ];
 
@@ -43,6 +47,18 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
              tag: ctx.tag
              })
          }
+    if (ctx.componentName === WEB_VIEW) {
+      WebView({
+             ctx: ctx.rnComponentContext,
+             tag: ctx.tag
+             })
+         }
+    if (ctx.componentName === LOTTIE_TYPE) {
+      LottieAnimationView({
+             ctx: ctx.rnComponentContext,
+             tag: ctx.tag
+             })
+        }
   }
   .position({ x: 0, y: 0 })
 

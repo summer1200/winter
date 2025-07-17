@@ -31,6 +31,12 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Video',
     module: require('../examples/react-native-ffmpeg-kit/main').default,
   },
+  {
+    key: 'react-native-nested-scroll',
+    category: 'UI',
+    module: require('../examples/react-native-nested-scroll/Home').default,
+  },
+  
 ];
 
 const APIs: Array<RNTesterModuleInfo> = [

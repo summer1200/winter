@@ -7,7 +7,10 @@ import { GestureHandlerPackage } from '@react-native-oh-tpl/react-native-gesture
 import {SafeAreaViewPackage} from '@react-native-oh-tpl/react-native-safe-area-context/ts';
 import { FFmpegKitPackage } from '@react-native-oh-tpl/react-native-ffmpeg-kit/ts';
 import { FsPackage } from '@react-native-ohos/react-native-fs/ts';
-import { RNCPickerPackage } from "@react-native-oh-tpl/picker/ts"
+import { RNCPickerPackage } from "@react-native-oh-tpl/picker/ts";
+import { WebViewPackage } from '@react-native-oh-tpl/react-native-webview/ts';
+import {LottieAnimationViewPackage} from '@react-native-oh-tpl/lottie-react-native/ts';
+import { ViewPagerPackage } from '@react-native-oh-tpl/react-native-pager-view/ts';
 
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -21,5 +24,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 	  new FFmpegKitPackage(ctx),
 	  new FsPackage(ctx),
 	  new RNCPickerPackage(ctx),
+	  new WebViewPackage(ctx),
+	  new LottieAnimationViewPackage(ctx),
+	  new ViewPagerPackage(ctx),
+	  
   ];
 }

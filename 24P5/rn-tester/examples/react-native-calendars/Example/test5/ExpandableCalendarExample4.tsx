@@ -1,4 +1,4 @@
-import React, { useState, useRef,useCallback } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { View, Text, Button, StyleSheet, ScrollView } from 'react-native';
 import { ExpandableCalendar, CalendarProvider, Agenda } from 'react-native-calendars';
 import { Tester, TestCase, TestSuite } from '@rnoh/testerino';
@@ -19,37 +19,34 @@ export function ExpandableCalendarExample4() {
 
     const onDayPress = useCallback((day) => {
         setSelectedDate(day.dateString);
-      }, [selectedDate]);
-    
+    }, [selectedDate]);
+
     return <ScrollView style={styles.container}>
-        
-       
-        <Tester>
-            <TestSuite name='disableWeekScroll'>
-                <TestCase itShould="test ExpandableCalendar disableWeekScroll property with the vlaue true">
-                    <CalendarProvider date={'2012-5-8'}>
-                        <ExpandableCalendar
-                            disableWeekScroll={true}
-                        />
-                    </CalendarProvider>
-                </TestCase>
-            </TestSuite>
-        </Tester>
+        <View style={styles.testVertical}>
+            <Text style={styles.testSuiteHeader}>disableWeekScroll</Text>
+            <View style={styles.viewContainer}>
+                <Text style={styles.textDetails}>test ExpandableCalendar disableWeekScroll property with the vlaue true</Text>
+                <Text style={styles.testCaseStatus}>Example</Text>
+            </View>
+            <CalendarProvider date={'2012-5-8'}>
+                <ExpandableCalendar
+                    disableWeekScroll={true}
+                />
+            </CalendarProvider>
+        </View>
 
-        <Tester>
-            <TestSuite name='disableWeekScroll'>
-                <TestCase itShould="test ExpandableCalendar disableWeekScroll property with the vlaue false">
-                    <CalendarProvider date={'2012-5-8'}>
-                        <ExpandableCalendar
-                            disableWeekScroll={false}
-                        />
-                    </CalendarProvider>
-                </TestCase>
-            </TestSuite>
-        </Tester>
-
-        
-
+        <View style={styles.testVertical}>
+            <Text style={styles.testSuiteHeader}>disableWeekScroll</Text>
+            <View style={styles.viewContainer}>
+                <Text style={styles.textDetails}>test ExpandableCalendar disableWeekScroll property with the vlaue false</Text>
+                <Text style={styles.testCaseStatus}>Example</Text>
+            </View>
+            <CalendarProvider date={'2012-5-8'}>
+                <ExpandableCalendar
+                    disableWeekScroll={false}
+                />
+            </CalendarProvider>
+        </View>
     </ScrollView >
 }
 
@@ -73,5 +70,33 @@ const styles = StyleSheet.create({
         paddingLeft: 20,
         paddingRight: 20
     },
+    testSuiteHeader: {
+        width: '100%',
+        fontWeight: 'bold',
+        color: '#EEE'
+    },
+    testCaseStatus: {
+        width: 72,
+        height: '100%',
+        fontSize: 12,
+        fontWeight: 'bold',
+        textAlign: 'right',
+        color: '#AAA',
+    },
+    textDetails: {
+        width: '70%',
+        padding: 2,
+        fontSize: 10,
+        color: 'white',
+        marginBottom: 16,
+        backgroundColor: 'rgba(0,0,0,0.1)'
+    },
+    testVertical: {
+        marginVertical: 20,
+    },
+    viewContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between'
+    }
 })
 

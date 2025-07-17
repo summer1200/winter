@@ -1,4 +1,4 @@
-import React, { useState, useRef,useCallback } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { View, Text, Button, StyleSheet, ScrollView } from 'react-native';
 import { ExpandableCalendar, CalendarProvider, Agenda } from 'react-native-calendars';
 import { Tester, TestCase, TestSuite } from '@rnoh/testerino';
@@ -19,23 +19,22 @@ export function ExpandableCalendarExample5() {
 
     const onDayPress = useCallback((day) => {
         setSelectedDate(day.dateString);
-      }, [selectedDate]);
-    
+    }, [selectedDate]);
+
     return <ScrollView style={styles.container}>
-        
-        <Tester>
-            <TestSuite name='closeThreshold'>
-                <TestCase itShould="test ExpandableCalendar closeThreshold property with the vlaue 10">
-                    <CalendarProvider date={'2012-5-8'}>
-                        <ExpandableCalendar
-                            closeThreshold={10}
-                        />
-                    </CalendarProvider>
-                </TestCase>
-            </TestSuite>
-        </Tester>
 
-
+        <View style={styles.testVertical}>
+            <Text style={styles.testSuiteHeader}>closeThreshold</Text>
+            <View style={styles.viewContainer}>
+                <Text style={styles.textDetails}>test ExpandableCalendar closeThreshold property with the vlaue 10</Text>
+                <Text style={styles.testCaseStatus}>Example</Text>
+            </View>
+            <CalendarProvider date={'2012-5-8'}>
+                <ExpandableCalendar
+                    closeThreshold={10}
+                />
+            </CalendarProvider>
+        </View>
         <Tester>
             <TestSuite name='onCalendarToggled'>
                 <TestCase
@@ -85,5 +84,33 @@ const styles = StyleSheet.create({
         paddingLeft: 20,
         paddingRight: 20
     },
+    testSuiteHeader: {
+        width: '100%',
+        fontWeight: 'bold',
+        color: '#EEE'
+    },
+    testCaseStatus: {
+        width: 72,
+        height: '100%',
+        fontSize: 12,
+        fontWeight: 'bold',
+        textAlign: 'right',
+        color: '#AAA',
+    },
+    textDetails: {
+        width: '70%',
+        padding: 2,
+        fontSize: 10,
+        color: 'white',
+        marginBottom: 16,
+        backgroundColor: 'rgba(0,0,0,0.1)'
+    },
+    testVertical: {
+        marginVertical: 20,
+    },
+    viewContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between'
+    }
 })
 
