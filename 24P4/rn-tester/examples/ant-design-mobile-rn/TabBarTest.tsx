@@ -70,7 +70,7 @@ export default () => {
       <TestCase itShould="TabBar.Item selectedIcon" tags={['C_API']}>
         <TabBarSelectedIconTest />
       </TestCase>
-      <TestCase itShould="TabBar.Item iconStyle={{ width: 50, height: 50 }}, iconStyle={{ width: 20, height: 20 }}" tags={['C_API']}>
+      <TestCase itShould="TabBar.Item iconStyle={{ width: 30, height: 30, backgroundColor: 'blue' }}, iconStyle={{ width: 20, height: 20, backgroundColor: 'green' }}" tags={['C_API']}>
         <TabBarIconStyleTest />
       </TestCase>
     </TestSuite>
@@ -427,16 +427,16 @@ function TabBarIconStyleTest() {
         tintColor="#33A3F4"
         barTintColor="#f5f5f5">
         <TabBar.Item
-          icon={<Icon name="ordered-list" color='pink' />}
-          iconStyle={{ width: 50, height: 50 }}
+          icon={require('./assets/antdesign.png')}
+          iconStyle={{ width: 30, height: 30, backgroundColor: 'blue' }}
           title="Koubei"
           selected={selectedTab === 'redTab'}
           onPress={() => onChangeTab('redTab')}>
           {renderContent('Koubei Tab')}
         </TabBar.Item>
         <TabBar.Item
-          icon={<Icon name="user" color='blue' />}
-          iconStyle={{ width: 50, height: 50 }}
+          icon={require('./assets/antdesign.png')}
+          iconStyle={{ width: 30, height: 30, backgroundColor: 'blue' }}
           title="My"
           selected={selectedTab === 'yellowTab'}
           onPress={() => onChangeTab('yellowTab')}>
@@ -448,16 +448,16 @@ function TabBarIconStyleTest() {
         tintColor="#33A3F4"
         barTintColor="#f5f5f5">
         <TabBar.Item
-          icon={<Icon name="ordered-list" color='pink' />}
-          iconStyle={{ width: 20, height: 20 }}
+          icon={require('./assets/antdesign.png')}
+          iconStyle={{ width: 20, height: 20, backgroundColor: 'green' }}
           title="Koubei"
           selected={selectedTab === 'redTab'}
           onPress={() => onChangeTab('redTab')}>
           {renderContent('Koubei Tab')}
         </TabBar.Item>
         <TabBar.Item
-          icon={<Icon name="user" color='green' />}
-          iconStyle={{ width: 20, height: 20 }}
+          icon={require('./assets/antdesign.png')}
+          iconStyle={{ width: 20, height: 20, backgroundColor: 'green' }}
           title="My"
           selected={selectedTab === 'yellowTab'}
           onPress={() => onChangeTab('yellowTab')}>
