@@ -20,7 +20,7 @@ const source = [
 export const FastImagePreloadExample = () => {
     const [show, setShow] = useState(false)
     const [i, setI] = useState(0);
-    const [ url, bust ] = useState('https://gitee.com/kongchuiyu1/test/raw/master/1724492090596.jpg')
+    const [ url, bust ] = useState('https://pic2.zhimg.com/v2-f5d7b263766067845e44b27de925c3ad_1440w.gif')
 
     const preload = () => {
         FastImage.preload([{ uri: url }])
