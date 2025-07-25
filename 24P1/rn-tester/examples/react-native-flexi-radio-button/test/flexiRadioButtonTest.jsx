@@ -128,6 +128,7 @@ let basicStyles = StyleSheet.create({
 let customStyles = StyleSheet.create({
     container: {
         marginTop: 40,
+        marginBottom:40,
         height: 500,
         width: 350
     },
