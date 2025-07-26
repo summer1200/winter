@@ -152,7 +152,7 @@ export default () => {
         </NoticeBar>
       </TestCase>
       <TestCase itShould="NoticeBar marqueeProps={{ loop: true, wrapStyle:{backgroundColor:'red'} }}" tags={['C_API']}>
-        <NoticeBar marqueeProps={{ loop: true, wrapStyle: { backgroundColor: 'red' } }} mode='closable'>
+        <NoticeBar marqueeProps={{ loop: true, wrapStyle: { backgroundColor: 'red' }, style: { fontSize: 16, color: 'red' } }} mode='closable'>
           {'Notice: The arrival time of incomes and transfers of Yu E Bao will bedelayed during National Day.'}
         </NoticeBar>
       </TestCase>
