@@ -66,7 +66,7 @@ const basicCases: CaseParams[] = [
             {
                 width:90,
                 height: 60,
-                href: 'https://live.mdnplay.dev/zh-CN/docs/Web/SVG/Element/image/mdn_logo_only_color.png',
+                href: 'https://www.harmonyos.com/resource/image/img_DLP_kaifataojian-1105.png',
             },
             {
                 width:90,
@@ -76,7 +76,7 @@ const basicCases: CaseParams[] = [
             {
                 width:90,
                 height: 60,
-                href: 'https://www.ppwlicensing.com/data/upload/portal/20190610/5cfdf0860f624.jpg',
+                href: 'https://device.harmonyos.com/resource/image/home/smart-transportation.jpg',
             },
             {
                 width:90,
