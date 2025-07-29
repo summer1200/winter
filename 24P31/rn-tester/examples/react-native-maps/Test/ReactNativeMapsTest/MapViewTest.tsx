@@ -659,7 +659,7 @@ export class MapViewTest extends React.Component<any, any> {
         <View style={styles.container}>
           {mapView}
         </View>
-        <View style={{ minHeight: 50 }}>
+        <View style={{ minHeight: 50 , backgroundColor: 'skyblue'}}>
           <Text>{this.state.apiCallbackText}</Text>
         </View>
         {/* @ts-ignore */}
