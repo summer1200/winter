@@ -77,14 +77,14 @@ export default function ProgressViewDemo() {
 
                                     />
                                     <Button title={"add 0.1"} onPress={() => {
-                                        if (getInitStatu_2progress < 1.1) {
-                                            setGetInitStatu_2progressProgress(getInitStatu_2progress + 0.1)
+                                        if (getInitStatu_2progress < 1) {
+                                            setGetInitStatu_2progressProgress((getInitStatu_2progress*10 + 0.1*10) / 10)
                                             setState(true)
                                         }
                                     }}></Button>
                                     <Button title={"sub 0.1"} onPress={() => {
                                         if (getInitStatu_2progress > 0) {
-                                            setGetInitStatu_2progressProgress(getInitStatu_2progress - 0.1)
+                                            setGetInitStatu_2progressProgress((getInitStatu_2progress*10 - 0.1*10) / 10)
                                             setState(true)
                                         }
                                     }}></Button>

@@ -66,7 +66,7 @@ const BottomSheetViewBackdropComponentDemo = () => {
 
 const styles = StyleSheet.create({
   container: {
-    height:'85%',
+    height:'92%',
     backgroundColor: 'grey',
   },
 });
