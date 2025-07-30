@@ -36,7 +36,7 @@ import WebViewTestForceDarkOn from "./webviewTest/ForceDarkOn"
 import WebViewTestMinimumFontSize from "./webviewTest/MinimumFontSize"
 import WebViewTestOnLoadStart from "./webviewTest/OnLoadStart"
 import WebViewTestOnBody from "./webviewTest/Body"
-
+import LoadEndAfterOnprogressChange from "./webviewTest/LoadEndAfterOnprogressChange"
 
 
 function TestPage() {
@@ -159,6 +159,9 @@ function TestPage() {
 
             <Page name="EXAMPLE: WebViewTestOnBody">
               <WebViewTestOnBody />
+            </Page> 
+            <Page name="EXAMPLE: LoadEndAfterOnprogressChange">
+              <LoadEndAfterOnprogressChange />
             </Page> 
             
           </View>
