@@ -136,18 +136,33 @@ const copy10 = `
 ###### 六级标题
 `;
 const rules = {
-  heading1: (node, children, parent, styles) => (
-    <Text key={getUniqueID()} style={[styles.heading, styles.heading1]}>
+  heading1: (node, children, parent, defaultStyles) => (
+    <Text key={getUniqueID()} style={[styles.heading, styles.heading1, defaultStyles.heading, defaultStyles.heading1]}>
       [{children}]
     </Text>
   ),
-  heading2: (node, children, parent, styles) => (
-    <Text key={getUniqueID()} style={[styles.heading, styles.heading2]}>
+  heading2: (node, children, parent, defaultStyles) => (
+    <Text key={getUniqueID()} style={[styles.heading, styles.heading2, defaultStyles.heading, defaultStyles.heading2]}>
       [{children}]
     </Text>
   ),
-  heading3: (node, children, parent, styles) => (
-    <Text key={getUniqueID()} style={[styles.heading, styles.heading3]}>
+  heading3: (node, children, parent, defaultStyles) => (
+    <Text key={getUniqueID()} style={[styles.heading, styles.heading3, defaultStyles.heading, defaultStyles.heading3]}>
+      [{children}]
+    </Text>
+  ),
+  heading4: (node, children, parent, defaultStyles) => (
+    <Text key={getUniqueID()} style={[styles.heading, styles.heading4, defaultStyles.heading, defaultStyles.heading4]}>
+      [{children}]
+    </Text>
+  ),
+  heading5: (node, children, parent, defaultStyles) => (
+    <Text key={getUniqueID()} style={[styles.heading, styles.heading5, defaultStyles.heading, defaultStyles.heading5]}>
+      [{children}]
+    </Text>
+  ),
+  heading6: (node, children, parent, defaultStyles) => (
+    <Text key={getUniqueID()} style={[styles.heading, styles.heading6, defaultStyles.heading, defaultStyles.heading6]}>
       [{children}]
     </Text>
   ),
