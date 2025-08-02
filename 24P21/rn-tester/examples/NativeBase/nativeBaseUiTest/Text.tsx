@@ -134,25 +134,25 @@ const TextTest = () => {
                 <Text>noOfLines</Text>
                 <View style={styles.subSection}>
                   <Text noOfLines={2}>
-                    noOfLines=2 Taj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
+                    Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
                     Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
                     Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
                     Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
-                    Mahal-boldTaj Mahal-bold
+                    Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
                   </Text>
                   <Text noOfLines={3}>
-                    noOfLines=3 Taj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
+                    Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
                     Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
                     Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
                     Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
-                    Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-bold
+                    Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj 
                   </Text>
                   <Text>
-                    Taj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
                     Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
                     Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
                     Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
-                    Mahal-boldTaj Mahal-boldTaj Mahal-bold
+                    Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj
+                    Mahal-boldTaj Mahal-boldTaj Mahal-boldTaj 
                   </Text>
                 </View>
               </View>
