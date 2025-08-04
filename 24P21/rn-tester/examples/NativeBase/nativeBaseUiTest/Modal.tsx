@@ -41,6 +41,7 @@ const ModalTest = () => {
 
   const initialRef = useRef(null);
   const finalRef = useRef(null);
+  const initialRef2 = useRef(null);
 
   return (
     <>
@@ -428,6 +429,7 @@ const ModalTest = () => {
                     <Modal
                       isOpen={isOpen8}
                       onClose={() => setIsOpen8(!isOpen8)}
+                      initialFocusRef={initialRef2}
                       finalFocusRef={finalRef}>
                       <Modal.Content>
                         <Modal.CloseButton />
@@ -435,7 +437,7 @@ const ModalTest = () => {
                         <Modal.Body>
                           <FormControl>
                             <FormControl.Label>Name2</FormControl.Label>
-                            <Input />
+                            <Input ref={initialRef} />
                           </FormControl>
                           <FormControl mt="3">
                             <FormControl.Label>Email2</FormControl.Label>
