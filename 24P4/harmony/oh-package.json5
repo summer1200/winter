@@ -12,6 +12,6 @@
   },
   "overrides": {
     "@rnoh/react-native-openharmony": "file:./react_native_openharmony/react_native_openharmony-5.0.0.810.har",
-    "@ohos/materialprogressbar": "2.0.3-rc.0"
+    "@ohos/materialprogressbar": "2.1.3-rc.0"
   }
 }
