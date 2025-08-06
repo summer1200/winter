@@ -66,7 +66,7 @@ const basicCases: CaseParams[] = [
             {
                 width:90,
                 height: 60,
-                href: 'https://images.unsplash.com/photo-1624916888351-a18f955a1b93?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&ixid=MnwxfDB8MXxyYW5kb218MHx8fHx8fHx8MTYyNzQ0NTE1Nw&ixlib=rb-1.2.1&q=80&w=300',
+                href: 'https://octodex.github.com/images/Robotocat.png',
             },
             {
                 width:90,
@@ -76,7 +76,7 @@ const basicCases: CaseParams[] = [
             {
                 width:90,
                 height: 60,
-                href: 'https://images.unsplash.com/photo-1624916888351-a18f955a1b93?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&ixid=MnwxfDB8MXxyYW5kb218MHx8fHx8fHx8MTYyNzQ0NTE1Nw&ixlib=rb-1.2.1&q=80&w=300',
+                href: 'https://res.vmallres.com/cmscdn/CN/2023-09/d26ad590e23f41fbabfb7657d32f48f9.jpg',
             },
             {
                 width:90,
