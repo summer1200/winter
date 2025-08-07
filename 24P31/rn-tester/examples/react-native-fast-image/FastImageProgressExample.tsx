@@ -43,6 +43,11 @@ export const FastImageProgressExample = () => {
         onLoadEnd={() => { }}
         onLayout={(e) => { setState(s => ({ ...s, layout: e })); }}
       />
+      <View>
+        <Button
+          onPress={()=>{setImageUrl('https://res.vmallres.com//uomcdn/CN/pms/202405/9F47CCC9E8C2DB0FE903BFC4135ADB8B.jpg?timestamp='+new Date().getTime())}}
+          text='reload' />
+      </View>
       <TestCase itShould='onLoad'>
         <Text>
           onLoad
