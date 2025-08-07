@@ -353,7 +353,7 @@ export function AvatarTest() {
                   setonLoadEndText('组件onLoadEnd触发完毕')
                 }}
                 onLoad={() => {
-                  setonLoadText('组件onLayout触发完毕')
+                  setonLoadText('组件onLoad触发完毕')
                 }}
               />
             </View>
@@ -381,7 +381,7 @@ export function AvatarTest() {
                   setonLoadEndText2('组件onLoadEnd触发完毕')
                 }}
                 onLoad={() => {
-                  setonLoadText2('组件onLayout触发完毕')
+                  setonLoadText2('组件onLoad触发完毕')
                 }}
               />
             </View>
