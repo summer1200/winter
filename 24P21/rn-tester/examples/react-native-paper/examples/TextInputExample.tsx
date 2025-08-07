@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {ScrollView, StyleSheet} from 'react-native';
+import {ScrollView, StyleSheet, Pressable} from 'react-native';
 import {HelperText, MD2Colors, MD3Colors, Text, TextInput} from 'react-native-paper';
 import {TestSuite,TestCase,Tester} from '@rnoh/testerino';
 import { RenderProps } from 'react-native-paper/lib/typescript/components/TextInput/types';
@@ -634,22 +634,29 @@ function TextInputDemo() {
      {TextInputAffixProps.map((item) => {
           return (
             <TestCase itShould={item.key}  key={item.key}>
+              <Pressable onPress={item?.value?.onPress || item?.value?.onLayout || null}>
                  <TextInput
                     mode="outlined"
                     label="Outlined input"
                     placeholder="Type something"
-                    right={<TextInput.Affix {...item.value} />}/>
+                    right={<TextInput.Affix {...item.value} />}
+                    style={{ pointerEvents: "box-only" }}
+                  />
+              </Pressable>
             </TestCase>
           );
         })},
            {TextInputIconProps.map((item) => {
           return (
             <TestCase itShould={item.key}  key={item.key}>
+              <Pressable onPress={item?.value?.onPress || null}>
               <TextInput
                 label="Password"
                 secureTextEntry
                 right={<TextInput.Icon {...item.value} />}
+                style={{ pointerEvents: "box-only" }}
               />
+              </Pressable>
             </TestCase>
           );
         })},
