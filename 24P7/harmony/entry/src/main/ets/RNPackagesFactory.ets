@@ -10,6 +10,7 @@ import { FsPackage } from '@react-native-ohos/react-native-fs/ts';
 import { RNCPickerPackage } from "@react-native-oh-tpl/picker/ts";
 import { WebViewPackage } from '@react-native-oh-tpl/react-native-webview/ts';
 import {LottieAnimationViewPackage} from '@react-native-oh-tpl/lottie-react-native/ts';
+import { RNSoundPlayerPackage } from '@react-native-ohos/react-native-sound-player/ts';
 import { ViewPagerPackage } from '@react-native-oh-tpl/react-native-pager-view/ts';
 
 
@@ -26,6 +27,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 	  new RNCPickerPackage(ctx),
 	  new WebViewPackage(ctx),
 	  new LottieAnimationViewPackage(ctx),
+	  new RNSoundPlayerPackage(ctx),
 	  new ViewPagerPackage(ctx),
 	  
   ];
