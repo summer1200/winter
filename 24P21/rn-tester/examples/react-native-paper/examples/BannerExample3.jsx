@@ -5,14 +5,16 @@ import {
     View,
     Image,
     Text,
-    Animated
+    Animated,
+    Button
 } from 'react-native';
 
 import {
-    Banner, Button, MD2Colors,
+    Banner, MD2Colors,
 } from 'react-native-paper';
 import { TestSuite, TestCase, Tester } from '@rnoh/testerino';
 import { useRef, useState, forwardRef, useImperativeHandle } from 'react';
+import { hide } from 'yargs';
 
 const ForwardedBanner = forwardRef((props, ref) => {
     const [visible, setVisible] = useState(true);
@@ -28,7 +30,7 @@ const ForwardedBanner = forwardRef((props, ref) => {
             theme={{colors:{
                 primary: "rgb(220, 184, 255)"
               }}}
-            actions={[{ label: '关闭', onPress: () => setVisible(false) }]}
+            actions={[{ label: '关闭', onPress: () => {setVisible(false);props.hideB(false)} }]}
         >
             {props.children}
         </Banner>
@@ -37,21 +39,21 @@ const ForwardedBanner = forwardRef((props, ref) => {
 
 export function BannerTest() {
     const bannerRef = useRef(null); // 创建一个 ref
-
+    const [visibleB, setVisibleB] = useState(true);
     const hideBanner = () => {
         if (bannerRef.current) {
             bannerRef.current.hide(); // 调用子组件的关闭方法
         }
+        setVisibleB(false);
     };
-
     return (
         <ScrollView>
             <Tester>
                 <TestSuite name='Banner' >
                     <TestCase itShould={'ref组件是属于Banner的子组件,可以通过ref调用Banner的内部方法,例如这里通过ref组件来管理其可见性'} >
                         <View style={{ padding: 16 }}>
-                            <ForwardedBanner ref={bannerRef}>ref组件是属于Banner的子组件,可以通过ref调用Banner的内部方法,例如这里通过ref组件来管理其可见性</ForwardedBanner>
-                            <Button title="手动关闭" onPress={hideBanner} /> {/* 手动关闭按钮 */}
+                            <ForwardedBanner ref={bannerRef} hideB={setVisibleB}>ref组件是属于Banner的子组件,可以通过ref调用Banner的内部方法,例如这里通过ref组件来管理其可见性</ForwardedBanner>
+                            {visibleB && <Button title="手动关闭" onPress={hideBanner} />} {/* 手动关闭按钮 */}
                         </View>
                     </TestCase>
                 </TestSuite>

@@ -272,19 +272,19 @@ export const TabViewExamples = () => {
       }
     },
     {
-      title: '{borderRadius:10,borderColor:red,borderWidth:2}',
+      title: '{borderRadius:2,borderColor:red,borderWidth:5}',
       value: {
         borderColor: 'red',
-        borderWidth: 2,
-        borderRadius: 10
+        borderWidth: 5,
+        borderRadius: 2
       }
     },
     {
-      title: '{borderRadius:20,borderColor:red,borderWidth:2}',
+      title: '{borderRadius:5,borderColor:red,borderWidth:5}',
       value: {
         borderColor: 'red',
-        borderWidth: 2,
-        borderRadius: 20
+        borderWidth: 5,
+        borderRadius: 5
       }
     },
     {

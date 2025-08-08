@@ -36,6 +36,11 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'UI',
     module: require('../examples/react-native-nested-scroll/Home').default,
   },
+  {
+    key: 'ReactNativeSoundPlayer',
+    category: 'Basic',
+    module: require('../examples/react-native-sound-player/App').default,
+  },
   
 ];
 
