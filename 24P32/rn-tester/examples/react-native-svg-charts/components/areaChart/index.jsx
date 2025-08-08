@@ -77,7 +77,7 @@ export default function () {
         clipPath: 'url(#clip-path-1)'}">
       <PartialAreaChartExample></PartialAreaChartExample>
     </TestItem>
-    <TestItem desc='{data:[{"value":50,"date":"2017-12-30T22:00:00.000Z"},{"value":10,"date":"2017-12-31T01:00:00.000Z"},{"value":150,"date":"2017-12-31T07:00:00.000Z"},{"value":10,"date":"2017-12-31T10:00:00.000Z"},{"value":100,"date":"2017-12-31T13:00:00.000Z"},{"value":20,"date":"2017-12-31T16:00:00.000Z"}]},xAccessor={ ({ item }) => item.date },{xScale:scale.scaleTime}'>
+    <TestItem desc='{data:[{"value":50,"date":"06:00:00"},{"value":10,"date":"09:00:00"},{"value":150,"date":"15:00:00"},{"value":10,"date":"18:00:00"},{"value":100,"date":"21:00:00"},{"value":20,"date":"00:00:00"}]},xAccessor={ ({ item }) => item.date },{xScale:scale.scaleTime}'>
       <XAxisScaleTimeExample></XAxisScaleTimeExample>
     </TestItem>
     {
