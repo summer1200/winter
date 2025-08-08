@@ -96,6 +96,8 @@ export default function ProgressCircleTest() {
                     showsText={showsText}
                     strokeCap={strokeCap}
                     borderWidth = {10}
+                    size={100}
+                    thickness={10}
                   />
                 </View>
               );
@@ -116,6 +118,8 @@ export default function ProgressCircleTest() {
                     showsText={showsText}
                     strokeCap={strokeCap_}
                     borderWidth = {10}
+                    size={100}
+                    thickness={10}
                   />
                 </View>
               );
@@ -136,6 +140,8 @@ export default function ProgressCircleTest() {
                     showsText={showsText}
                     strokeCap={strokeCap__}
                     borderWidth = {10}
+                    size={100}
+                    thickness={10}
                   />
                 </View>
               );

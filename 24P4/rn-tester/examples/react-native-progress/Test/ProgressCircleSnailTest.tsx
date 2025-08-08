@@ -106,6 +106,8 @@ export default function ProgressCircleSnailTest() {
                     style={styles.circles}
                     progress={progress}
                     strokeCap={strokeCap}
+                    size={100}
+                    thickness={10}
                   />
                 </View>
               );
@@ -124,6 +126,8 @@ export default function ProgressCircleSnailTest() {
                     style={styles.circles}
                     progress={progress}
                     strokeCap={strokeCap_}
+                    size={100}
+                    thickness={10}
                   />
                 </View>
               );
@@ -142,6 +146,8 @@ export default function ProgressCircleSnailTest() {
                     style={styles.circles}
                     progress={progress}
                     strokeCap={strokeCap__}
+                    size={100}
+                    thickness={10}
                   />
                 </View>
               );
