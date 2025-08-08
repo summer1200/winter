@@ -6,21 +6,20 @@ import Button from './utils/Button'
 // @ts-ignore
 
 const source = [ 
-"https://gitee.com/kongchuiyu1/test/raw/master/1.jpg",
-"https://gitee.com/kongchuiyu1/test/raw/master/1.jpg",
-"https://gitee.com/kongchuiyu1/test/raw/master/2.jpg",
-"https://gitee.com/kongchuiyu1/test/raw/master/3.jpg",
-"https://gitee.com/kongchuiyu1/test/raw/master/4.jpg",
-"https://gitee.com/kongchuiyu1/test/raw/master/5.jpg",
-"https://gitee.com/kongchuiyu1/test/raw/master/6.jpg",
-"https://gitee.com/kongchuiyu1/test/raw/master/7.jpg",
-"https://gitee.com/kongchuiyu1/test/raw/master/8.jpg",
+"https://octodex.github.com/images/neurocats_A.png",
+"https://octodex.github.com/images/neurocats_B.png",
+"https://octodex.github.com/images/neurocats_C.png",
+"https://octodex.github.com/images/neurocats_D.png",
+"https://octodex.github.com/images/neurocats_E.png",
+"https://octodex.github.com/images/neurocats_F.png",
+"https://octodex.github.com/images/puddle_jumper_octodex.jpg",
+"https://octodex.github.com/images/scubatocat.png",
  ];
 
 export const FastImagePreloadExample = () => {
     const [show, setShow] = useState(false)
     const [i, setI] = useState(0);
-    const [ url, bust ] = useState('https://pic2.zhimg.com/v2-f5d7b263766067845e44b27de925c3ad_1440w.gif')
+    const [ url, bust ] = useState('https://octodex.github.com/images/hula_loop_octodex03.gif')
 
     const preload = () => {
         FastImage.preload([{ uri: url }])
