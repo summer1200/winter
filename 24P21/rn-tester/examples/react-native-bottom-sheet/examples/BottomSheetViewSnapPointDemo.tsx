@@ -28,14 +28,14 @@ const BottomSheetViewDemo = () => {
   return (
     <Tester>
     <TestSuite name='BottomSheetViewDemo'>
-      <TestCase itShould="BottomSheetV style:snapPoints = {[500,900]}">
+      <TestCase itShould="BottomSheetV style:snapPoints = {[200,500]}">
 
      <GestureHandlerRootView>
       <View style={styles.container}>
         <View style={{height:10}}></View>
-        <Button title="Snap To 900" onPress={() => handleSnapPress(1)} />
+        <Button title="Snap To 500" onPress={() => handleSnapPress(1)} />
         <View style={{height:10}}></View>
-        <Button title="Snap To 500" onPress={() => handleSnapPress(0)} />
+        <Button title="Snap To 200" onPress={() => handleSnapPress(0)} />
         <View style={{height:10}}></View>
         <Button title="Close" onPress={() => handleClosePress()} />
         <BottomSheet
