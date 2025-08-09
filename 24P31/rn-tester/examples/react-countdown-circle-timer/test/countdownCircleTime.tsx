@@ -69,7 +69,7 @@ function CountdownCircleTime() {
                   isGrowing={true}
                   trailStrokeWidth={10}
                   colors={['#004777', '#F7B801', '#A30000', '#A30000']}
-                  colorsTime={[8, 6, 3, 0]}
+                  colorsTime={[15, 10,6, 3, 0]}
                   onUpdate={remainingTime => {
                     setState(true);
                   }}
