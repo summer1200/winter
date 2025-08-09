@@ -45,13 +45,16 @@ export function ExpandableCalendarExample5() {
                     initialState={false}
                     tags={['C_API']}
                     arrange={({ setState }) => {
-
                         return <Agenda
                             onCalendarToggled={calendarOpened => {
                                 console.log(calendarOpened);
                                 setState(true)
-
                             }}
+                            renderEmptyData={()=>(
+                                <View style={{display:"flex",alignItems:'center',padding:'10'}}>
+                                    <Text>无日程</Text>
+                                </View>
+                            )}
 
                         />
                     }}
