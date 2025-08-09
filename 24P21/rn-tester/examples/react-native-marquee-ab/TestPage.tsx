@@ -267,6 +267,7 @@ const HorizontalReverseRolling = () => {
             />
             <MarqueeHorizontal
                 duration={5000}
+                key={new Date().getTime()}
                 textList={[
                     { label: '1', value: '两只老虎跑得快,' },
                     { label: '2', value: '一只没有眼睛，一只没有耳朵。' },
