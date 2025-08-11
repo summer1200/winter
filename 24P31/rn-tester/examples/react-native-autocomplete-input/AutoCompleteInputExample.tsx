@@ -256,7 +256,11 @@ class App extends Component {
                                         }
                                         this.setState({ query: text });
                                     }}
-                                    onShowResults={(showResults) => { this.state.showResultsFlags = showResults }}
+                                    onShowResults={(showResults) => {
+                                        if (this.state.showResultsFlags !== showResults) {
+                                            this.setState({ showResultsFlags: showResults });
+                                        }
+                                    }}
                                     hideResults={isVisible}
                                     flatListProps={{
                                         keyExtractor: (_, idx) => String(idx),
