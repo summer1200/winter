@@ -69,7 +69,7 @@ export default function () {
       <LayeredChartsExample></LayeredChartsExample>
     </TestItem>
     <TestItem desc="style={ StyleSheet.absoluteFill }
-        belowChart={false">
+        belowChart={false}">
       <LayeredChartsExample belowChart={false}></LayeredChartsExample>
     </TestItem>
     <TestItem desc="contentInset={ top: 30, bottom: 30 },
