@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { StyleSheet, View, Text } from 'react-native';
+import { StyleSheet, View, Text,Button } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import { TestSuite, Tester, TestCase } from '@rnoh/testerino';
 
@@ -46,7 +46,7 @@ export const FastImageProgressExample = () => {
       <View>
         <Button
           onPress={()=>{setImageUrl('https://res.vmallres.com//uomcdn/CN/pms/202405/9F47CCC9E8C2DB0FE903BFC4135ADB8B.jpg?timestamp='+new Date().getTime())}}
-          text='reload' />
+          title='reload' />
       </View>
       <TestCase itShould='onLoad'>
         <Text>
