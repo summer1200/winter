@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { View, ScrollView, StyleSheet, Image } from 'react-native';
 import { Text, Card, Button, Icon } from '@rneui/themed';
 import { Tester, TestSuite, TestCase } from '@rnoh/testerino';
+import img4 from './images/4.jpg';
+import img5 from './images/5.jpg';
 
 const users = [
   {
@@ -244,6 +246,7 @@ const Cards: React.FunctionComponent<CardsComponentsProps> = () => {
             </Card>
           </TestCase>
         </TestSuite>
+        
         <TestSuite name="Card.Image 测试onLongPress是否生效 切换图片">
           <TestCase itShould="onLongPress" tags={['C_API']}>
             <Card>
@@ -252,11 +255,7 @@ const Cards: React.FunctionComponent<CardsComponentsProps> = () => {
                 containerStyle={{ width: 100, height: 100 }}
                 onLongPress={() => setOnlongPress(!onlongPress)}
                 resizeMode="cover"
-                source={{
-                  uri: onlongPress
-                    ? 'https://randomuser.me/api/portraits/men/5.jpg'
-                    : 'https://randomuser.me/api/portraits/men/4.jpg',
-                }}></Card.Image>
+                source={onlongPress?img5:img4}></Card.Image>
             </Card>
           </TestCase>
         </TestSuite>
@@ -315,9 +314,7 @@ const Cards: React.FunctionComponent<CardsComponentsProps> = () => {
               <Card.Image
                 containerStyle={{ width: 100, height: 100 }}
                 resizeMode="cover"
-                source={{
-                  uri: 'https://randomuser.me/api/portraits/men/5.jpg'
-                }}></Card.Image>
+                source={img5}></Card.Image>
             </Card>
           </TestCase>
         </TestSuite>
@@ -330,9 +327,7 @@ const Cards: React.FunctionComponent<CardsComponentsProps> = () => {
                 transitionDuration={20000}
                 containerStyle={{ width: 100, height: 100 }}
                 resizeMode="cover"
-                source={{
-                  uri: 'https://randomuser.me/api/portraits/men/5.jpg'
-                }}></Card.Image>
+                source={img5}></Card.Image>
             </Card>
           </TestCase>
         </TestSuite>

@@ -634,7 +634,10 @@ function TextInputDemo() {
      {TextInputAffixProps.map((item) => {
           return (
             <TestCase itShould={item.key}  key={item.key}>
-              <Pressable onPress={item?.value?.onPress || item?.value?.onLayout || null}>
+              <Pressable 
+                onPress={item?.value?.onPress || null}
+                onLayout={item?.value?.onLayout || undefined}
+              >
                  <TextInput
                     mode="outlined"
                     label="Outlined input"
@@ -649,7 +652,9 @@ function TextInputDemo() {
            {TextInputIconProps.map((item) => {
           return (
             <TestCase itShould={item.key}  key={item.key}>
-              <Pressable onPress={item?.value?.onPress || null}>
+              <Pressable 
+                onPress={item?.value?.onPress || null}
+              >
               <TextInput
                 label="Password"
                 secureTextEntry

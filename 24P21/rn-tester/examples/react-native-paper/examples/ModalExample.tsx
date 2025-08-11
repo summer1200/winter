@@ -69,6 +69,7 @@ function ModalDemo() {
         visible :_getVisible('Modal4'),
         onDismiss:_showModal('Modal4'),
         dismissableBackButton:false,
+        dismissable:false,
         contentContainerStyle:containerStyle
       },
       buttonValue:{

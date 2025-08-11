@@ -69,7 +69,7 @@ function CountdownCircleTime() {
                   isGrowing={true}
                   trailStrokeWidth={10}
                   colors={['#004777', '#F7B801', '#A30000', '#A30000']}
-                  colorsTime={[8, 6, 3, 0]}
+                  colorsTime={[15, 10, 6, 3, 0]}
                   onUpdate={remainingTime => {
                     setState(true);
                   }}
@@ -108,8 +108,8 @@ function CountdownCircleTime() {
                   colors={['#004777', '#F7B801', '#A30000', '#A30000']}
                   colorsTime={[8, 6, 3, 0]}
                   onUpdate={remainingTime => {
-                     setCountTime(remainingTime)
-                   }}
+                    setCountTime(remainingTime)
+                  }}
                   onComplete={() => ({ shouldRepeat: true })}>
                   {({ remainingTime }) => {
                     return (
@@ -823,7 +823,7 @@ export const description = 'React Native Country Picker';
 export const examples = [
   {
     title: 'React Native Countdown Circle Time',
-    render: function (){
+    render: function () {
       return <CountdownCircleTime />;
     },
   },
