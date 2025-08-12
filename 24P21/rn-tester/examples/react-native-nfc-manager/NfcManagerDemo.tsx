@@ -62,7 +62,11 @@ export default function NfcManagerDemo() {
   let tagInfo = null
     try {
       if (option!== null) {
-        await NfcManager.requestTechnology(tech,option);
+        if(tech===NfcTech.IsoDep && option?.isReaderModeEnabled === false){
+          await NfcManager.registerTagEvent(option);
+        }else{
+         await NfcManager.requestTechnology(tech,option); 
+        }
       } else {
         await NfcManager.requestTechnology(tech);
       }
