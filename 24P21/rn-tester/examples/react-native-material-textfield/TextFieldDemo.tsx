@@ -22,7 +22,6 @@ import {
 
 import { TestSuite, TestCase, Tester } from '@rnoh/testerino';
 
-
 let defaults = {
   firstname: 'Eddard',
   lastname: 'Stark'
@@ -76,7 +75,8 @@ function TextfieldDemo() {
 
   const passwordRef = React.createRef();
   const [firstnameErrors, setFirstnameRef] = useState('');
-  const [lastnameRefErrors, setLastnameRef] = useState('');
+  const [lastnameBlueErrors, setLastnameBlueErrors] = useState('');
+  const [lastnameRedErrors, setLastnameRedErrors] = useState('');
   const [passwordRefErrors, setpasswordRef] = useState('');
   const [lableName, setLableName] = useState('onFoucus is false');
   const [blurName, setBlurName] = useState('onBlur is false');
@@ -91,16 +91,24 @@ function TextfieldDemo() {
   };
 
 
-  const onLastnameRefChangeText = (text: React.SetStateAction<string>) => {
+  const onLastnameBlueChangeText = (text: React.SetStateAction<string>) => {
     if (!text) {
-      setLastnameRef('Should not be empty')
+      setLastnameBlueErrors('Should not be empty')
     } else {
-      setLastnameRef('')
+      setLastnameBlueErrors('')
+    }
+  };
+
+  const onLastnameRedChangeText = (text: React.SetStateAction<string>) => {
+    if (!text) {
+      setLastnameRedErrors('Should not be empty')
+    } else {
+      setLastnameRedErrors('')
     }
   };
 
   const onFormatText = (text: string) => {
-    return text.replace(/[^+\d]/g, '');
+    return text.replace(/[^\d]/g, '');
   };
 
   const onPasswordChangeText = (text: React.SetStateAction<string>) => {
@@ -148,7 +156,7 @@ function TextfieldDemo() {
       }
     },
     {
-      key: 'style:formatText text.replace(/[^+\d]/g,"")',
+      key: 'style:formatText text.replace(/[^\d]/g,"")',
       value: {
         label: 'Phone number',
         keyboardType: 'phone-pad',
@@ -221,8 +229,8 @@ function TextfieldDemo() {
         value: 'lastname',
         enablesReturnKeyAutomatically: true,
         label: 'first Name',
-        onChangeText: onLastnameRefChangeText,
-        error: lastnameRefErrors,
+        onChangeText: onLastnameBlueChangeText,
+        error: lastnameBlueErrors,
         errorColor: 'blue'
       }
     },
@@ -233,8 +241,8 @@ function TextfieldDemo() {
         value: 'lastname',
         enablesReturnKeyAutomatically: true,
         label: 'first Name',
-        onChangeText: onLastnameRefChangeText,
-        error: lastnameRefErrors,
+        onChangeText: onLastnameRedChangeText,
+        error: lastnameRedErrors,
         errorColor: 'red'
       }
     },
