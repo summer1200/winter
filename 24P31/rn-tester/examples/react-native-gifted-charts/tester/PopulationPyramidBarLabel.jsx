@@ -53,7 +53,7 @@ export default function () {
     { leftBarLabelPrefix: '￥', showValuesAsBarLabels: true ,showMidAxis: true ,width:350},
     { leftBarLabelSuffix: 'money', showValuesAsBarLabels: true ,showMidAxis: true ,width:350},
     { leftBarLabelSuffix: '元', showValuesAsBarLabels: true ,showMidAxis: true ,width:350},
-    { rightBarLabelWidth: 25, showValuesAsBarLabels: true ,showMidAxis: true ,width:350},
+    { rightBarLabelWidth: 35, showValuesAsBarLabels: true ,showMidAxis: true ,width:350},
     { rightBarLabelWidth: 65, showValuesAsBarLabels: true ,showMidAxis: true ,width:350},
     { rightBarLabelFontSize: 14, showValuesAsBarLabels: true ,showMidAxis: true ,width:350},
     { rightBarLabelFontSize: 18, showValuesAsBarLabels: true ,showMidAxis: true ,width:350},
