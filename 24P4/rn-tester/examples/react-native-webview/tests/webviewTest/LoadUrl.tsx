@@ -6,7 +6,7 @@ import React, { useRef, useState } from 'react';
 export default function WebViewTestLoadUrl() {
   const loadUrlRef = useRef<any>();
   const loadUrl = () => {
-    loadUrlRef.current.loadUrl('https://gitee.com/');
+    loadUrlRef.current.loadUrl('https://developer.huawei.com/consumer/cn/');
   };
   return (
     <View style={{ flex:1}}>
