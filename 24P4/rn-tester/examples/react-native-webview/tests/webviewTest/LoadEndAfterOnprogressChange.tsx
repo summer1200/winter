@@ -11,7 +11,7 @@ const WebViewDemo1 = (): ReactElement => {
 
   return (
         <>        
-        <WebView source={source} startInLoadingState={true} style={{height: 200}}/>
+        <WebView source={source} startInLoadingState={true} style={{height: 100}}/>
         </>  
     );
 };
@@ -26,7 +26,9 @@ export default function WebViewTestOnLoadEnd() {
     let [progressStr, setProcess] = useState<string>("");
     let [loadEndStr, setLoadEnd] = useState<string>("");
     let [onNavigationStateChangeStr, setOnNavigationStateChange] = useState<string>("");
-	  let [onNavigationStateChangeStrTwo, setOnNavigationStateChangeTwo] = useState<string>("");
+    let [onNavigationStateChangeStrTwo, setOnNavigationStateChangeTwo] = useState<string>("");
+    let [loadStartReturn, setLoadStartReturn] = useState({});
+    let [loadEndReturn, setLoadEndReturn] = useState({});
     return (
       <View style={{ flex:1, height:"100%"}}>
           <Tester style={{ paddingBottom: 0 }}>
@@ -35,7 +37,6 @@ export default function WebViewTestOnLoadEnd() {
               itShould={`webview LoadEnd after progressChange`}
               tags={['C_API']}
               arrange={({ setState }) => {
-                const [event, setEvent] = useState({});
                 return (
                   <View style={{ padding: 20, height: 650 }}>
                     <WebView
@@ -44,17 +45,18 @@ export default function WebViewTestOnLoadEnd() {
                       style={{height: 100}}
                       onLoadStart={(e) => {
                         setstart(new Date().getTime())
+						            setLoadStartReturn(e.nativeEvent);
                         console.log('webview LoadStart:', new Date().getTime());
                         setLoadStart(" LoadStart" + "时间戳：" + new Date().getTime())
                       }}
                       onNavigationStateChange={(e)=>{
-                        if (e.loading) {
-                        console.log("NavigationStateChange :" + (e.loading) + ";")
-                                    setOnNavigationStateChange((e.loading) + "时间戳：" + new Date().getTime() + ";")
-                        } else {
-                        console.log("NavigationStateChange :" + (e.loading) + ";")
-                                    setOnNavigationStateChangeTwo((e.loading)  + "时间戳：" + new Date().getTime() + ";")
-                        }                     
+                      if (e.loading) {
+                      console.log("NavigationStateChange :" + (e.loading) + ";")
+                                  setOnNavigationStateChange((e.loading) + "时间戳：" + new Date().getTime() + ";")
+                      } else {
+                      console.log("NavigationStateChange :" + (e.loading) + ";")
+                                  setOnNavigationStateChangeTwo((e.loading)  + "时间戳：" + new Date().getTime() + ";")
+                      }                     
                       }}
                       onLoadProgress={(e) => {
                         console.log('webview Loading:', new Date().getTime());
@@ -63,13 +65,16 @@ export default function WebViewTestOnLoadEnd() {
                       onLoadEnd={(e) => {
                         setLoadEnd(" LoadEnd" + "时间戳：" + new Date().getTime())
                         let end = new Date().getTime();
+						            setLoadEndReturn(e.nativeEvent)
                         console.log('webview LoadEnd:', end);
                         setend(end - start)
                       }}
                     />
-                    <Text>LoadStart:{loadStartStr}</Text>
+					          <Text>LoadStart:{loadStartStr}</Text>
+					          <Text>LoadStartReturn:{JSON.stringify(loadStartReturn)}</Text>
                     <Text>progress:{progressStr}</Text>
                     <Text>LoadEnd:{loadEndStr}</Text>
+					          <Text>LoadEndReturn:{JSON.stringify(loadEndReturn)}</Text>
 					          <Text>onNavigationStateChange:{onNavigationStateChangeStr}</Text>
                     <Text>onNavigationStateChange:{onNavigationStateChangeStrTwo}</Text>
                   </View>
