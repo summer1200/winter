@@ -9,6 +9,7 @@ import Native from './Native'
 import Routers from './Routers'
 import Stack from './Stack'
 import TabView from './TabView'
+import StackForGestureDirection from './StackForGestureDirection'
 
 export default {
   BottomTabs,
@@ -22,4 +23,5 @@ export default {
   Routers,
   Stack,
   TabView,
+  StackForGestureDirection,
 }
