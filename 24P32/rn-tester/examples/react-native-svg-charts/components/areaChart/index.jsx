@@ -5,7 +5,6 @@ import { GenMain, TestItem } from '../../gen';
 import AreaChartExample from './AreaChartExample';
 import GradientExample from './GradientExample';
 import GridMinMaxExample from './GridMinMaxExample';
-import LayeredChartsExample from './LayeredChartsExample';
 import PartialAreaChartExample from './PartialAreaChartExample';
 import XAxisScaleTimeExample from './XAxisScaleTimeExample';
 import XAxisScaleTimeExample1 from './XAxisScaleTimeExample1';
@@ -64,13 +63,6 @@ export default function () {
         gridMax={ 500 },
         ridMin={ -500 }">
       <GridMinMaxExample></GridMinMaxExample>
-    </TestItem>
-    <TestItem desc="style={ StyleSheet.absoluteFill }">
-      <LayeredChartsExample></LayeredChartsExample>
-    </TestItem>
-    <TestItem desc="style={ StyleSheet.absoluteFill }
-        belowChart={false}">
-      <LayeredChartsExample belowChart={false}></LayeredChartsExample>
     </TestItem>
     <TestItem desc="contentInset={ top: 30, bottom: 30 },
         svg={fill: 'url(#gradient)',
