@@ -7,6 +7,9 @@ import {
   StyleSheet,
   Text,
   View,
+  ViewProps,
+  Switch,
+  TouchableOpacity,
 } from 'react-native';
 import CountryPicker, {
   Country,
@@ -22,12 +25,13 @@ const Demo = (props: any) => {
     setCountryCode(country.cca2);
     setCountry(country);
   };
-
   return (
+
     <CountryModalProvider>
       <View style={styles.box}>
         <CountryPicker
           countryCode={countryCode}
+          disableNativeModal={rest.disableNativeModalTest}
           onSelect={onSelect}
           containerButtonStyle={styles.containerButtonStyle}
           withFilter
@@ -47,12 +51,12 @@ export const disableNativeModalTest = () => {
   return (
     <Tester>
       <TestSuite name="disableNativeModalTest">
-        <TestCase itShould={`disableNativeModalTest =true`}>
-          <Demo disableNativeModalTest />
+        <TestCase itShould={`disableNativeModalTest = true`}>
+          <Demo disableNativeModalTest={true} />
         </TestCase>
       </TestSuite>
       <TestSuite name="disableNativeModalTest">
-        <TestCase itShould={`disableNativeModalTest =false`}>
+        <TestCase itShould={`disableNativeModalTest = false`}>
           <Demo disableNativeModalTest={false} />
         </TestCase>
       </TestSuite>
