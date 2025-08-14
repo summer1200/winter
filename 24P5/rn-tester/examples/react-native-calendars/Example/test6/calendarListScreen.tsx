@@ -45,7 +45,7 @@ const CalendarListScreen = (props: Props) => {
   return (
     <Tester>
      <TestSuite name='calendarList '>
-     <TestCase itShould="test properties: pastScrollRange,futureScrollRange,calendarStyle,calendarHeight:390,calendarWidth:350,staticHeader:true,showScrollIndicator:true">
+     <TestCase itShould="test properties: pastScrollRange,futureScrollRange,calendarStyle,calendarHeight:650,calendarWidth:350,staticHeader:true,showScrollIndicator:true">
     <CalendarList
       testID={testIDs.calendarList.CONTAINER}
       current={initialDate}
@@ -54,7 +54,7 @@ const CalendarListScreen = (props: Props) => {
       onDayPress={onDayPress}
       markedDates={marked}
       renderHeader={!horizontalView ? renderCustomHeader : undefined}
-      calendarHeight={!horizontalView ? 390 : undefined}
+      calendarHeight={!horizontalView ? 650 : undefined}
       calendarWidth={!horizontalView ? 350 : undefined}
       theme={!horizontalView ? theme : undefined}
       horizontal={horizontalView}
