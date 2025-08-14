@@ -226,25 +226,26 @@ export function DotSize() {
 }
 
 export function ImageType() {
-    const [imageTypeInfo, setimageTypeInfo] = useState('');
+    const [imageTypeImgInfo, setimageTypeImgInfo] = useState('');
+    const [imageTypeSvgInfo, setimageTypeSvgInfo] = useState('');
     return (
         <ScrollView>
             <Tester style={{ flex: 1 }}>
                 <TestSuite name="SignatureScreen">
                     <TestCase itShould="imageType:image/jpeg" tags={['C_API']}>
                         <View style={{ height: 400 }}>
-                            <Text>点击confirm查看imageType:{imageTypeInfo}</Text>
+                            <Text>点击confirm查看imageType:{imageTypeImgInfo}</Text>
                             <SignatureScreen
-                                onOK={img => setimageTypeInfo(img.slice(0, 15))}
+                                onOK={img => setimageTypeImgInfo(img.slice(0, 15))}
                                 imageType="image/jpeg"
                             />
                         </View>
                     </TestCase>
                     <TestCase itShould="imageType:image/svg+xml" tags={['C_API']}>
                         <View style={{ height: 400 }}>
-                            <Text>点击confirm查看imageType:{imageTypeInfo}</Text>
+                            <Text>点击confirm查看imageType:{imageTypeSvgInfo}</Text>
                             <SignatureScreen
-                                onOK={img => setimageTypeInfo(img.slice(0, 15))}
+                                onOK={img => setimageTypeSvgInfo(img.slice(0, 15))}
                                 imageType="image/svg+xml"
                             />
                         </View>
