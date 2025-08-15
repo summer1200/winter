@@ -28,6 +28,7 @@ const props = [
     value: {
       wrapperStyle: { 
         backgroundColor: '#9FA8DA',
+        padding:20,
       },
     }
   },
@@ -36,6 +37,7 @@ const props = [
     value: {
       wrapperStyle: { 
         backgroundColor: '#9FA8DA',
+        padding:20,
         borderWidth:10, 
       },
     }
