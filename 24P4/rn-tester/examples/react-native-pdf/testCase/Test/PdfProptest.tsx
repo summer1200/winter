@@ -149,12 +149,12 @@ const styles = StyleSheet.create({
   },
   pdfCaseBlock: {
     flex: 1,
-    width: 340,
+    width: "100%",
     height: 240,
   },
   pdfRedCaseBlock: {
     flex: 1,
-    width: 340,
+    width: "100%",
     height: 340,
     backgroundColor: 'red',
     padding: 10
