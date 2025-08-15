@@ -12,7 +12,7 @@ export function BackgroundTimerExample() {
     let [timeoutDelay, setTimeoutDelay] = useState("1000");
     // setInterval延时
     let [intervalDelay, setIntervalDelay] = useState("1000");
-    let timeoutList: number[] = []
+    let [timeoutList, setTimeoutList] = useState(-1);
     let [intervalList, setIntervalList] = useState<number[]>([]);
 
     // runBackgroundTimer
@@ -30,16 +30,20 @@ export function BackgroundTimerExample() {
     // setTimeout
     function setTimeoutStart() {
         setText("开启定时器...")
+        if (timeoutList >= 0) {
+            BackgroundTimer.clearTimeout(timeoutList);
+            timeoutList = -1;
+        }
         let timeoutId = BackgroundTimer.setTimeout(() => {
             setCount(count += 1)
         }, parseInt(timeoutDelay))
-        timeoutList.push(timeoutId)
+        setTimeoutList(timeoutId)
     }
     function setTimeoutStop() {
         setText("结束定时器")
-        if (timeoutList.length > 0) {
-            BackgroundTimer.clearTimeout(timeoutList[0])
-            timeoutList.shift()
+        if (timeoutList >= 0) {
+            BackgroundTimer.clearTimeout(timeoutList)
+            timeoutList = -1;
         }
     }
 
