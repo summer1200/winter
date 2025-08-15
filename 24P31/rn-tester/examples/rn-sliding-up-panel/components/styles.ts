@@ -40,7 +40,6 @@ export default StyleSheet.create({
     height: height,
     backgroundColor: "#f8f9fa",
     alignItems: "center",
-    justifyContent: "center",
     position: "relative"
   },
   panel: {
