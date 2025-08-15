@@ -38,7 +38,12 @@ export function AnimatedValue() {
       animatedValue={animatedFlag}
     >
       <View style={styles.panel}>
-        <PanelView onPress={() => panelRef.current!.hide()} >
+        <PanelView onPress={() => {
+          panelRef.current!.hide()
+          setTimeout(() => {
+            panelRef.current!.hide()
+          }, 10)
+        }} >
           <View style={styles.viewbox}>
             <Text>{textCont}</Text>
           </View>
