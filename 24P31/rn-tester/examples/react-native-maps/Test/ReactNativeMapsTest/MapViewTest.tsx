@@ -24,7 +24,10 @@ const DEFAULT_CAMERA = {
   pitch: 0
 };
 const MARKER_KEY = 'mk-key';
-
+const MARKERS = [{ latitude: LATITUDE, longitude: LONGITUDE - 0.05 },{
+  latitude: LATITUDE - 0.05,
+  longitude: LONGITUDE - 0.05,
+}];
 export class MapViewTest extends React.Component<any, any> {
   private map: MapView | null = null;
 
@@ -287,7 +290,12 @@ export class MapViewTest extends React.Component<any, any> {
   }
 
   async fitToCoordinates() {
-    await this.map?.fitToCoordinates(); // yes
+    await this.setState({ region: DEFAULT_REGION, reload: false,maxZoomLevel:15 }, ()=>{this.setState({reload:true},
+    ()=> {
+      setTimeout(()=>{
+        this.map?.fitToCoordinates(MARKERS,{edgePadding:{top:100,right:100,left:100,bottom:100},animated:true}); // yes
+      },300)
+    })})
     this.setState({ apiCallbackText: '执行成功' });
   }
 
@@ -343,6 +351,13 @@ export class MapViewTest extends React.Component<any, any> {
         <MapMarker
           coordinate={{
             latitude: LATITUDE,
+            longitude: LONGITUDE - 0.05,
+          }}
+          key={MARKER_KEY}
+        />
+        <MapMarker
+          coordinate={{
+            latitude: LATITUDE - 0.05,
             longitude: LONGITUDE - 0.05,
           }}
           key={MARKER_KEY}
