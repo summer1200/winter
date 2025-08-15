@@ -738,6 +738,7 @@ export function ModalDemo() {
                     isVisible={isModalVisible.panResponderThreshold}
                     onSwipeComplete={() => toggleModal('panResponderThreshold').then(res => setState(res))}
                     panResponderThreshold={4}
+                    swipeThreshold = {100}
                     swipeDirection={['up', 'left', 'right', 'down']}>
                     <DefaultModalContent
                       onPress={() => toggleModal('panResponderThreshold')}
@@ -764,6 +765,7 @@ export function ModalDemo() {
                     isVisible={isModalVisible.panResponderThreshold2}
                     onSwipeComplete={() => toggleModal('panResponderThreshold2').then(res => setState(res))}
                     panResponderThreshold={8}
+                    swipeThreshold = {250}
                     swipeDirection={['up', 'left', 'right', 'down']}>
                     <DefaultModalContent
                       onPress={() => toggleModal('panResponderThreshold2')}
