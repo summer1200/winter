@@ -703,6 +703,7 @@ export function Rotated() {
                         <SignatureScreen
                             style={{ height: 380 }}
                             bgSrc="http://pngimg.com/uploads/circle/circle_PNG63.png"
+                            descriptionText={'这是签名'} 
                             bgWidth={300}
                             bgHeight={300}
                             rotated={true}
