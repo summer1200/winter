@@ -365,7 +365,7 @@ const TestCrypto = () => {
     }
 
     function handlePbkdf2Sync() {
-        const derivedKeySync = crypto.pbkdf2Sync('password', 'salt', 10, 32, 'sha');
+        const derivedKeySync = crypto.pbkdf2Sync('password', 'salt', 10, 32, 'sha1');
         setPbkdf2Sync(derivedKeySync.toString('hex'));
     }
 

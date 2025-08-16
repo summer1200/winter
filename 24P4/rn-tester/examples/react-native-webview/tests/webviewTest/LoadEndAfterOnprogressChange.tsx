@@ -47,15 +47,15 @@ export default function WebViewTestOnLoadEnd() {
                         setstart(new Date().getTime())
 						            setLoadStartReturn(e.nativeEvent);
                         console.log('webview LoadStart:', new Date().getTime());
-                        setLoadStart(" LoadStart" + "时间戳：" + new Date().getTime())
+                        setLoadStart(" LoadStart " + "时间戳：" + new Date().getTime())
                       }}
                       onNavigationStateChange={(e)=>{
                       if (e.loading) {
                       console.log("NavigationStateChange :" + (e.loading) + ";")
-                                  setOnNavigationStateChange((e.loading) + "时间戳：" + new Date().getTime() + ";")
+                                  setOnNavigationStateChange((e.loading) + " 时间戳：" + new Date().getTime() + ";")
                       } else {
                       console.log("NavigationStateChange :" + (e.loading) + ";")
-                                  setOnNavigationStateChangeTwo((e.loading)  + "时间戳：" + new Date().getTime() + ";")
+                                  setOnNavigationStateChangeTwo((e.loading)  + " 时间戳：" + new Date().getTime() + ";")
                       }                     
                       }}
                       onLoadProgress={(e) => {
@@ -63,20 +63,22 @@ export default function WebViewTestOnLoadEnd() {
                         setProcess(" " + (e.nativeEvent.progress * 100 + "%"))
                       }}
                       onLoadEnd={(e) => {
-                        setLoadEnd(" LoadEnd" + "时间戳：" + new Date().getTime())
+                        setLoadEnd(" LoadEnd " + "时间戳：" + new Date().getTime())
                         let end = new Date().getTime();
 						            setLoadEndReturn(e.nativeEvent)
                         console.log('webview LoadEnd:', end);
                         setend(end - start)
                       }}
                     />
-					          <Text>LoadStart:{loadStartStr}</Text>
-					          <Text>LoadStartReturn:{JSON.stringify(loadStartReturn)}</Text>
+                    <Text>LoadStart: {loadStartStr}</Text>
+                    <Text>LoadStartReturn:</Text>
+                    <Text>{JSON.stringify(loadStartReturn)}</Text>
                     <Text>progress:{progressStr}</Text>
-                    <Text>LoadEnd:{loadEndStr}</Text>
-					          <Text>LoadEndReturn:{JSON.stringify(loadEndReturn)}</Text>
-					          <Text>onNavigationStateChange:{onNavigationStateChangeStr}</Text>
-                    <Text>onNavigationStateChange:{onNavigationStateChangeStrTwo}</Text>
+                    <Text>LoadEnd: {loadEndStr}</Text>
+                    <Text>LoadEndReturn: </Text>
+                    <Text>{JSON.stringify(loadEndReturn)}</Text>
+                    <Text>onNavigationStateChange: {onNavigationStateChangeStr} </Text>
+                    <Text>onNavigationStateChange: {onNavigationStateChangeStrTwo}</Text>
                   </View>
                 );
               }}

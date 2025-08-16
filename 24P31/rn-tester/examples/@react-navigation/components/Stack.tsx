@@ -232,6 +232,22 @@ export const StackExamples = () => {
       extraOptions?: object
     };
   }
+
+  const customCardShadow = (props) => {
+    const defaultStyle = CardStyleInterpolators.forHorizontalIOS(props);
+
+    return {
+      ...defaultStyle,
+      shadowStyle: {
+        shadowOpacity: props.current.progress.interpolate({
+          inputRange: [0, 1],
+          outputRange: [1, 0],
+          extrapolate: 'clamp',
+        }),
+      }
+    };
+  };
+
   const [state, setState] = useState<State>(() => {
     return {
       id: {
@@ -275,7 +291,8 @@ export const StackExamples = () => {
           true,
         ],
         extraOptions: {
-          cardStyleInterpolator: CardStyleInterpolators.forHorizontalIOS
+          gestureEnabled: true,
+          cardStyleInterpolator: customCardShadow
         }
       },
 

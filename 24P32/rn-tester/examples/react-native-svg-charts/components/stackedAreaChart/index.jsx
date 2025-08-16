@@ -3,6 +3,7 @@ import { genCommonProps, ordersProp, offsetsProp, stackedDatas, stackesKeys, cur
 import { GenMain, TestItem } from '../../gen';
 
 import AreaStackWithAxisExample from './AreaStackWithAxisExample';
+import LayeredChartsExample from './LayeredChartsExample';
 
 const stackedAreaChartProps = [
 ];
@@ -85,5 +86,12 @@ export default function () {
         </TestItem>
       })
     }
+    <TestItem desc="style={ StyleSheet.absoluteFill }">
+      <LayeredChartsExample></LayeredChartsExample>
+    </TestItem>
+    <TestItem desc="style={ StyleSheet.absoluteFill }
+        belowChart={false}">
+      <LayeredChartsExample belowChart={false}></LayeredChartsExample>
+    </TestItem>
   </GenMain>
 }

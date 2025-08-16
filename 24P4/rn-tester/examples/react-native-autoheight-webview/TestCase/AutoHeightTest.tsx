@@ -13,6 +13,29 @@ export const AutoHeightWebViewwDemo = () => {
   <p style="font-weight: 400;font-style: normal;font-size: 21px;line-height: 1.58;letter-spacing: -.003em;">
  <span style="background-color: transparent !important;background-image: linear-gradient(to bottom, rgba(146, 249, 190, 1), rgba(146, 249, 190, 1));">If I pen a story about moving across the country to start a new job in a car with my husband, two cats, a dog, and a tarantula,”</span></p>
   `
+
+  let horizontalHtml =  `
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta name="viewport" id="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Demo</title>
+        <style>
+            body {
+              width:3000px;
+              height:210px;
+              padding-right:170px;
+              padding-left:170px;
+              font-size: 60px;
+            }
+        </style>
+    </head>
+    <body>
+    <span style="background-color: transparent !important;background-image: linear-gradient(to bottom, rgba(146, 249, 190, 1), rgba(146, 249, 190, 1));">If I pen a story about moving across the country to start a new job in a car with my husband, two cats, a dog, and a tarantula,If I pen a story about moving across the country to start a new job in a car with my husband, two cats, a dog, and a tarantula.</span>
+    </body>
+    </html>
+      `;
+
   const [source, setSource] = useState(
     html
   )
@@ -95,12 +118,9 @@ export const AutoHeightWebViewwDemo = () => {
                   {isShow && <AutoHeightWebView source={{ html: html }} style={{ height: styleValue }} />}
                   <Button title={"start"} onPress={() => {
                     setStyleVlue(500)
-
                     setIsshow(false)
                     setTimeout(() => { setIsshow(true) }, 1000)
                     setState(true)
-
-
                   }}></Button>
                 </View>
               );
@@ -118,8 +138,8 @@ export const AutoHeightWebViewwDemo = () => {
             arrange={({ setState }) => {
               const [isShow, setIsshow] = useState(true)
               return (
-                <View style={{ flex: 1 }}>
-                  {isShow && <AutoHeightWebView source={{ html: html }} showsHorizontalScrollIndicator={showsHorizontalScrollIndicator} />}
+                <View style={{ height: 120}}>
+                  {isShow && <AutoHeightWebView  source={{ html: horizontalHtml }} showsHorizontalScrollIndicator={showsHorizontalScrollIndicator} />}
                   <Button title={"start"} onPress={() => {
                     setShowsHorizontalScrollIndicator(true)
                     setIsshow(false)

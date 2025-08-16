@@ -126,6 +126,8 @@ class AudioToolkitTest extends Component<Props, State> {
       return;
     }
 
+    this._toggleLooping(true);
+
     this.lastSeek = Date.now();
     let position = percentage * this.netPlayer.duration;
     this.netPlayer.seek(position, () => { });

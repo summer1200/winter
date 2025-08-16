@@ -64,7 +64,11 @@ export function AgendaExample3() {
                                 setState(true)
 
                             }}
-
+                            renderEmptyData={()=>(
+                                <View style={{display:"flex",alignItems:'center',padding:'10'}}>
+                                    <Text>无日程</Text>
+                                </View>
+                            )}
                         />
                     }}
                 >
@@ -91,4 +95,3 @@ const styles = StyleSheet.create({
         fontSize: 12,
     }
 })
-

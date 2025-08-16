@@ -1,12 +1,20 @@
 
 import React from 'react';
-import { View, Text, Image } from 'react-native';
+import { View, Text, Image, Button } from 'react-native';
 import { NoticeBar, Toast } from '@ant-design/react-native';
 import { TestSuite, TestCase } from '@rnoh/testerino';
 
 export default () => {
   return (
     <TestSuite name="NoticeBarTest">
+      <TestCase itShould="NoticeBar " >
+        <Text>NoticeBar</Text>
+        <Button
+          title='Button'
+          onPress={() => {
+            console.info('test js navigation index button click');
+          }}></Button>
+      </TestCase>
       <TestCase itShould="NoticeBar mode='link'" tags={['C_API']}>
         <NoticeBar mode='link'>
           {'Notice: The arrival time of incomes and transfers of Yu E Bao will bedelayed during National Day.'}

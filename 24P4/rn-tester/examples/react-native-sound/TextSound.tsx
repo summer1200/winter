@@ -324,7 +324,7 @@ const AddMenuSetSpeed2Test = (props: {
   setState: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
   const addCustomMenuItem = () => {
-    sound?.setSpeed(4)
+    sound?.setSpeed(2)
     props.setState(true);
   };
 
@@ -354,7 +354,7 @@ const AddMenuSetSpeedTest = (props: {
   setState: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
   const addCustomMenuItem = () => {
-    sound?.setSpeed(5)
+    sound?.setSpeed(0.5)
     props.setState(true);
   };
 

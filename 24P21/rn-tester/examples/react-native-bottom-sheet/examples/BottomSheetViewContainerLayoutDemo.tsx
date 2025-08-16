@@ -48,6 +48,7 @@ const BottomSheetViewContainerLayoutDemo = () => {
         <View style={{height:10}}></View>
         <Button title="Close" onPress={() => handleClosePress()} /> 
         <BottomSheet
+          key={new Date().getTime()}
           ref={sheetRef}
           snapPoints={snapPoints}
           containerHeight ={containerHeight}

@@ -751,7 +751,8 @@ export function CustAlertporpsDemo(): React.JSX.Element {
         alertPosition: 'bottom',
         onDismissPressDisabled: true,
         panResponderDismissDistance: -80,
-        dismissInterval:1000000
+        dismissInterval:1000000,
+        messageNumberOfLines: 10
       },
       color: DropdownAlertColor.Success,
     },

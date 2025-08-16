@@ -92,8 +92,8 @@ export default () => {
       <TestCase itShould="render a DatePickerView minDate={new Date(2022, 0, 1)}" tags={['C_API']}>
         <DatePickerView minDate={new Date(2022, 0, 1)} />
       </TestCase>
-      <TestCase itShould="render a DatePickerView maxDate={new Date(2025, 12, 1)}" tags={['C_API']}>
-        <DatePickerView maxDate={new Date(2025, 12, 1)} />
+      <TestCase itShould="render a DatePickerView maxDate={new Date(2025, 11, 1)}" tags={['C_API']}>
+        <DatePickerView maxDate={new Date(2025, 11, 1)} />
       </TestCase>
       <TestCase itShould="render a DatePickerView onChange()" tags={['C_API']} initialState={false}
         arrange={({ setState }: any) =>

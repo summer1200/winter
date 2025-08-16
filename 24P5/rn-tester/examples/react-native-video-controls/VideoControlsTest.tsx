@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import {
   StyleSheet,
   ScrollView,
@@ -15,6 +15,15 @@ import { Tester, TestCase, TestSuite } from '@rnoh/testerino';
 import { NavigationContainer } from '@react-navigation/native';
 
 function VideoControlsTest() {
+  const [isPaused, setIsPaused] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const playerRef = useRef(null);
+  const handleVideoEnd = () => {
+    // 1. 设置暂停状态
+    setIsPaused(true);
+    // 2. 重置播放进度到开头
+    setCurrentTime(0);
+  };
   const PALETTE = { REACT_CYAN_LIGHT: 'hsl(193, 95%, 68%)', REACT_CYAN_DARK: 'hsl(193, 95%, 30%)' };
   const Stack = createStackNavigator();
   function VideoTestFirstGroup({ navigation }) {
@@ -89,14 +98,19 @@ function VideoControlsTest() {
       <ScrollView style={styles.scollvewcontainer}>
         <Tester>
           <TestSuite name='Second Group Properties'>
-            <TestCase itShould="test VideoPlayer controlAnimationTiming properties and set value 5000">
-              <VideoPlayer
-                style={styles.video}
-                controlAnimationTiming={5000}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
-                paused={true}
-              />
-            </TestCase>
+              <TestCase itShould="test VideoPlayer controlAnimationTiming properties and set value 5000">
+                <VideoPlayer
+                  style = {styles.video}
+                  ref={playerRef}
+                  controlAnimationTiming={5000}
+                  source={{uri: 'https://vjs.zencdn.net/v/oceans.mp4'}}
+                  paused={isPaused}       // 控制暂停状态
+                  currentTime={currentTime} // 控制播放位置
+                  onEnd={handleVideoEnd}   // 视频结束回调
+                  disableBack={true}
+                  controlTimeout={3000}
+                />
+              </TestCase>
             <TestCase itShould="test VideoPlayer doubleTapTime properties and set value 2000">
               <VideoPlayer
                 style={styles.video}

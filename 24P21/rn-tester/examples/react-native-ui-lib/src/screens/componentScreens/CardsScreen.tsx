@@ -5,6 +5,9 @@ import {Colors, View, Card, CardProps, Button, Text} from 'react-native-ui-lib';
 // @ts-ignore
 import posts from '../../data/posts';
 import {TestCase, TestSuite} from '@rnoh/testerino';
+import {
+  GestureHandlerRootView
+} from 'react-native-gesture-handler';
 
 const featureIcon = require('../../assets/icons/star.png');
 const shareIcon = require('../../assets/icons/share.png');
@@ -353,18 +356,22 @@ export default class CardsScreen extends Component<
           </View>
         </TestCase>
         <TestCase itShould="Horizontal Cards, borderRadius, containerStyle">
-          <View padding-20 centerH>
-            {this.renderHorizontalCard(true, 0, true)}
-            {this.renderHorizontalCard(true, 20, false)}
-            {this.renderHorizontalCard(false, 0, false)}
-            {this.renderHorizontalCard(false, 20, true)}
-          </View>
+          <GestureHandlerRootView>
+            <View padding-20 centerH>
+              {this.renderHorizontalCard(true, 0, true)}
+              {this.renderHorizontalCard(true, 20, false)}
+              {this.renderHorizontalCard(false, 0, false)}
+              {this.renderHorizontalCard(false, 20, true)}
+            </View>
+          </GestureHandlerRootView>
         </TestCase>
         <TestCase itShould="Card Sections">
-          <View padding-20 centerH>
-            {this.renderCoupons()}
-            {this.renderComplexImages()}
-          </View>
+          <GestureHandlerRootView>
+            <View padding-20 centerH>
+              {this.renderCoupons()}
+              {this.renderComplexImages()}
+            </View>
+          </GestureHandlerRootView>
         </TestCase>
         {/* <TestCase itShould="Others">
           <View padding-20 centerH>
