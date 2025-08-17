@@ -40,7 +40,7 @@ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-webview/src/ma
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
 file(GLOB VISION_CAMERA_CPP_FILES "${OH_MODULES}/@react-native-oh-tpl/react-native-vision-camera/src/main/cpp/*.cpp")
-file(GLOB IMAGE_CROP_PICKER_CPP_FILES "${OH_MODULES}/@react-native-oh-tpl/react-native-image-crop-picker/src/main/cpp/*.cpp")
+file(GLOB IMAGE_CROP_PICKER_CPP_FILES "${OH_MODULES}/@react-native-ohos/react-native-image-crop-picker/src/main/cpp/*.cpp")
 
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
