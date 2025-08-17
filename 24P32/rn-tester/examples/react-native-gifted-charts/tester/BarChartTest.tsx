@@ -319,7 +319,7 @@ const BarChartTest = () => {
               <TestCase itShould={JSON.stringify(item)} key={JSON.stringify(item)} tags={['C_API']}>
                 {selectedIndex === index?
                   <BarChart data={barData}  {...item}></BarChart>
-                  : (<Button title='点击显示图表' onPress={() => setSelectedIndex(index)} />)
+                  : (<View style={{padding:50}}><Button title='点击显示图表' onPress={() => setSelectedIndex(index)}/></View>)
                 }
               </TestCase>
             )
