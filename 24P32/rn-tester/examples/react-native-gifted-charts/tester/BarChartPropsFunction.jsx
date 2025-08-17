@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Button, ScrollView, Text ,View} from "react-native";
+import { Button, ScrollView, Text, View } from "react-native";
 import { BarChart } from "react-native-gifted-charts";
 import { Tester, TestCase } from "@rnoh/testerino";
 
@@ -19,7 +19,15 @@ export default function () {
     { value: 80, label: '80', },
     { value: 90, label: '90', },
     { value: 100, label: '100' },
-    { value: 110, label: '110' }];
+    { value: 110, label: '110' },
+    { value: 50, label: '50', },
+    { value: 60, label: '60', },
+    { value: 70, label: '70', },
+    { value: 80, label: '80', },
+    { value: 90, label: '90', },
+    { value: 100, label: '100' },
+    { value: 110, label: '110' },
+  ];
 
   return (
     <Tester>
@@ -28,8 +36,8 @@ export default function () {
           <Text>请点击条形图触发onPress方法:{pressProText}</Text>
           <Text>请长按条形图触发onLongPress方法:{onLongPressText}</Text>
           <Text>请长按条形图并释放触发onPressOut方法:{onPressOutText}</Text>
-          <Text>滚动到底部触发onEndReached方法:{onEndReached}</Text>
-          <Text>滚动到顶部触发onStartReached方法:{onStartReached}</Text>
+          <Text>横向滚动到最右侧条形图触发onEndReached方法:{onEndReached}</Text>
+          <Text>横向滚动到最左侧条形图触发onStartReached方法:{onStartReached}</Text>
           <BarChart
             data={data}
             scrollref={scrollRef}
@@ -49,7 +57,7 @@ export default function () {
               setOnStartReached('触发onStartReached方法');
             }}></BarChart>
         </TestCase>
-        <View style={{height:100}}></View>
+        <View style={{ height: 100 }}></View>
       </ScrollView>
     </Tester >
 
