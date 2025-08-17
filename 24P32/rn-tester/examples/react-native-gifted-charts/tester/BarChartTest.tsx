@@ -325,6 +325,7 @@ const BarChartTest = () => {
             )
           })
         }
+       <View style={{height:200}}></View>
       </ScrollView>
     </Tester>
   );
