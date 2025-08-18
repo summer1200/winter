@@ -437,7 +437,7 @@ const ModalTest = () => {
                         <Modal.Body>
                           <FormControl>
                             <FormControl.Label>Name2</FormControl.Label>
-                            <Input ref={initialRef} />
+                            <Input ref={initialRef2} />
                           </FormControl>
                           <FormControl mt="3">
                             <FormControl.Label>Email2</FormControl.Label>
