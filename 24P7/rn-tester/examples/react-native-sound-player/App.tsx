@@ -1,10 +1,22 @@
-import React from 'react';
-import { Button, View, ScrollView } from 'react-native';
+import React, { useState } from 'react';
+import { Button, View, ScrollView, Text } from 'react-native';
 import SoundPlayer from 'react-native-sound-player';
 import { EmitterSubscription } from "react-native";
+import {
+    Tester,
+    TestSuite,
+    TestCase
+} from '@rnoh/testerino';
 
 
 const SoundPlayerDemo = () => {
+    const [getInfoText, setGetInfoText] = useState('getInfo:');
+    const [oldCallBackText, setOldCallBackText] = useState('');
+    const [callBackText, setCallBackText] = useState('');
+    const [seekText1, setSeekText1] = useState('');
+    const [seekText2, setSeekText2] = useState('');
+    const [mixState, setMixState] = useState(false);
+
     let _onFinishedSetUpSubscription: EmitterSubscription | null = null
     let _onFinishedPlayingSubscription: EmitterSubscription | null = null
     let _onFinishedLoadingSubscription: EmitterSubscription | null = null
@@ -14,19 +26,24 @@ const SoundPlayerDemo = () => {
     // Subscribe to event(s) you want when component mounted
     function componentDidMount() {
         _onFinishedSetUpSubscription = SoundPlayer.addEventListener('OnSetupError', ({ error }) => {
-            console.log('RNSoundPlayer js setupError', error)
+            console.log('RNSoundPlayer js setupError', error);
+            setCallBackText('setupError, err: ' + `${JSON.stringify(error)}`);
         })
         _onFinishedLoadingSubscription = SoundPlayer.addEventListener('FinishedLoading', ({ success }) => {
-            console.log('RNSoundPlayer js finished loading', success)
+            console.log('RNSoundPlayer js finished loading', success);
+            setCallBackText('FinishedLoading, finished loading state:' + `${JSON.stringify(success)}`);
         })
         _onFinishedLoadingFileSubscription = SoundPlayer.addEventListener('FinishedLoadingFile', ({ success, name, type }) => {
-            console.log('RNSoundPlayer js finished loading file', success, name, type)
+            console.log('RNSoundPlayer js finished loading file', success, name, type);
+            setCallBackText('FinishedLoadingFile, finished loading file name: ' + name + ' , type: ' + type + `, state: ${JSON.stringify(success)}`);
         })
         _onFinishedLoadingURLSubscription = SoundPlayer.addEventListener('FinishedLoadingURL', ({ success, url }) => {
-            console.log('RNSoundPlayer js finished loading url', success, url)
+            console.log('RNSoundPlayer js finished loading url', success, url);
+            setCallBackText('FinishedLoadingURL, finished loading url: ' + url + `, state: ${JSON.stringify(success)}`);
         })
         _onFinishedPlayingSubscription = SoundPlayer.addEventListener('FinishedPlaying', ({ success }) => {
-            console.log('RNSoundPlayer js finished playing', success)
+            console.log('RNSoundPlayer js finished playing', success);
+            setCallBackText('FinishedPlaying, finished playing state:' + `${JSON.stringify(success)}`);
         })
     }
 
@@ -40,194 +57,316 @@ const SoundPlayerDemo = () => {
     }
 
     return (
-        <>
-            <ScrollView>
-                <View style={{ marginTop: 10, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <View style={{ width: 180 }}>
+        <Tester style={{ flex: 1 }}>
+            <TestSuite name="soundPlayer">
+                <View style={{ width: '100%' }}>
+                    <Text style={{ backgroundColor: '#fff', width: '100%', height: 60, borderWidth: 1, borderColor: '#999' }}>废弃回调返回结果：{oldCallBackText}</Text>
+                    <Text style={{ backgroundColor: '#fff', width: '100%', height: 60, borderWidth: 1, borderColor: '#999' }}>回调返回结果：{callBackText}</Text>
+                    <Text></Text>
+                </View>
+                <ScrollView>
+                    <TestCase
+                        itShould="playSoundFileAsync"
+                        tags={['C_API']}>
                         <Button
                             title="playSoundFileAsync"
                             onPress={async () => {
                                 await SoundPlayer.playSoundFileAsync("tone", "mp3");
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="loadSoundFileAsync"
+                        tags={['C_API']}>
                         <Button
                             title="loadSoundFileAsync"
                             onPress={async () => {
                                 await SoundPlayer.loadSoundFileAsync("tone", "mp3");
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="playUrlAsync"
+                        tags={['C_API']}>
                         <Button
                             title="playUrlAsync(需要网络)"
                             onPress={async () => {
                                 await SoundPlayer.playUrlAsync("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3");
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="loadUrlAsync"
+                        tags={['C_API']}>
                         <Button
                             title="loadUrlAsync(需要网络)"
                             onPress={async () => {
                                 await SoundPlayer.loadUrlAsync('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3');
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="playAssetAsync"
+                        tags={['C_API']}>
                         <Button
                             title="playAssetAsync"
                             onPress={async () => {
                                 await SoundPlayer.playAssetAsync(require('./assets/tone.mp3'));
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="loadAssetAsync"
+                        tags={['C_API']}>
                         <Button
                             title="loadAssetAsync"
                             onPress={async () => {
                                 await SoundPlayer.loadAssetAsync(require('./assets/tone.mp3'));
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="playSoundFileErr"
+                        tags={['C_API']}>
                         <Button
                             title="playSoundFileErr"
                             onPress={async () => {
                                 await SoundPlayer.playSoundFileAsync("tone1", "mp3");
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="playUrlErr"
+                        tags={['C_API']}>
                         <Button
                             title="playUrlErr(需要网络)"
                             onPress={async () => {
                                 await SoundPlayer.playUrlAsync("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4111.mp3");
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="onFinishedPlaying"
+                        tags={['C_API']}>
                         <Button
                             title="onFinishedPlaying"
                             onPress={() => {
                                 SoundPlayer.onFinishedPlaying((success) => {
-                                    console.info('soundPlayer js onFinishedPlaying', success)
+                                    console.info('soundPlayer js onFinishedPlaying', success);
+                                    setOldCallBackText('onFinishedPlaying ' + JSON.stringify(success));
                                 });
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="onFinishedLoading"
+                        tags={['C_API']}>
                         <Button
                             title="onFinishedLoading"
                             onPress={() => {
                                 SoundPlayer.onFinishedLoading((success) => {
-                                    console.info('soundPlayer js onFinishedLoading', success)
+                                    console.info('soundPlayer js onFinishedLoading', success);
+                                    setOldCallBackText('onFinishedLoading ' + JSON.stringify(success));
                                 });
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="unmount"
+                        tags={['C_API']}>
                         <Button
                             title="unmount"
                             onPress={() => {
                                 SoundPlayer.unmount();
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="addEventListener"
+                        tags={['C_API']}>
                         <Button
                             title="addEventListener"
                             onPress={() => {
                                 componentDidMount();
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="removeEventListener"
+                        tags={['C_API']}>
                         <Button
                             title="removeEventListener"
                             onPress={() => {
                                 componentWillUnmount();
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="playAsync"
+                        tags={['C_API']}>
                         <Button
                             title="playAsync"
                             onPress={async () => {
                                 await SoundPlayer.playAsync();
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="pauseAsync"
+                        tags={['C_API']}>
                         <Button
                             title="pauseAsync"
                             onPress={async () => {
                                 await SoundPlayer.pauseAsync();
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="resumeAsync"
+                        tags={['C_API']}>
                         <Button
                             title="resumeAsync"
                             onPress={async () => {
                                 await SoundPlayer.resumeAsync();
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="stopAsync"
+                        tags={['C_API']}>
                         <Button
                             title="stopAsync"
                             onPress={async () => {
                                 await SoundPlayer.stopAsync();
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="seek(90)"
+                        tags={['C_API']}>
+                        <Text>seek info {seekText1}</Text>
                         <Button
-                            title="seek"
+                            title="seek(90)"
                             onPress={() => {
-                                SoundPlayer.seek(10);
+                                SoundPlayer.seek(90);
+                                setTimeout(async () => {
+                                    let info = await SoundPlayer.getInfo();
+                                    setSeekText1(JSON.stringify(info));
+                                }, 100)
+
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="seek(180)"
+                        tags={['C_API']}>
+                        <Text>seek info {seekText2}</Text>
+                        <Button
+                            title="seek(180)"
+                            onPress={async () => {
+                                SoundPlayer.seek(180);
+                                setTimeout(async () => {
+                                    let info = await SoundPlayer.getInfo();
+                                    setSeekText2(JSON.stringify(info));
+                                }, 100)
+                            }}
+                        />
+                    </TestCase>
+                    <TestCase
+                        itShould="setVolume(0)"
+                        tags={['C_API']}>
                         <Button
                             title="setVolume(0)"
                             onPress={() => {
                                 SoundPlayer.setVolume(0);
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="setVolume(0.5)"
+                        tags={['C_API']}>
+                        <Button
+                            title="setVolume(0.5)"
+                            onPress={() => {
+                                SoundPlayer.setVolume(0.5);
+                            }}
+                        />
+                    </TestCase>
+                    <TestCase
+                        itShould="setVolume(1)"
+                        tags={['C_API']}>
                         <Button
                             title="setVolume(1)"
                             onPress={() => {
                                 SoundPlayer.setVolume(1);
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="setNumberOfLoopsTrue"
+                        tags={['C_API']}>
                         <Button
                             title="setNumberOfLoopsTrue"
                             onPress={() => {
                                 SoundPlayer.setNumberOfLoops(1);
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="setNumberOfLoopsFalse"
+                        tags={['C_API']}>
                         <Button
                             title="setNumberOfLoopsFalse"
                             onPress={() => {
                                 SoundPlayer.setNumberOfLoops(0);
                             }}
                         />
-                        <View style={{ marginTop: 10 }} ></View>
+                    </TestCase>
+                    <TestCase
+                        itShould="getInfo"
+                        tags={['C_API']}>
+                        <Text>{getInfoText}</Text>
                         <Button
                             title="getInfo"
                             onPress={async () => {
                                 let info = await SoundPlayer.getInfo();
-                                console.info('soundPlayer js getInfo end info:' + JSON.stringify(info))
+                                setGetInfoText('getInfo:' + JSON.stringify(info));
+                                console.info('soundPlayer js getInfo info:' + JSON.stringify(info));
                             }}
-                        />                        
-                        <View style={{ marginTop: 10 }} ></View>
+                        />
+                    </TestCase>
+                    <TestCase
+                        itShould="setMixAudioAsync(true)"
+                        tags={['C_API']}>
+                        <Text>mixState: {JSON.stringify(mixState)}</Text>
                         <Button
-                            title="setMixAudioAsync(true)"                            
+                            title="setMixAudioAsync(true)"
                             onPress={async () => {
                                 await SoundPlayer.setMixAudioAsync(true);
+                                setTimeout(()=>{
+                                    setMixState(true);
+                                }, 100);                                
                             }}
-                        /> 
-                        <View style={{ marginTop: 10 }} ></View>
+                        />
+                    </TestCase>
+                    <TestCase
+                        itShould="setMixAudioAsync(false)"
+                        tags={['C_API']}>
+                        <Text>mixState: {JSON.stringify(mixState)}</Text>
                         <Button
-                            title="setMixAudioAsync(false)"                            
+                            title="setMixAudioAsync(false)"
                             onPress={async () => {
                                 await SoundPlayer.setMixAudioAsync(false);
+                                setTimeout(()=>{
+                                    setMixState(false);
+                                }, 100);
                             }}
-                        />                         
-                        <View style={{ marginTop: 20 }} ></View>
-                    </View>
-                </View>
-            </ScrollView>
-        </>
+                        />
+                    </TestCase>
+                    <View style={{ height: 190 }}></View>
+                </ScrollView>
+            </TestSuite>
+        </Tester>
     )
 }
 
