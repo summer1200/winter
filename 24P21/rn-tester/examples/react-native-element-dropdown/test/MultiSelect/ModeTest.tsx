@@ -76,6 +76,6 @@ const styles = StyleSheet.create({
     alignItems: 'center', 
   },
   testCaseContainer: {
-    paddingVertical: 20,
+    paddingVertical: 30,
   },
 });
