@@ -16,7 +16,6 @@ const SoundPlayerDemo = () => {
     const [seekText1, setSeekText1] = useState('');
     const [seekText2, setSeekText2] = useState('');
     const [mixState, setMixState] = useState(false);
-
     let _onFinishedSetUpSubscription: EmitterSubscription | null = null
     let _onFinishedPlayingSubscription: EmitterSubscription | null = null
     let _onFinishedLoadingSubscription: EmitterSubscription | null = null
@@ -360,6 +359,26 @@ const SoundPlayerDemo = () => {
                                 setTimeout(()=>{
                                     setMixState(false);
                                 }, 100);
+                            }}
+                        />
+                    </TestCase>
+                    <TestCase
+                        itShould="setSpeakerAsync(true)"
+                        tags={['C_API']}>
+                        <Button
+                            title="setSpeakerAsync(true)"
+                            onPress={async () => {
+                                await SoundPlayer.setSpeakerAsync(true);
+                            }}
+                        />
+                    </TestCase>
+                    <TestCase
+                        itShould="setSpeakerAsync(false)"
+                        tags={['C_API']}>
+                        <Button
+                            title="setSpeakerAsync(false)"
+                            onPress={async () => {
+                                await SoundPlayer.setSpeakerAsync(false);
                             }}
                         />
                     </TestCase>
