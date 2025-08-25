@@ -54,7 +54,7 @@ const examples = [
     animate: true,
     imageProps: {animationDuration: 1000},
     source: {
-      uri: 'https://static.pexels.com/photos/60628/flower-garden-blue-sky-hokkaido-japan-60628.jpeg',
+      uri: 'https://images.pexels.com/photos/19000252/pexels-photo-19000252.jpeg',
     },
   },
   {

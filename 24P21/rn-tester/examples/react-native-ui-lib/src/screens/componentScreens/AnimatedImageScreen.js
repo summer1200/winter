@@ -5,8 +5,8 @@ import {AnimatedImage, Colors} from 'react-native-ui-lib'; //eslint-disable-line
 import {TestCase, TestSuite} from '@rnoh/testerino';
 
 const SampleImages = [
-  'https://static.pexels.com/photos/50721/pencils-crayons-colourful-rainbow-50721.jpeg',
-  'https://static.pexels.com/photos/60628/flower-garden-blue-sky-hokkaido-japan-60628.jpeg',
+  'https://images.pexels.com/photos/19000252/pexels-photo-19000252.jpeg',
+  'https://images.pexels.com/photos/158063/bellingrath-gardens-alabama-landscape-scenic-158063.jpeg'
 ];
 
 export default class AnimatedImageScreen extends Component {
