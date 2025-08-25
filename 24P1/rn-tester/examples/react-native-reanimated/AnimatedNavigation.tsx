@@ -75,7 +75,7 @@ export function Page({ name, children }: { name: string; children: any }) {
     }, [name]);
 
     return name === currentPageName ? (
-        <View style={{ width: '100%', height: 1100 }}>
+        <View style={{ width: '100%', flex: 1 }}>
             {name !== 'INDEX' && (
                 <View style={{ backgroundColor: PALETTE.REACT_CYAN_DARK }}>
                     <TouchableOpacity
