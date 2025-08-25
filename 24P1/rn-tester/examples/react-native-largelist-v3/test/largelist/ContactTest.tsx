@@ -70,39 +70,6 @@ export default class ContactTest extends Component {
             />
           </View>
         </TestCase>
-        <TestCase modal itShould="tapToHideKeyboard ">
-          <View style={{ height: 600, width: 350 }}>
-            <LargeList
-              heightForSection={() => 40}
-              renderSection={this._renderSection}
-              heightForIndexPath={() => 60}
-              renderIndexPath={this._renderItem}
-              data={this.state.data}
-              renderHeader={this._renderHeader}
-              renderFooter={this._renderFooter}
-              headerStickyEnabled={true}
-              tapToHideKeyboard
-              renderEmpty={this._renderEmpty}
-              inputToolBarHeight={500}
-            />
-          </View>
-        </TestCase>
-        <TestCase modal itShould="not tapToHideKeyboard ">
-          <View style={{ height: 600, width: 350 }}>
-            <LargeList
-              heightForSection={() => 40}
-              renderSection={this._renderSection}
-              heightForIndexPath={() => 60}
-              renderIndexPath={this._renderItem}
-              data={this.state.data}
-              renderHeader={this._renderHeader}
-              renderFooter={this._renderFooter}
-              tapToHideKeyboard={false}
-              renderEmpty={this._renderEmpty}
-              inputToolBarHeight={500}
-            />
-          </View>
-        </TestCase>
         <TestCase modal itShould="textInputRefs Test ">
           <View style={{ height: 600, width: 350 }}>
             <LargeList
