@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import React, {Component} from 'react';
-import {ScrollView} from 'react-native';
+import {ScrollView, StyleSheet} from 'react-native';
 import {Colors, View, Text, Button, StackAggregator} from 'react-native-ui-lib';
 import {TestCase, TestSuite} from '@rnoh/testerino';
 
@@ -100,8 +100,28 @@ export default class StackAggregatorScreen extends Component {
             />
             <Button link label="Update content" onPress={this.refreshItems} />
           </View>
+          <View style={styles.bottomSpacer} />
         </TestSuite>
       </ScrollView>
     );
   }
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: 20, // 添加底部内边距
+  },
+  buttonContainer: {
+    marginTop: 20,
+    marginBottom: 10,
+  },
+  bottomSpacer: {
+    height: 40, // 添加足够的空间，确保按钮不会被屏幕底部遮挡
+  },
+});
