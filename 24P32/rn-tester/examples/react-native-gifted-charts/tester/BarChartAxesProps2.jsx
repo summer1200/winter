@@ -58,7 +58,7 @@ export default function () {
       </View>
       <ScrollView>
         {
-          layoutList.slice(50, layoutList.length).map((item, index) => {
+          layoutList.map((item, index) => {
             return (<TestCase itShould={JSON.stringify(item)} key={JSON.stringify(item)} tags={['C_API']}>
               {selectedIndex === index?
                 <BarChart data={data}  {...item}></BarChart>
