@@ -1,17 +1,17 @@
-import {Button, StyleSheet, Text, View} from 'react-native';
-import React, {useRef, useState} from 'react';
+import { Button, StyleSheet, Text, View, Modal } from 'react-native';
+import React, { useRef, useState } from 'react';
 import {
   Camera,
   useCameraDevice,
   useCameraFormat,
   useCameraPermission,
 } from 'react-native-vision-camera';
-import {TestSuite, TestCase, Tester} from '@rnoh/testerino';
-import {CameraRoll} from '@react-native-camera-roll/camera-roll';
+import { TestSuite, TestCase, Tester } from '@rnoh/testerino';
+import { CameraRoll } from '@react-native-camera-roll/camera-roll';
 
 export function FpsTest() {
   const device = useCameraDevice('back');
-  const {hasPermission, requestPermission} = useCameraPermission();
+  const { hasPermission, requestPermission } = useCameraPermission();
   const camera = useRef<Camera>(null);
 
   if (!device) {
@@ -30,6 +30,8 @@ export function FpsTest() {
     'off' | 'standard' | 'cinematic' | 'cinematic-extended' | 'auto'
   >('auto');
   const [videoHdr, setVideoHdr] = useState(false);
+  // 添加加载弹窗状态
+  const [isLoading, setIsLoading] = useState(false);
 
   const [startStatus, seteStartStatus] = useState('end');
   const [videoFile, setVideoFile] = useState<string>('');
@@ -37,8 +39,8 @@ export function FpsTest() {
   const [fps, setFps] = useState<number>(30);
 
   const format = useCameraFormat(device, [
-    {videoResolution: {width: 1920, height: 1080}},
-    {fps: fps},
+    { videoResolution: { width: 1920, height: 1080 } },
+    { fps: fps },
   ]);
 
   const onStart = async () => {
@@ -50,6 +52,7 @@ export function FpsTest() {
       flash: flash,
       onRecordingError: error => {
         seteStartStatus('end');
+        setIsLoading(false); // 错误时关闭加载
         console.log(
           `videoStartParmas CameraSession: onRecordingError.${JSON.stringify(
             error,
@@ -58,6 +61,7 @@ export function FpsTest() {
       },
       onRecordingFinished: video => {
         seteStartStatus('end');
+        setIsLoading(false); // 完成时关闭加载
         video && setVideoFile(JSON.stringify(video));
         video?.path && setVideoPath(video.path);
       },
@@ -65,14 +69,18 @@ export function FpsTest() {
       videoCodec: videoCodec,
     });
   };
+
   const onPause = async () => {
     seteStartStatus('pause');
     camera.current?.pauseRecording();
   };
+
   const onStop = async () => {
     seteStartStatus('end');
+    setIsLoading(true); // 开始停止时显示加载
     camera.current?.stopRecording();
   };
+
   const onResume = async () => {
     seteStartStatus('start');
     camera.current?.resumeRecording();
@@ -89,7 +97,7 @@ export function FpsTest() {
             <Text>录像结果:{videoFile}</Text>
           </View>
           {videoPath && (
-            <View style={{height: 50}}>
+            <View style={{ height: 50 }}>
               <Button
                 title="SaveAsset"
                 onPress={() => {
@@ -156,6 +164,20 @@ export function FpsTest() {
                 setFps(30);
               }}></Button>
           </View>
+
+          {/* 加载弹窗 */}
+          <Modal
+            visible={isLoading}
+            transparent={true}
+            animationType="fade"
+            onRequestClose={() => setIsLoading(false)}
+          >
+            <View style={style.loadingContainer}>
+              <View style={style.loadingBox}>
+                <Text style={style.loadingText}>请稍候，处理中...</Text>
+              </View>
+            </View>
+          </Modal>
         </TestCase>
       </TestSuite>
     </Tester>
@@ -163,7 +185,7 @@ export function FpsTest() {
 }
 
 const style = StyleSheet.create({
-  cameraPreview: {width: '100%', aspectRatio: 56 / 100},
+  cameraPreview: { width: '100%', aspectRatio: 56 / 100 },
   actionBtn: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -175,5 +197,22 @@ const style = StyleSheet.create({
     fontSize: 20,
     textAlign: 'center',
     color: '#000',
+  },
+  // 加载弹窗样式
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  },
+  loadingBox: {
+    backgroundColor: 'white',
+    padding: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  loadingText: {
+    marginTop: 10,
+    fontSize: 16,
   },
 });

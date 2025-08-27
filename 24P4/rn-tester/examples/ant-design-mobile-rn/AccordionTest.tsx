@@ -4,7 +4,7 @@ import { Accordion, List } from '@ant-design/react-native';
 import { TestSuite, TestCase } from '@rnoh/testerino';
 
 export default () => {
-  const [activeSections, setActiveSections] = useState<any>([0]);
+  const [activeSections, setActiveSections] = useState<any>([0, 1]);
   const [activeSections1, setActiveSections1] = useState<any>([0]);
   return (
     <TestSuite name="AccordionTest">

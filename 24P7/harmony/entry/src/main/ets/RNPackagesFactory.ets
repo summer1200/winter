@@ -10,7 +10,7 @@ import { FsPackage } from '@react-native-ohos/react-native-fs/ts';
 import { RNCPickerPackage } from "@react-native-oh-tpl/picker/ts";
 import { WebViewPackage } from '@react-native-oh-tpl/react-native-webview/ts';
 import {LottieAnimationViewPackage} from '@react-native-oh-tpl/lottie-react-native/ts';
-import { RNSoundPlayerPackage } from '@react-native-ohos/react-native-sound-player/ts';
+import { RNSoundPlayerPackage } from '@react-native-oh-tpl/react-native-sound-player/ts';
 import { ViewPagerPackage } from '@react-native-oh-tpl/react-native-pager-view/ts';
 
 

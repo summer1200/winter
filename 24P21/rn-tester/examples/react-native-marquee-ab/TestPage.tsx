@@ -254,6 +254,11 @@ const HorizontalDirectionRolling = () => {
 };
 const HorizontalReverseRolling = () => {
     const [reverseCounter, setReverseCounter] = React.useState(false);
+    const [titleLabels, setLabels] = React.useState([
+                    { label: '1', value: '两只老虎跑得快,' },
+                    { label: '2', value: '一只没有眼睛，一只没有耳朵。' },
+                ]);
+
     const handleReverse = () => {
         setReverseCounter(reverseCounter == false ? true : false);
     };
@@ -267,11 +272,7 @@ const HorizontalReverseRolling = () => {
             />
             <MarqueeHorizontal
                 duration={5000}
-                key={new Date().getTime()}
-                textList={[
-                    { label: '1', value: '两只老虎跑得快,' },
-                    { label: '2', value: '一只没有眼睛，一只没有耳朵。' },
-                ]}
+                textList={titleLabels}
                 width={mWidth}
                 height={50}
                 direction={'left'}

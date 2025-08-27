@@ -259,7 +259,7 @@ function FsTest(): React.JSX.Element {
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         style={styles.scrollView}>
-        <Tester style={{ paddingBottom: 80 }}>
+        <Tester style={{ paddingBottom: 180 }}>
           <TestCase
             key={'getInitStatus_5'}
             itShould={`api path list`}
@@ -582,7 +582,7 @@ function FsTest(): React.JSX.Element {
             initialState={false}
             arrange={({setState}) => {
               return (
-                <View style={{height: 100, padding: 20}}>
+                <View style={{height: 170, padding: 10}}>
                   <Text>{JSON.stringify(readExampleData)}</Text>
                   <Button
                     title="readExample"
@@ -607,7 +607,7 @@ function FsTest(): React.JSX.Element {
             initialState={false}
             arrange={({setState}) => {
               return (
-                <View style={{height: 100, padding: 20}}>
+                <View style={{height: 170, padding: 10}}>
                   <Text>{JSON.stringify(starExampleData)}</Text>
                   <Text>{RNFS.DocumentDirectoryPath + '/2.txt'}</Text>
                   <Button

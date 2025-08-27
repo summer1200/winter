@@ -115,6 +115,13 @@ const Shadow2DemoTester=()=> {
       value: { backgroundColor: '#FF6A6A' },
     },
     {
+      describe: 'containerStyle',
+      cn: '容器样式，#FF6A6A',
+      key: 'containerStyle',
+      name: 'containerStyle',
+      value: { backgroundColor: '#FF6A6A' },
+    },
+    {
       describe: 'stretch',
       cn: '铺满可用空间，true',
       key: 'stretch_t',

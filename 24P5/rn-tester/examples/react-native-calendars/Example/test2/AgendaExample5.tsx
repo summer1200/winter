@@ -34,6 +34,7 @@ export function AgendaExample5() {
                                 { name: 'item1', height: 11, day: '2024-08-22' },
                             ],
                         }}
+                        selected={'2024-08-05'}
                         showOnlySelectedDayItems={false} />
                 </TestCase>
             </TestSuite>

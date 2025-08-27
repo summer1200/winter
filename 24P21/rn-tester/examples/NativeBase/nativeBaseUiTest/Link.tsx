@@ -81,7 +81,7 @@ const LinkTest = () => {
                     // ref={wrapperRef}
                     onPress={() => {
                       setFlag(!flag);
-                      setState(!flag);
+                      setState(flag);
                     }}>
                     Click here to open documentation.
                   </Link>

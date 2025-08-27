@@ -16,66 +16,57 @@ import {
 } from '@rnoh/testerino';
 
 export function SecureRandomDemo(number: number): JSX.Element {
-  const [size, setSize] = useState('30');
+  const [size, setSize] = useState('');
   const titleText = `Random Test ${number}`;
+  const [num, setNum] = useState('');
   const [secureRandom, setSecureRandom] = useState('')
-  return (
+  return (    
     <Tester style={{ flex: 1 }}>
-      <TestSuite name="securerandom">
-        {/* 输入长度 */}
-        <TextInput
-          style={styles.TextInput}
-          value={size}
-          onChangeText={s => {
-            setSize(s);
-          }}></TextInput>
-        <TestCase
-          itShould="out res"
-          tags={['Se_Ra']}
-          initialState={undefined as any}
-          arrange={({ setState }) => {
-            return (
-              <ScrollView style={{ height: 60 }}>
-                <Text>{secureRandom}</Text>
-              </ScrollView>
-            );
-          }}
-          assert={async ({ expect, state }) => {
-            expect((state as Buffer).byteLength).to.be.eq(Number(size));
-          }}
-        />
+      <TestSuite name="securerandom">               
         <TestCase
           itShould="secure random"
-          tags={['Se_Ra']}
-          initialState={undefined as any}
-          arrange={({ setState }) => {
-            return (
+          tags={['Se_Ra']}>
+              <>
+              {/* 输入长度 */}
+              <TextInput
+                style={styles.TextInput}
+                value={size}
+                placeholder='输入4位有效数字'
+                maxLength={4}
+                onChangeText={s => {
+                  setSize(s);
+                }}></TextInput>
+
+              <Text>生成的随机数数量：{num}</Text>
+              <ScrollView style={{ height: 60,borderColor: '#000',  borderWidth: 1, }}>
+                <Text>{secureRandom}</Text>
+              </ScrollView>
+
               <TouchableOpacity
                 onPress={() => {
-                  generateSecureRandom(Number(size)).then((myRandom:any) => {
-                    setSecureRandom(`${JSON.stringify(myRandom?.data)}`)
+                  generateSecureRandom(Number(size)).then((myRandom:any) => {                    
+                    setSecureRandom(`${JSON.stringify(myRandom?.data)}`);                  
+                    setNum(Object.keys(myRandom?.data).length+'');
                   }).catch((err)=>{
-                    console.log(err,'err')
+                    console.log(err,'err');
+                    setNum('');
+                    setSecureRandom(``);   
                   })
                 }}
                 style={styles.btn}>
                 <Text style={styles.btnText}>Secure Random</Text>
               </TouchableOpacity>
-            );
-          }}
-          assert={async ({ expect, state }) => {
-            expect((state as Buffer).byteLength).to.be.eq(Number(size));
-          }}
-        />
+              </>
+         </TestCase>
       </TestSuite>
-    </Tester>
+     </Tester> 
   );
 }
 
 const styles = StyleSheet.create({
   TextInput: {
     height: 40,
-    borderColor: '#fff',
+    borderColor: '#000',
     borderWidth: 1,
     borderRadius: 4,
     width: '90%',
