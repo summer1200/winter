@@ -85,7 +85,7 @@ export default {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    height: '100%',
+    height: '90%',
   },
   demoNav: {
     padding: 30,
