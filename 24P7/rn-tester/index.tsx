@@ -131,12 +131,12 @@ const RNTesterApp = () => {
   const showEmptyBookmark = screen === Screens.BOOKMARKS && examplesList.bookmarks.length === 0;
   return (
     <RNTesterThemeContext.Provider value={theme}>
-      <RNTTitleBar
+      {activeModule?.hideTopTitleBar?<></>:(<RNTTitleBar
         title={title}
         theme={theme}
         onBack={activeModule ? handleBackPress : undefined}
         documentationURL={activeModule?.documentationURL}
-      />
+      />)}
       <View
         style={StyleSheet.compose(styles.container, {
           backgroundColor: theme.GroupedBackgroundColor,

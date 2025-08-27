@@ -19,6 +19,7 @@ export type RNTesterModule = {
   framework?: string;
   examples: Array<RNTesterModuleExample>;
   showIndividualExamples?: boolean;
+  hideTopTitleBar?: boolean;
 };
 
 export type RNTesterModuleInfo = {
