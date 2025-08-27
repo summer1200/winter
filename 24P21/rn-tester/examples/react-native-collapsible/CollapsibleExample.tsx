@@ -101,7 +101,7 @@ export function CollapsibleExample() {
 
   return (
     <Tester>
-      <ScrollView>
+      <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
         <TestSuite name="Collapsible">
           <TestCase itShould="单项目展开" ><TouchableOpacity onPress={toggleExpanded}><View style={styles.header}><Text style={styles.headerText}>Single Collapsible</Text></View></TouchableOpacity></TestCase>
           <Collapsible
