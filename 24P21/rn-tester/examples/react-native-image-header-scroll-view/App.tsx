@@ -9,7 +9,7 @@ import MinOverlayOpacity from './Pages/MinOverlayOpacity';
 import HeaderContainerStyle from './Pages/HeaderContainerStyle';
 import ForegroundExtrapolate from './Pages/ForegroundExtrapolate';
 import FadeOutForeground from './Pages/FadeOutForeground';
-import MaxHeight from './Pages/MinHeight';
+import MaxHeight from './Pages/MaxHeight';
 import MinHeight from './Pages/MinHeight';
 import FixedForegroundContainerStyles from './Pages/FixedForegroundContainerStyles';
 import RenderHeader from './Pages/RenderHeader';
