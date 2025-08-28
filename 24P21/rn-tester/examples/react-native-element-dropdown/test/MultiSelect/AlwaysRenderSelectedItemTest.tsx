@@ -28,7 +28,6 @@ const Demo = (props: any) => {
       onChange={(item: any) => {
         setValue(item);
       }}
-      visibleSelectedItem
       activeColor='pink'
       {...props}
     />
@@ -40,12 +39,12 @@ export const AlwaysRenderSelectedItemTest = () => {
     <Tester>
       <TestSuite name="alwaysRenderSelectedItem">
         <TestCase itShould={`始终展示选中的item`}>
-          <Demo alwaysRenderSelectedItem />
+          <Demo visibleSelectedItem />
         </TestCase>
       </TestSuite>
       <TestSuite name="alwaysRenderSelectedItem">
         <TestCase itShould={`默认值：不展示`}>
-          <Demo alwaysRenderSelectedItem={false} />
+          <Demo visibleSelectedItem={false} />
         </TestCase>
       </TestSuite>
     </Tester>
