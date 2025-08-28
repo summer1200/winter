@@ -389,10 +389,11 @@ const Sliders: React.FunctionComponent<SlidersComponentProps> = () => {
             </View>
           </TestCase>
         </TestSuite>
-        <TestSuite name="Slider属性maximumValue slider的最大值为maximumValue设置的值 当前设置为40">
+        <TestSuite name="Slider属性maximumValue slider的最大值为maximumValue设置的值 当前设置为10">
           <TestCase itShould="maximumValue" tags={['C_API']}>
             <View style={[styles.contentView]}>
               <Slider
+			    value = { value3 }
                 allowTouchTrack
                 onSlidingComplete={(value)=>{setValue3(value)}}
                 maximumTrackTintColor={'pink'}
