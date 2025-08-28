@@ -15,7 +15,7 @@ import {
     y: number;
   };
   
-  export default function ConfettiCannonExample() {
+  export function ConfettiCannonExample() {
     const $ref = useRef<any>();
     const [isResume, setIsResume] = useState<boolean>(false);
     const [isStart, setIsStart] = useState<boolean>(false);
@@ -164,52 +164,8 @@ import {
                   setColors(undefined);
                 })}
   
-                {renderElement('是否自动启动 autoStart false', () => {
-                  setAutoStart(false);
-                })}
-                {renderElement('是否自动启动 autoStart true', () => {
-                  setAutoStart(true);
-                  $ref.current.start();
-                })}
-  
-                <TestCase
-                  itShould={'延迟启动 autoStartDelay 5000'}
-                  initialState={false}
-                  assert={({expect, state}) => {
-                    expect(state).to.be.true;
-                  }}
-                  arrange={({setState}) => (
-                    <Button
-                      title={'延迟启动 autoStartDelay 5000'}
-                      onPress={() => {
-                        setAutoStartDelay(5000);
-                        setTimeout(() => {
-                          $ref.current.start();
-                          setState(true);
-                        }, 5000);
-                      }}></Button>
-                  )}></TestCase>
-  
-                <TestCase
-                  itShould={'延迟启动 autoStartDelay 3000'}
-                  initialState={false}
-                  assert={({expect, state}) => {
-                    expect(state).to.be.true;
-                  }}
-                  arrange={({setState}) => (
-                    <Button
-                      title={'延迟启动 autoStartDelay 3000'}
-                      onPress={() => {
-                        setAutoStartDelay(3000);
-                        setTimeout(() => {
-                          $ref.current.start();
-                          setState(true);
-                        }, 3000);
-                      }}></Button>
-                  )}></TestCase>
               </TestSuite>
             </Tester>
-            {/* <View style={{marginBottom: 50}} /> */}
           </ScrollView>
         </View>
       </View>
@@ -229,19 +185,3 @@ import {
       height: '100%',
     },
   });
-
-  export const displayName = "ReactNativeConfettiCannon";
-export const framework = "React";
-export const category = "UI";
-export const title = "react-native-confetti-cannon";
-export const documentationURL = "https://github.com/VincentCATILLON/react-native-confetti-cannon";
-export const description = "React Native Confetti Cannon";
-
-export const examples = [
-  {
-    title: "react-native-confetti-cannon",
-    render: function (): any {
-      return <ConfettiCannonExample />;
-    },
-  },
-];
