@@ -120,7 +120,7 @@ export default function () {
       showMidAxis: true ,width:350
     },
     {
-      xAxisLabelShiftY: 10,
+      xAxisLabelShiftY: 5,
       xAxisLabelColor: 'red',
       xAxisLabelFontSize: 14,
       showXAxisLabelTexts: true,
