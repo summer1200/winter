@@ -46,14 +46,20 @@ export default class WizardScreen extends Component<{}, State> {
     this.setState({allTypesIndex});
   };
 
-  closeToast = () => {
+  showToast = (message: string) => {
+    setTimeout(() => {
+      this.setState({toastMessage: message});
+    }, 500);
+
     setTimeout(() => {
       this.setState({toastMessage: undefined});
-    }, 2000);
-  };
+    }, 2500);
+  }
 
   reset = () => {
     const {customerName, selectedFlavor} = this.state;
+    const message = `${customerName}, you bought some ${selectedFlavor.toLowerCase()}`;
+    this.showToast(message)
 
     this.setState(
       {
@@ -61,9 +67,8 @@ export default class WizardScreen extends Component<{}, State> {
         completedStepIndex: undefined,
         selectedFlavor: initialFlavor,
         customerName: undefined,
-        toastMessage: `${customerName}, you bought some ${selectedFlavor.toLowerCase()}`,
+        toastMessage: message,
       },
-      this.closeToast,
     );
   };
 
@@ -280,6 +285,7 @@ export default class WizardScreen extends Component<{}, State> {
                   visible
                   position="bottom"
                   message={toastMessage}
+                  style={{zIndex: 9999}}
                 />
               )}
             </View>
