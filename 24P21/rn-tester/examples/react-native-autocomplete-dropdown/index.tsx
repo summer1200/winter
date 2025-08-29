@@ -143,7 +143,7 @@ export const DrpDemo2 = () => {
                     </TestCase>
                     <TestCase itShould={'suggestionsListContainerStyle: (borderRadius: 30) (bcg: #ccc)'}>
                         <SuggestionsListExample suggestionsListContainerStyle={{
-                            borderRadius: 0, backgroundColor: '#ccc'
+                            borderRadius: 30, backgroundColor: '#ccc'
                         }}/>
                     </TestCase>
                     <TestCase itShould={'matchForm: any'}>
