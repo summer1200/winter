@@ -5,6 +5,7 @@ import { useState } from "react";
 
 export default function () {
   const [pressProText, setPressProText] = useState('');
+  const [pressProTextEx, setPressProTextEx] = useState('');
   const [scrollAnimation, setScrollAnimation] = useState(false)
   const [scrollToEnd, setScrollToEnd] = useState(true)
   const [scrollEventThrottle, setScrollEventThrottle] = useState(0)
@@ -73,7 +74,7 @@ export default function () {
                 setIsShow(true)
               }, 500)
             }}></Button>
-            <Button title="scrollEventThrottle:2000" onPress={() => {
+            <Button title="scrollEventThrottle:1000" onPress={() => {
               initParams()
               const t = setTimeout(() => {
                 clearTimeout(t)
@@ -146,12 +147,13 @@ export default function () {
           }}></BarChart>
         </TestCase>
         <TestCase itShould={'请左右滚动条形图触发onMomentumScrollEnd方法'} tags={['C_API']}>
-          <Text>{pressProText}</Text>
+          <Text>{pressProTextEx}</Text>
           <BarChart data={data}  {...{
             onMomentumScrollEnd: () => {
-              setPressProText('触发onMomentumScrollEnd方法');
+              setPressProTextEx('触发onMomentumScrollEnd方法');
             }
-          }}></BarChart>
+          }}>
+          </BarChart>
         </TestCase>
         <View style={{height:100}}></View>
       </ScrollView>

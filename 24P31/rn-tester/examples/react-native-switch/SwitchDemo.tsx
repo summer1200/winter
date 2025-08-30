@@ -7,7 +7,15 @@ import { StyleSheet, Text, View, ScrollView } from 'react-native';
 export default function SwitchDemo() {
     const [result, setReault] = useState('')
     const [isEnabled, setIsEnabled] = useState(false);
+    const [isEnabled1, setIsEnabled1] = useState(false);
+    const [isEnabled2, setIsEnabled2] = useState(false);
+    const [isEnabled3, setIsEnabled3] = useState(false);
+
     const toggleSwitch = (val: boolean) => { setIsEnabled(val) };
+    const toggleSwitch1 = (val: boolean) => { setIsEnabled1(val) };
+    const toggleSwitch2 = (val: boolean) => { setIsEnabled2(val) };
+    const toggleSwitch3 = (val: boolean) => { setIsEnabled3(val) };
+
     // 渲染开关内部的圆形部分
     const renderInsideCircle = () => {
         return (
@@ -319,8 +327,8 @@ export default function SwitchDemo() {
                     <TestCase itShould="renderInsideCircle: 自定义开关内部圆形部分的渲染" tags={['C_API']} >
                         <View style={{ height: 30 }}>
                             <Switch
-                                value={isEnabled}
-                                onValueChange={toggleSwitch}
+                                value={isEnabled1}
+                                onValueChange={toggleSwitch1}
                                 renderInsideCircle={renderInsideCircle}
                             />
                         </View>
@@ -329,8 +337,8 @@ export default function SwitchDemo() {
                     <TestCase itShould="changeValueImmediately: 允许在切换开关时立即更新状态,而不需要等待动画完成(true)" tags={['C_API']} >
                         <View style={{ height: 30 }}>
                             <Switch
-                                value={isEnabled}
-                                onValueChange={toggleSwitch}   // 状态改变时调用的回调
+                                value={isEnabled2}
+                                onValueChange={toggleSwitch2}   // 状态改变时调用的回调
                                 changeValueImmediately={true}
                             />
                         </View>
@@ -338,8 +346,8 @@ export default function SwitchDemo() {
                     <TestCase itShould="changeValueImmediately: 允许在切换开关时立即更新状态,而不需要等待动画完成(false)" tags={['C_API']} >
                         <View style={{ height: 30 }}>
                             <Switch
-                                value={isEnabled}
-                                onValueChange={toggleSwitch}   // 状态改变时调用的回调
+                                value={isEnabled3}
+                                onValueChange={toggleSwitch3}   // 状态改变时调用的回调
                                 changeValueImmediately={false}
                             />
                         </View>

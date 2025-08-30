@@ -9,10 +9,14 @@ import {
   RadioGroup,
   RadioButton,
   TextField,
-  Toast,
+  Incubator,
 } from 'react-native-ui-lib';
 import {TestCase, TestSuite} from '@rnoh/testerino';
+import {
+  GestureHandlerRootView
+} from 'react-native-gesture-handler';
 
+const {Toast} = Incubator;
 const flavors = ['Chocolate', 'Vanilla'];
 const initialFlavor = flavors[0];
 const stepTypes = _.map(Wizard.States, state => {
@@ -46,20 +50,14 @@ export default class WizardScreen extends Component<{}, State> {
     this.setState({allTypesIndex});
   };
 
-  showToast = (message: string) => {
-    setTimeout(() => {
-      this.setState({toastMessage: message});
-    }, 500);
-
+  closeToast = () => {
     setTimeout(() => {
       this.setState({toastMessage: undefined});
-    }, 2500);
-  }
+    }, 2000);
+  };
 
   reset = () => {
     const {customerName, selectedFlavor} = this.state;
-    const message = `${customerName}, you bought some ${selectedFlavor.toLowerCase()}`;
-    this.showToast(message)
 
     this.setState(
       {
@@ -67,8 +65,9 @@ export default class WizardScreen extends Component<{}, State> {
         completedStepIndex: undefined,
         selectedFlavor: initialFlavor,
         customerName: undefined,
-        toastMessage: message,
+        toastMessage: `${customerName}, you bought some ${selectedFlavor.toLowerCase()}`,
       },
+      this.closeToast,
     );
   };
 
@@ -236,6 +235,7 @@ export default class WizardScreen extends Component<{}, State> {
     return (
       <TestSuite name="Wizard">
         <TestCase itShould="例子:">
+        <GestureHandlerRootView style={{ flex: 1 }}>
           <View padding-20>
             <View useSafeArea flex>
               <ScrollView contentContainerStyle={styles.scrollView}>
@@ -285,11 +285,15 @@ export default class WizardScreen extends Component<{}, State> {
                   visible
                   position="bottom"
                   message={toastMessage}
-                  style={{zIndex: 9999}}
+                  backgroundColor='#5C48F5'
+                  messageProps={{
+                    style: styles.customMessage
+                  }}
                 />
               )}
             </View>
           </View>
+          </GestureHandlerRootView>
         </TestCase>
       </TestSuite>
     );
@@ -297,6 +301,10 @@ export default class WizardScreen extends Component<{}, State> {
 }
 
 const styles = StyleSheet.create({
+  customMessage: {
+    color: '#FFFFFF',
+    textAlign: 'center',
+  },
   scrollView: {
     flex: 1,
   },
