@@ -27,7 +27,10 @@ export const WithEmojiTest = () => {
                 onSelect={onSelect}
                 containerButtonStyle={styles.containerButtonStyle}
                 withFilter
+                withFlag={withEmoji}
                 withEmoji={withEmoji}
+                withFlagButton={withEmoji}
+                withCountryNameButton={true}
               />
               {country !== null && (
                 <Text style={styles.data}>
