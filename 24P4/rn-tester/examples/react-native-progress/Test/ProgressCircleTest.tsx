@@ -455,7 +455,7 @@ export default function ProgressCircleTest() {
                     style={styles.progress}
                     progress={progress}
                     animated={animated_}
-                    indeterminate={indeterminate_}
+                    indeterminate={true}
                     indeterminateAnimationDuration={1000}
                   />
                 </View>
