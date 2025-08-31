@@ -286,24 +286,8 @@ function ScrollViewWithRefreshControlTest() {
   );
 }
 
-//export default NestedScrollViewExample;
+export default ScrollViewTest;
 
-export default {
-  displayName: "NestedScrollViewDemo",
-  framework: "React",
-  category: "UI",
-  title: "NestedScrollViewDemo",
-  documentationURL: "https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-nested-scroll-view.md",
-  description: "嵌套滚动视图组件",
-  examples: [
-    {
-      title: "NestedScrollView",
-      render: function (): any {
-        return <ScrollViewTest />;
-      },
-    },
-  ],
-};
 
 const styles = StyleSheet.create({
   scrollView: {

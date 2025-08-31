@@ -74,7 +74,7 @@ const Components: Array<RNTesterModuleInfo> = [
   {
     key: 'nested-scroll-view',
     category: 'UI',
-    module: require('../examples/react-native-nested-scroll-view/test/ScrollViewTest').default,
+    module: require('../examples/react-native-nested-scroll-view/index').default,
   },
   {
     key: 'masked-view',
