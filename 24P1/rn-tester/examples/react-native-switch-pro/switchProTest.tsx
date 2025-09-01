@@ -37,7 +37,7 @@ class SwitchProTest extends Component {
                                 />
                             </View>
                         </TestCase>
-                        <TestCase itShould="width、height">
+                        <TestCase itShould="width=60、height=30">
                             <View style={styles.container}>
                                 <Switch width={60} height={30} />
                             </View>
