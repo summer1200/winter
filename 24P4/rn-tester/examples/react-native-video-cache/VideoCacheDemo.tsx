@@ -20,7 +20,8 @@ export default function App() {
                             <TouchableOpacity
                                 onPress={async () => {
                                     const proxyUrl = await convertAsync(url)
-                                    setAsyncData(proxyUrl)
+                                    const fixedProxyUrl = proxyUrl.replace(/(:\d+)\//, '$1//');
+                                    setAsyncData(fixedProxyUrl);
                                     if (Object.prototype.toString.call(proxyUrl) === '[object String]') {
                                         setState(proxyUrl.startsWith('http://'))
                                     } else {
