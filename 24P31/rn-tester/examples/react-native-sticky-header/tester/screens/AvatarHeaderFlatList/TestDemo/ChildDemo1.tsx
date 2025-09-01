@@ -82,7 +82,7 @@ const AvatarHeaderFlatListDemoChild1: React.FC = () => {
         onScroll={onScroll}
         onScrollBeginDrag={onScrollBeginDrag}
         onScrollEndDrag={onScrollEndDrag}
-        renderHeader={() => (
+        renderHeaderBar={() => (
           <View style={styles.headerBar}>
             <Text onPress={goBack}>返回(自定义headerBar效果)</Text>
           </View>
