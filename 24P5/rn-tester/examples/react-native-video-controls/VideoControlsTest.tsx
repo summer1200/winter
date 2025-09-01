@@ -34,7 +34,7 @@ function VideoControlsTest() {
             <TestCase itShould="test VideoPlayer official web video">
               <VideoPlayer
                 controlTimeout={160000}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 style={styles.video}
                 paused={true}
                 title="oceans"
@@ -48,7 +48,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 toggleResizeModeOnFullscreen={false}
                 style={styles.video}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -57,7 +57,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 toggleResizeModeOnFullscreen={true}
                 style={styles.video}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -66,7 +66,7 @@ function VideoControlsTest() {
                 style={styles.video}
                 controlTimeout={160000}
                 showOnStart={false}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -75,7 +75,7 @@ function VideoControlsTest() {
                 style={styles.video}
                 controlTimeout={160000}
                 showOnStart={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -83,7 +83,7 @@ function VideoControlsTest() {
               <VideoPlayer
                 style={styles.video}
                 navigator={navigation}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -103,7 +103,7 @@ function VideoControlsTest() {
                   style = {styles.video}
                   ref={playerRef}
                   controlAnimationTiming={5000}
-                  source={{uri: 'https://vjs.zencdn.net/v/oceans.mp4'}}
+                  source={{uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4'}}
                   paused={isPaused}       // 控制暂停状态
                   currentTime={currentTime} // 控制播放位置
                   onEnd={handleVideoEnd}   // 视频结束回调
@@ -115,7 +115,7 @@ function VideoControlsTest() {
               <VideoPlayer
                 style={styles.video}
                 doubleTapTime={2000}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -123,7 +123,7 @@ function VideoControlsTest() {
               <VideoPlayer
                 style={styles.video}
                 scrubbing={1000}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -131,7 +131,7 @@ function VideoControlsTest() {
               <VideoPlayer
                 style={styles.video}
                 controlTimeout={1000}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -140,7 +140,7 @@ function VideoControlsTest() {
                 style={styles.video}
                 controlTimeout={160000}
                 videoStyle={styles.videostyleone}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -149,7 +149,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 style={styles.video}
                 videoStyle={styles.videostyletwo}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -169,7 +169,7 @@ function VideoControlsTest() {
                 style={styles.video}
                 controlTimeout={160000}
                 seekColor={'#00F5FF'}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -178,7 +178,7 @@ function VideoControlsTest() {
                 style={styles.video}
                 controlTimeout={160000}
                 tapAnywhereToPause={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -187,7 +187,7 @@ function VideoControlsTest() {
                 style={styles.video}
                 controlTimeout={160000}
                 tapAnywhereToPause={false}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                 paused={true}
               />
             </TestCase>
@@ -197,7 +197,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disableFullscreen={true}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
             <TestCase itShould="test VideoPlayer disableFullscreen properties and set value false">
@@ -206,7 +206,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disableFullscreen={false}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
             <TestCase itShould="test VideoPlayer disablePlayPause properties and set value true">
@@ -215,7 +215,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disablePlayPause={true}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
           </TestSuite>
@@ -235,7 +235,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disablePlayPause={false}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
             <TestCase itShould="test VideoPlayer disableSeekbar properties and set value true">
@@ -244,7 +244,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disableSeekbar={true}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
             <TestCase itShould="test VideoPlayer disableSeekbar properties and set value false">
@@ -253,7 +253,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disableSeekbar={false}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
             <TestCase itShould="test VideoPlayer disableVolume properties and set value true">
@@ -262,7 +262,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disableVolume={true}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
             <TestCase itShould="test VideoPlayer disableVolume properties and set value false">
@@ -271,7 +271,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disableVolume={false}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
             <TestCase itShould="test VideoPlayer disableTimer properties and set value true">
@@ -280,7 +280,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disableTimer={true}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
           </TestSuite>
@@ -300,7 +300,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disableTimer={false}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
             <TestCase itShould="test VideoPlayer disableBack properties and set value true">
@@ -309,7 +309,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disableBack={true}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
             <TestCase itShould="test VideoPlayer disableBack properties and set value false">
@@ -318,7 +318,7 @@ function VideoControlsTest() {
                 controlTimeout={160000}
                 disableBack={false}
                 paused={true}
-                source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
               />
             </TestCase>
           </TestSuite>
@@ -338,7 +338,7 @@ function VideoControlsTest() {
                       setState(true);
                       alert('onEnterFullscreen event run success!');
                     }}
-                    source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                    source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                     paused={true}
                   />
                 )
@@ -360,7 +360,7 @@ function VideoControlsTest() {
                       setState(true);
                       alert('onExitFullscreen event run success!');
                     }}
-                    source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                    source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                     paused={true}
                   />
                 )
@@ -382,7 +382,7 @@ function VideoControlsTest() {
                       setState(true);
                       alert('onHideControls event run success!');
                     }}
-                    source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                    source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                     paused={true}
                   />
                 )
@@ -415,7 +415,7 @@ function VideoControlsTest() {
                       setState(true);
                       alert('onShowControls event run success!');
                     }}
-                    source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                    source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                     paused={true}
                   />
                 )
@@ -459,7 +459,7 @@ function VideoControlsTest() {
                       setState(true);
                       alert('onPause event run success!');
                     }}
-                    source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                    source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                     paused={true}
                   />
                 )
@@ -481,7 +481,7 @@ function VideoControlsTest() {
                       setState(true);
                       alert('onPlay event run success!');
                     }}
-                    source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                    source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                     paused={true}
                   />
                 )
@@ -503,7 +503,7 @@ function VideoControlsTest() {
                       setState(true);
                       alert('onBack event run success!');
                     }}
-                    source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                    source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                     paused={true}
                   />
                 )
@@ -525,7 +525,7 @@ function VideoControlsTest() {
                       setState(true);
                       alert('onEnd event run success!');
                     }}
-                    source={{ uri: 'https://vjs.zencdn.net/v/oceans.mp4' }}
+                    source={{ uri: 'https://vod.pipi.cn/fe5b84bcvodcq1251246104/658e4b085285890797861659749/f0.mp4' }}
                     paused={true}
                   />
                 )
