@@ -240,6 +240,7 @@ export function DropdownalertDemo(): React.JSX.Element {
     {
       name: '模拟Android样式',
       itshould: '验证自定义的children 模拟Android样式 children: <NotificationAndroid />',
+      alertData:{interval:1000},
       alertProps: {
         children: <NotificationAndroid />,
       },
