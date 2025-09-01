@@ -163,6 +163,9 @@ class AmapGeoLocationDemo extends React.Component {
     console.log("rn AMapLocationManagerImpl updateLocationState");
     if (location) {
       this.setState({ location: location });
+      if(!location.location.city) {
+         console.error("AMapLocationManagerImpl ====> locationCurrent: err={}"); 
+      }
       console.log(location);
     }
   }
