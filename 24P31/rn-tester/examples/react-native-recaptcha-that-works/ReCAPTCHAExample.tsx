@@ -84,30 +84,39 @@ export function ReCAPTCHAExample() {
           </html>`,baseUrl:'127.0.0.1'}}
           containerStyle={{height:100,flex: 0}}
         > */}
-          <Recaptcha
-            ref={$recaptcha}
-            lang={state.lang}
-            style = {state.style}
-            modalProps={state.modalProps}
-            webViewProps={state.webViewProps}
-            headerComponent={ headerComponent()}
-            loadingComponent = { loadingComponent() }
-            footerComponent={footerComponent()}
-            recaptchaDomain = {state.recaptchaDomain}
-            siteKey= {state.siteKey}
-            baseUrl={state.baseUrl}
-            gstaticDomain = {state.gstaticDomain}
-            size={state.size}
-            theme={state.theme}
-            action={state.action}
-            enterprise={state.enterprise}
-            hideBadge={state.hideBadge}
-            onLoad={() => { setState({...state,onLoad: 'pass'}); }}
-            onClose={() => { setState({...state,onClose: 'pass'}); }}
-            onError={(err) => { setState({...state,onError: 'pass'}); }}
-            onExpire={() => { setState({...state,onExpire: 'pass'}); }}
-            onVerify={(token) => { setState({...state,token: token}); }}
-          />
+           <Recaptcha
+          ref={$recaptcha}
+          lang={state.lang}
+          style={{...state.style, backgroundColor: 'white'}}
+          modalProps={{
+            ...state.modalProps,
+            transparent: false,
+            animationType: state.modalProps.animationType || 'slide',
+            style: {backgroundColor: 'white'}
+          }}
+          webViewProps={{
+            ...state.webViewProps,
+            containerStyle: {...state.webViewProps.containerStyle, backgroundColor: 'white'},
+            style: {backgroundColor: 'white'}
+          }}
+          headerComponent={headerComponent()}
+          loadingComponent={loadingComponent()}
+          footerComponent={footerComponent()}
+          recaptchaDomain={state.recaptchaDomain}
+          siteKey={state.siteKey}
+          baseUrl={state.baseUrl}
+          gstaticDomain={state.gstaticDomain}
+          size={state.size}
+          theme={state.theme}
+          action={state.action}
+          enterprise={state.enterprise}
+          hideBadge={state.hideBadge}
+          onLoad={() => { setState({...state, onLoad: 'pass'}); }}
+          onClose={() => { setState({...state, onClose: 'pass'}); }}
+          onError={(err) => { setState({...state, onError: 'pass'}); }}
+          onExpire={() => { setState({...state, onExpire: 'pass'}); }}
+          onVerify={(token) => { setState({...state, token: token}); }}
+        />
         {/* </WebView> */}
       </View>
        
