@@ -1,5 +1,14 @@
 import React, { useState, useEffect} from 'react';
-import { StyleSheet,Button,TextInput,Alert,ScrollView} from 'react-native';
+import { StyleSheet,
+    Button,
+    TextInput,
+    Alert,
+    ScrollView,
+    View,
+    Modal, // 新增导入 Modal 组件
+    Text, // 新增导入 Text 组件
+    TouchableOpacity, // 新增导入 TouchableOpacity 组件
+} from 'react-native';
 import {TestSuite, Tester,TestCase} from '@rnoh/testerino';
 import dgram from 'react-native-udp';
 
@@ -12,8 +21,18 @@ export function UDPTest() {
     const [aMessage,setASendMessage] = useState('');
     const [aReciveTex, setARText] = useState('');
 
+      // 新增状态：控制自定义弹窗的显示和内容
+    const [modalVisible, setModalVisible] = useState(false);
+    const [modalContent, setModalContent] = useState('');
+
     const udpPort= 12345;
     const membershipAddress = '230.0.0.1'
+
+       // 新增函数：显示自定义弹窗
+    const showModal = (content) => {
+        setModalContent(content);
+        setModalVisible(true);
+    }
 
     const createAndBindUDP = () =>{
         if (udpA) {
@@ -35,24 +54,34 @@ export function UDPTest() {
     
     const sendMessageTOB = () =>{
         if(!udpA){
-            Alert.alert("udpA is null ")
+            // Alert.alert("udpA is null ")
+                // 修改：使用自定义弹窗替代 Alert.alert
+            showModal("udpA is null ")
             return;
         }
         var msg = toByteArray(aMessage);
         udpA.send(msg, 0, msg.length, udpPort, bAddress, function(err) {
-            if (err) Alert.alert("err:"+err);
+            if (err) 
+                // Alert.alert("err:"+err);
+             // 修改：使用自定义弹窗替代 Alert.alert
+                showModal("err:"+err);
         });
     }
     
     const sendBroadcastMessage=()=>{
         if(!udpA){
-            Alert.alert("udpA is null ")
+            // Alert.alert("udpA is null ")
+             // 修改：使用自定义弹窗替代 Alert.alert
+            showModal("udpA is null ")
             return;
         }
         console.log("sendBroadcastMessage")
         var msg = toByteArray('sendBroadcastMessage hello');
         udpA.send(msg, 0, msg.length, udpPort, "255.255.255.255", function(err) {
-            if (err) Alert.alert("err:"+err);
+            if (err) 
+                // Alert.alert("err:"+err);
+             // 修改：使用自定义弹窗替代 Alert.alert
+                showModal("err:"+err);
         });
     }
 
@@ -73,7 +102,10 @@ export function UDPTest() {
         let message = " 123welcome to the groupxxxxx"
         var msg = toByteArray(message);
         udpA.send(msg, 0, msg.length, udpPort, membershipAddress, function(err) {
-            if (err) Alert.alert("err:"+err);
+            if (err) 
+                // Alert.alert("err:"+err);
+            // 修改：使用自定义弹窗替代 Alert.alert
+                showModal("err:"+err);
         });
     }
 
@@ -133,6 +165,29 @@ export function UDPTest() {
              </TestCase>
          </TestSuite>
         </Tester>
+
+        
+{/* 新增自定义弹窗 */}
+        <Modal
+            animationType="slide"
+            transparent={true}
+            visible={modalVisible}
+            onRequestClose={() => setModalVisible(false)}
+        >
+            <View style={styles.centeredView}>
+                <View style={styles.modalView}>
+                    <ScrollView style={styles.modalScrollView}>
+                        <Text style={styles.modalText}>{modalContent}</Text>
+                    </ScrollView>
+                    <TouchableOpacity
+                        style={styles.closeButton}
+                        onPress={() => setModalVisible(false)}
+                    >
+                        <Text style={styles.textStyle}>关闭</Text>
+                    </TouchableOpacity>
+                </View>
+            </View>
+        </Modal>
         </ScrollView>
     );
 }
@@ -177,6 +232,51 @@ const styles = StyleSheet.create({
   text: {
     color: 'white', // 设置字体颜色为白色
     fontSize: 18,
+  },
+  // 新增：自定义弹窗样式
+  centeredView: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 22,
+    backgroundColor: 'rgba(0,0,0,0.5)'
+  },
+  modalView: {
+    margin: 20,
+    backgroundColor: "white",
+    borderRadius: 10,
+    padding: 25,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: {
+        width: 0,
+        height: 2
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+    maxHeight: '80%',
+    width: '90%'
+  },
+  modalScrollView: {
+    maxHeight: 300,
+    width: '100%',
+    marginBottom: 15,
+  },
+  modalText: {
+    fontSize: 16,
+    marginBottom: 15,
+  },
+  closeButton: {
+    backgroundColor: "#2196F3",
+    borderRadius: 5,
+    padding: 10,
+    elevation: 2
+  },
+  textStyle: {
+    color: "white",
+    fontWeight: "bold",
+    textAlign: "center"
   },
 });
 
