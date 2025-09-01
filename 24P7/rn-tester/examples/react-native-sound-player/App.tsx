@@ -25,8 +25,8 @@ const SoundPlayerDemo = () => {
     const [loadSoundFileAsyncType, setLoadSoundFileAsyncType] = useState('mp3');
     const [playUrlAsyncType, setPlayUrlAsyncType] = useState('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3');
     const [loadUrlAsyncType, setLoadUrlAsyncType] = useState('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3');
-    const [playAssetAsyncType, setPlayAssetAsyncType] = useState(mp3);
-    const [loadAssetAsyncType, setLoadAssetAsyncType] = useState(mp3);
+    const [playAssetAsyncType, setPlayAssetAsyncType] = useState('./assets/tone.mp3');
+    const [loadAssetAsyncType, setLoadAssetAsyncType] = useState('./assets/tone.mp3');
     
     let _onFinishedSetUpSubscription: EmitterSubscription | null = null
     let _onFinishedPlayingSubscription: EmitterSubscription | null = null
@@ -178,16 +178,24 @@ const SoundPlayerDemo = () => {
                             value={playAssetAsyncType}
                             onValueChange={setPlayAssetAsyncType}
                             items={[
-                            mp3,
-                            m4a,
-                            aac,
-                            wav,
+                                './assets/tone.mp3',
+                                './assets/tone.m4a',
+                                './assets/tone.aac',
+                                './assets/tone.wav',
                             ]}
                         />
                         <Button
                             title="playAssetAsync"
                             onPress={async () => {
-                                await SoundPlayer.playAssetAsync(playAssetAsyncType);
+                                if (playAssetAsyncType === './assets/tone.mp3') {
+                                    await SoundPlayer.playAssetAsync(mp3);
+                                } else if (playAssetAsyncType === './assets/tone.m4a') {
+                                    await SoundPlayer.playAssetAsync(m4a);
+                                } else if (playAssetAsyncType === './assets/tone.aac') {
+                                    await SoundPlayer.playAssetAsync(aac);
+                                } else if (playAssetAsyncType === './assets/tone.wav') {
+                                    await SoundPlayer.playAssetAsync(wav);
+                                }
                             }}
                         />
                     </TestCase>
@@ -199,16 +207,24 @@ const SoundPlayerDemo = () => {
                             value={loadAssetAsyncType}
                             onValueChange={setLoadAssetAsyncType}
                             items={[
-                                mp3,
-                                m4a,
-                                aac,
-                                wav,                          
+                                './assets/tone.mp3',
+                                './assets/tone.m4a',
+                                './assets/tone.aac',
+                                './assets/tone.wav',                         
                             ]}
                         />
                         <Button
                             title="loadAssetAsync"
                             onPress={async () => {
-                                await SoundPlayer.loadAssetAsync(loadAssetAsyncType);
+                                if (loadAssetAsyncType === './assets/tone.mp3') {
+                                    await SoundPlayer.loadAssetAsync(mp3);
+                                } else if (loadAssetAsyncType === './assets/tone.m4a') {
+                                    await SoundPlayer.loadAssetAsync(m4a);
+                                } else if (loadAssetAsyncType === './assets/tone.aac') {
+                                    await SoundPlayer.loadAssetAsync(aac);
+                                } else if (loadAssetAsyncType === './assets/tone.wav') {
+                                    await SoundPlayer.loadAssetAsync(wav);
+                                }
                             }}
                         />
                     </TestCase>
