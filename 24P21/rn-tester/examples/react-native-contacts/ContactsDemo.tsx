@@ -393,11 +393,15 @@ export const ContactsDemo = () => {
                         itShould="deleteContact"
                     >
                         <TouchableOpacity onPress={async () => {
-                            Contacts.deleteContact({
-                                recordID: testContactId
-                            }).then(() => {
-                                console.log(`deleteContact success`)
-                            })
+                            if ( testContactId && testContactId !== '1' ) {
+                                Contacts.deleteContact({
+                                    recordID: testContactId
+                                }).then(() => {
+                                    console.log(`deleteContact success`)
+                                })
+                            }else {
+                                Alert.alert('暂无联系人可删除')
+                            }
                         }}
                             style={styles.moduleButton}
                         >
