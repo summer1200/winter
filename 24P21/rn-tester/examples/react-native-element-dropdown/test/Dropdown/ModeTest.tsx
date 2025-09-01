@@ -52,7 +52,12 @@ export const ModeTest = () => {
         </TestCase>
       </TestSuite>
       <TestSuite name="mode">
-        <TestCase itShould="auto">
+        <TestCase itShould="auto1">
+          <Demo mode="auto" />
+        </TestCase>
+      </TestSuite>
+      <TestSuite name="mode">
+        <TestCase itShould="auto2">
           <Demo mode="auto" />
         </TestCase>
       </TestSuite>

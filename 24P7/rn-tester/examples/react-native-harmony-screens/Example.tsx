@@ -34,6 +34,8 @@ import Gestures from './src/screens/Gestures';
 
 import {enableFreeze, enableScreens} from 'react-native-screens';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import RNTTitleBar from '../../components/RNTTitleBar';
+import { RNTesterThemeContext, themes } from '../../components/RNTesterTheme';
 
 enableFreeze();
 enableScreens(true);
@@ -251,6 +253,7 @@ export default {
   title: "ScreensDemo",
   documentationURL: "https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-screens.md",
   description: "导航栏组件依赖",
+  hideTopTitleBar: true,
   examples: [
     {
       title: "react-native-harmony-screens",

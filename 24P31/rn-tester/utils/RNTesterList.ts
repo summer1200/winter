@@ -264,7 +264,7 @@ const Components: Array<RNTesterModuleInfo> = [
   {
     key: 'ReactNativeConfettiCannon',
     category: 'UI',
-    module: require('../examples/react-native-confetti-cannon/ConfettiCannonExample'),
+    module: require('../examples/react-native-confetti-cannon/App'),
   },
   {
     key: 'ReactNativeMaterialRipple',

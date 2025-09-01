@@ -51,7 +51,7 @@ export function ReanimatedCarouselExample() {
   const [scrollEnd, setScrollEnd] = useState(0);
   const [withAnimationObj, setWithAnimationObj] = useState<WithAnimation | undefined>(undefined);
   const [panGestureMinPointers, setPanGestureMinPointers] = useState(1);
-  const [windowSize, setWindowSize] = useState(0);
+  const [windowSize, setWindowSize] = useState(2);
   const [progressChange, setProgressChange] = useState(0);
   const [isPagingEnabled, setIsPagingEnabled] = useState(true);
   const [overscrollEnabled, setOverscrollEnabled] = useState(true);
@@ -390,7 +390,10 @@ export function ReanimatedCarouselExample() {
               <View style={styles.optView}>
                 <Button
                   title={`overscrollEnabled: ${overscrollEnabled}`}
-                  onPress={() => setOverscrollEnabled(!overscrollEnabled)}
+                  onPress={() => {
+                    setOverscrollEnabled(!overscrollEnabled)
+                    setIsLoop(!isLoop)
+                  }}
                 />
               </View>
             </TestCase>

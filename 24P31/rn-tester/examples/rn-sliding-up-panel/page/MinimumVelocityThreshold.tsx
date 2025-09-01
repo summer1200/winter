@@ -25,7 +25,7 @@ export function MinimumVelocityThreshold() {
     </View>
     <View style={styles.viewbox}>
       <Button title='Show panel btn' onPress={() => {
-        setVelocityThreshold(5);
+        setVelocityThreshold(50);
         panelRef.current!.show();
       }} />
     </View>
@@ -33,7 +33,7 @@ export function MinimumVelocityThreshold() {
     <SlidingUpPanel
       ref={panelRef}
       draggableRange={draggableRange}
-      minimumVelocityThreshold={1}
+      minimumVelocityThreshold={velocityThreshold}
     >
       <View style={styles.panel}>
         <PanelView onPress={() => panelRef.current!.hide()} >

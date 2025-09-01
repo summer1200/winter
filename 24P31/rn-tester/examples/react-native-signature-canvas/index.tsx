@@ -272,7 +272,7 @@ function HomePage({navigation}) {
         }}
       />
       <Button
-        title="撤消"
+        title="撤销"
         onPress={() => {
           navigation.navigate('Undo');
         }}

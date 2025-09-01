@@ -60,7 +60,7 @@ export default function RNTesterModuleContainer(props: Props): any {
     const ModuleSingleExample = module.examples[0].render;
     return (
       <>
-        <Header description={description} theme={theme} />
+        {module?.hideTopTitleBar?(<></>):(<Header description={description} theme={theme} />)}
         <ModuleSingleExample />
       </>
     );
