@@ -71,7 +71,7 @@ function MenuDemo() {
       value: {
         visible :_getVisible('menu55'),
         onDismiss:_toggleMenu('menu55'),
-        anchor:<Button mode="outlined" onPress={_toggleMenu('menu5')}>default Menu</Button>,
+        anchor:<Button mode="outlined" onPress={_toggleMenu('menu4')}>default Menu</Button>,
         statusBarHeight:20
       }
     },
