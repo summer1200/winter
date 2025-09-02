@@ -44,7 +44,7 @@ export default function () {
     { value: -11, label: '-11' }];
 
   const barChartProps = [
-    { width: 100 }, { with: 400 },
+    { width: 100 }, { width: 400 },
     { height: 100 }, { height: 200 },
     { maxValue: 70 }, { maxValue: 200 },
     { yAxisOffset: 5 }, { yAxisOffset: 10 },
