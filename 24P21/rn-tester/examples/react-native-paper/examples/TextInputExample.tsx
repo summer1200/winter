@@ -643,7 +643,7 @@ function TextInputDemo() {
                     label="Outlined input"
                     placeholder="Type something"
                     right={<TextInput.Affix {...item.value} />}
-                    style={{ pointerEvents: "box-only" }}
+                    style={{ pointerEvents: "auto" }}
                   />
               </Pressable>
             </TestCase>
@@ -659,7 +659,7 @@ function TextInputDemo() {
                 label="Password"
                 secureTextEntry
                 right={<TextInput.Icon {...item.value} />}
-                style={{ pointerEvents: "box-only" }}
+                style={{ pointerEvents: "auto" }}
               />
               </Pressable>
             </TestCase>
