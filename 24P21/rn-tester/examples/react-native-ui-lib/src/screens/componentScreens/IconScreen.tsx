@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {
   Assets,
   View,
@@ -23,6 +23,14 @@ const IconScreen = () => {
   const [customColor, setCustomColor] = useState(false);
   const [useBadge, setUseBadge] = useState(false);
   const [usePimple, setUsePimple] = useState(false);
+  const timer = useRef<NodeJS.Timeout>()
+
+  function debounce(value: number, wait: number) {
+    timer.current && clearTimeout(timer.current)
+    timer.current = setTimeout(() => {
+      setSize(value)
+    }, wait);
+  }
 
   return (
     <TestSuite name="Icon">
@@ -32,7 +40,7 @@ const IconScreen = () => {
             <Text h1 marginB-s4>
               Icon Screen
             </Text>
-            <View center margin-page>
+            <View center margin-page style={{height: 200}}>
               <Icon
                 size={customSize ? size : undefined}
                 tintColor={customColor ? (color as string) : undefined}
@@ -60,9 +68,9 @@ const IconScreen = () => {
             })}
             <Slider
               maximumValue={100}
-              value={24}
+              value={size}
               step={1}
-              onValueChange={setSize}
+              onValueChange={(value)=>{debounce(value, 16)}}
             />
             <Text marginB-50 marginT-s2>
               Custom size: {size}
