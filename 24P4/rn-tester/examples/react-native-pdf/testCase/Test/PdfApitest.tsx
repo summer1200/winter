@@ -13,6 +13,7 @@ export default function PdfApitest() {
   const [onPageChangedResult2, setOnPageChanged2] = React.useState(0);
   const [onScaleChangedResult, setOnScaleChanged] = React.useState(0);
   const [onPressLinkResult, setOnPressLink] = React.useState('');
+  const pdfRef = useRef(null);
   return (
     <View style={{ flex: 1 }}>
       <Tester>
@@ -20,6 +21,7 @@ export default function PdfApitest() {
           <TestCase itShould={'PDF show'}>
             <View style={{ width: 350, height: 250 }}>
               <Pdf
+                ref={pdfRef}
                 source={localSource}
                 style={style}
                 onLoadProgress={(percent) => {
@@ -47,7 +49,7 @@ export default function PdfApitest() {
 
       <ScrollView bounces={false}>
         <Tester style={{ paddingBottom: 80 }}>
-        <TestCase itShould={'PDF run by imperative onLoadProgress invoke.'}>
+          <TestCase itShould={'PDF run by imperative onLoadProgress invoke.'}>
             <View style={styles.testCaseBlock}>
               <Text style={styles.resultText}>percent:{onLoadProgressResult}</Text>
             </View>
@@ -72,6 +74,22 @@ export default function PdfApitest() {
           <TestCase itShould={'PDF run by imperative onPressLink invoke.'}>
             <View style={styles.testCaseBlock}>
               <Text style={styles.resultText}>uri:{onPressLinkResult}</Text>
+            </View>
+          </TestCase>
+          <TestCase itShould={'Pdf set the current page of the PDF component.'}>
+            <View style={styles.testCaseBlock}>
+              <Button title='-1'
+                onPress={async () => {
+                  (pdfRef.current as any).setPage(-1);
+                }}></Button>
+              <Button title='1'
+                onPress={async () => {
+                  (pdfRef.current as any).setPage(1);
+                }}></Button>
+              <Button title='5'
+                onPress={async () => {
+                  (pdfRef.current as any).setPage(5);
+                }}></Button>
             </View>
           </TestCase>
         </Tester>
