@@ -99,7 +99,7 @@ export const MqttDemoTest = () => {
                                 }}
                             />
                             <Text style={styles.text}>订阅主题状态:{subscribeStatus}, topic is :{onChangeTopic}</Text>
-                            <Text style={styles.text}>qos is : 0</Text>
+                            <Text style={styles.text}>qos is : {subscribeStatus === 'subscribe' ? 1 : 0}</Text>
                         </View>
                     }
                     assert={({ expect, state }) => {
