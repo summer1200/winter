@@ -86,7 +86,7 @@ const ScreenHelperDemo: React.FC = (): React.JSX.Element => {
                 />
                 <TestCase
                     tags={['C_API']}
-                    itShould="getStatusBarHeight() => number(BRA-AL00(mate60) returns 38.77)"
+                    itShould="getStatusBarHeight() => number(BRA-AL00(mate60) returns 32.92 ,ALN-AL00(mate60 pro) returns 37.85)"
                     initialState={undefined as any}
                     arrange={({ setState }) => {
                         return (
