@@ -16,7 +16,7 @@ import APP from 'react-native-spring-scrollview/APP'
     "@react-navigation/bottom-tabs": "^6.5.11",
     "@react-navigation/native": "^6.1.9",
     "@react-navigation/stack": "^6.3.20",
-    "@react-navigation/native-stack": "^6.3.20",
+    "@react-navigation/native-stack": "6.9.26",
     "react-navigation":"^5.0.0"
   }
 ```
