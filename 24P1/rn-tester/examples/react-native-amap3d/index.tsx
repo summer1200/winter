@@ -7,6 +7,7 @@ import AMapDemo2 from './AMapDemoType2';
 import AMapDemo3 from './AMapDemoType3';
 import AMapDemo4 from './AMapDemoType4';
 import AMapDemo5 from './AMapDemoType5';
+import AMapDemo6 from './AMapDemoType6';
 
 const Stack = createStackNavigator();
 
@@ -25,6 +26,9 @@ class Entrance extends React.Component {
     }
     onPress5 = () => {
         this.props.navigation.navigate('AMapDemo5');
+    }
+    onPress6 = () => {
+        this.props.navigation.navigate('AMapDemo6');
     }
 
 
@@ -46,6 +50,9 @@ class Entrance extends React.Component {
                 <View style={{height:50,marginTop:12}}>
                     <Button title="Amap3dDemo5"  onPress={this.onPress5}></Button>
                 </View>
+                <View style={{height:50,marginTop:12}}>
+                    <Button title="Amap3dDemo6"  onPress={this.onPress6}></Button>
+                </View>
             </View>
         );
     }
@@ -62,6 +69,7 @@ class AMapApp extends React.Component {
                     <Stack.Screen name="AMapDemo3" component={AMapDemo3} />
                     <Stack.Screen name="AMapDemo4" component={AMapDemo4} />
                     <Stack.Screen name="AMapDemo5" component={AMapDemo5} />
+                    <Stack.Screen name="AMapDemo6" component={AMapDemo6} />
                 </Stack.Navigator>
             </NavigationContainer>
         );
