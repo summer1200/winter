@@ -832,6 +832,20 @@ export default () => {
         <TestSuite name="SpeedDial.Action的属性 设置labelPressable 为true 则可点击文字关闭弹出层">
           <TestCase itShould="labelPressable" tags={['C_API']}>
             <View style={{height: 400, width: '100%'}}>
+              <SpeedDial.Action
+                labelPressable={true}
+                color="black"
+                icon={{name: 'plus', type: 'font-awesome', color: 'yellow'}}
+                title="labelPressable: true"
+                onPress={() => setOpen9(!open9)}
+              />
+              <SpeedDial.Action
+                labelPressable={false}
+                color="black"
+                icon={{name: 'minus', type: 'font-awesome', color: 'yellow'}}
+                title="labelPressable: false"
+                onPress={() => setOpen9(!open9)}
+              />
               <SpeedDial
                 color="black"
                 backdropPressableProps={{

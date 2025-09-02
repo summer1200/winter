@@ -31,11 +31,11 @@ const Components: Array<RNTesterModuleInfo> = [
     category: "UI",
     module: require("../examples/react-native-restart/index"),
   },
-  // {
-  //   key: 'ReactNativeElements (test)',
-  //   category: 'Basic',
-  //   module: require('../examples/react-native-elements/test/SampleElementExample'),
-  // },
+  {
+    key: 'ReactNativeElements (test)',
+    category: 'Basic',
+    module: require('../examples/react-native-elements/test/SampleElementExample'),
+  },
   {
     key: 'ReactNativeDocumentPicker',
     category: 'Basic',

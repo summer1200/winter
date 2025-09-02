@@ -206,11 +206,11 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Basic',
     module: require('../examples/react-native-image-header-scroll-view/App'),
   },
-  {
-    key: 'ReactNativeElements (test)',
-    category: 'Basic',
-    module: require('../examples/react-native-elements/test/SampleElementExample'),
-  },
+  // {
+  //   key: 'ReactNativeElements (test)',
+  //   category: 'Basic',
+  //   module: require('../examples/react-native-elements/test/SampleElementExample'),
+  // },
   {
     key: 'NativeBase',
     category: 'UI',
