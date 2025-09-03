@@ -609,7 +609,7 @@ function FsTest(): React.JSX.Element {
               return (
                 <View style={{height: 170, padding: 10}}>
                   <Text>{JSON.stringify(starExampleData)}</Text>
-                  <Text>{RNFS.DocumentDirectoryPath + '/2.txt'}</Text>
+                  <Text>{RNFS.DocumentDirectoryPath + '/3.txt'}</Text>
                   <Button
                     title="starExample"
                     color="#9a73ef"
