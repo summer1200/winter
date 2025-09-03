@@ -316,12 +316,12 @@ export function AvatarTest() {
     <Tester>
       <ScrollView>
         <TestSuite name='Avatar的触发回调'>
-          <TestCase itShould='onProgress,需要网络下载图片,在没有网络的情况下显示NaN,网络正常的情况下显示100,图片就是一个紫色圆形;不设置source的值就为0'>
+          <TestCase itShould='onProgress,默认优先显示沙箱内已下载图片，无网络或沙箱读取图片时显示0，网络正常且成功下载网络图片时显示100'>
             <View style={styles.row}>
               <Avatar.Image
                 style={styles.avatar}
                 size={60}
-                source={{ uri: 'https://example.com/image.jpg' }}
+                source={{ uri: 'https://cn-assets.gitee.com/assets/logo-openatom-new-955174a984c899d2e230d052bdc237cf.svg' }}
                 onProgress={({ nativeEvent }) => {
                   const { loaded, total } = nativeEvent;
                   const progress = (loaded / total) * 100;

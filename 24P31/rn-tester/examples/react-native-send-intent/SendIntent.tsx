@@ -405,7 +405,7 @@ function SendIntent() {
                 <Button
                   onPress={() => {
                     NativeSendIntent.openFileChooser({
-                      fileUrl: 'file://.../test.docx',
+                      fileUrl: 'file://com.rnoh.tester/data/storage/el2/base/haps/entry/files/1.docx',
                       subject: '',
                       type: 'application/msword'
                     }, '');
