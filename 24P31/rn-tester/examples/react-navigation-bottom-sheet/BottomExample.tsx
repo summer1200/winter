@@ -9,7 +9,7 @@ import { SimpleExample } from './SimpleExample';
 import { TestSuite, Tester, TestCase } from '@rnoh/testerino';
 const { width, height } = Dimensions.get('window');
 
-export function BottomExample() {
+export default function BottomExample() {
 
   // backgroundStyle:{backgroundColor: 'red'},//弹框背景色
   // index: 10, //index>0直接置顶ok
@@ -397,7 +397,8 @@ export function BottomExample() {
     props: {
       noSnapTo: false,
       snapPoints: ['60%', '80%'],
-      overDragResistanceFactor: 2
+      overDragResistanceFactor: 2,
+      
     }
   }
   const props8 = {
@@ -543,7 +544,7 @@ export function BottomExample() {
             {show8 && <TestCase itShould={JSON.stringify(props8.props)} tags={['C_API']} key={-8}>
               {<View style={styles.app}>
                 <GestureHandlerRootView style={styles.container}>
-                  <SimpleExample {...props9.props} />
+                  <SimpleExample {...props8.props} />
                 </GestureHandlerRootView>
                 <Button title='返回' onPress={() => setShow({ ...show, show8: false })} />
               </View>}
