@@ -35,7 +35,7 @@ export function WeekCalendarExample() {
             <TestSuite name='hideDayNames'>
                 <TestCase itShould="test ExpandableCalendar hideDayNames property with the vlaue true">               
                     <CalendarProvider date={'2012-5-8'}>
-                        <ExpandableCalendar
+                        <WeekCalendar
                             hideDayNames={true}
                             style ={{  height: 160}}
                         />
@@ -48,7 +48,7 @@ export function WeekCalendarExample() {
             <TestSuite name='hideDayNames'>
                 <TestCase itShould="test ExpandableCalendar hideDayNames property with the vlaue false">              
                     <CalendarProvider date={'2012-5-8'}>              
-                        <ExpandableCalendar
+                        <WeekCalendar
                             hideDayNames={false}
                             style ={{  height: 160}}
                         />
