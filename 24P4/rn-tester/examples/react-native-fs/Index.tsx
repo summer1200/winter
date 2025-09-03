@@ -172,7 +172,7 @@ function FsTest(): React.JSX.Element {
 
   const [starExampleData, setstarExampleData] = useState({});
   const starExample = () => {
-    const path = RNFS.DocumentDirectoryPath + '/2.txt';
+    const path = RNFS.DocumentDirectoryPath + '/3.txt';
     RNFS.stat(path)
       .then(result => {
         console.log('starExample', result);
