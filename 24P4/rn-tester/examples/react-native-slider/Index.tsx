@@ -115,7 +115,7 @@ export default function SliderTest() {
               </TestCase>
 
               <TestCase
-                  itShould={'onValueChange(值改变时触发事件),默认值为：${Math.round(changeValue * 10) / 10}'}
+                  itShould={`onValueChange(值改变时触发事件),默认值为：${Math.round(changeValue * 10) / 10}`}
                   initialState={0.2}
                   arrange={({setState}) => (
                       <View>
