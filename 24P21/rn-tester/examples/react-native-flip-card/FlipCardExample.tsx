@@ -191,8 +191,7 @@ export const FlipCardExample = () => {
               </FlipCard>
             </View>
           </TestCase>
-
-          <TestCase itShould="以卡片的最大高度为高度" tags={['C_API']}>
+           <TestCase itShould="以卡片的最大高度为高度(alignHeight:true)" tags={['C_API']}>
             <View>
               <FlipCard alignHeight={true}>
                 <View style={styles.face}>
@@ -211,9 +210,40 @@ export const FlipCardExample = () => {
               </FlipCard>
             </View>
           </TestCase>
-          <TestCase itShould="以卡片的最大宽度为宽度" tags={['C_API']}>
-            <View style={{width: 200}}>
+          <TestCase itShould="以卡片的最大高度为高度(alignHeight:false)" tags={['C_API']}>
+            <View>
+              <FlipCard alignHeight={false}>
+                <View style={styles.face}>
+                  <Text>The Face</Text>
+                </View>
+                <View style={styles.back}>
+                  <Text>T</Text>
+                  <Text>h</Text>
+                  <Text>e</Text>
+                  <Text></Text>
+                  <Text>B</Text>
+                  <Text>a</Text>
+                  <Text>c</Text>
+                  <Text>k</Text>
+                </View>
+              </FlipCard>
+            </View>
+          </TestCase>
+          <TestCase itShould="以卡片的最大宽度为宽度(alignWidth:true)" tags={['C_API']}>
+            <View style={{ width: 200 }}>
               <FlipCard alignWidth={true}>
+                <View style={styles.face}>
+                  <Text>The Face_____________________________</Text>
+                </View>
+                <View style={styles.back}>
+                  <Text>The Back</Text>
+                </View>
+              </FlipCard>
+            </View>
+          </TestCase>
+          <TestCase itShould="以卡片的最大宽度为宽度(alignWidth:false)" tags={['C_API']}>
+            <View style={{ width: 200 }}>
+              <FlipCard alignWidth={false}>
                 <View style={styles.face}>
                   <Text>The Face_____________________________</Text>
                 </View>
