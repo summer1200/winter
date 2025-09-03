@@ -4,6 +4,8 @@ import { StyleSheet, Text, View, TouchableOpacity, TextInput, Button } from 'rea
 import { Tester, TestSuite, TestCase } from '@rnoh/testerino';
 import Alipay from "@react-native-oh-tpl/react-native-alipay";
 import { AFAuthServiceResponse } from '@alipay/afservicesdk';
+import { buildAlipayOrderInfo } from './alipayOrderUtils'; 
+
 
 export default function App(): JSX.Element {
     const [bytesString, setBytesString] = useState('');
@@ -11,11 +13,34 @@ export default function App(): JSX.Element {
     const [value, onChangeText] = React.useState('请输入订单号');
 
     return (
-        <Tester style = {{flex: 1, top: 30}}>
-            <TestSuite name = "alipay">
+        <Tester style={{ flex: 1, top: 30 }}>
+            <TestSuite name="alipay">
                 <Text>{bytesString}</Text>
 
-                {/*通过传入的arrange，手动触发断言 */}
+                <TestCase
+                    itShould="generate random order number with Hello World button"
+                    tags={['order', 'demo']}
+                    initialState={undefined as any}
+                    arrange={({ setState }) => {
+                        return (
+                            <TouchableOpacity
+                                style={styles.btn}
+                                onPress={() => {
+                                    const orderInfo = buildAlipayOrderInfo();
+                                    onChangeText(orderInfo);
+                                    setState(orderInfo); 
+                                }}
+                            >
+                                <Text style={styles.btnText}> Hello World </Text>
+                            </TouchableOpacity>
+                        );
+                    }}
+                    assert={async ({ expect, state }) => {
+                        expect(state).to.include("app_id=2021000000000000");
+                        expect(state).to.include("sign=");
+                    }}
+                />
+
                 <TestCase
                     itShould = "native alipay"
                     tags = {['C_API']}
@@ -89,15 +114,13 @@ const styles = StyleSheet.create({
         backgroundColor: 'blue',
         padding: 10,
         borderRadius: 5,
+        marginTop: 20
     },
     btnText: {
         color: 'white',
         fontSize: 16,
     },
   });
-
-
-
 export const displayName = 'ReactNativeAlipay';
 export const framework = 'React';
 export const category = 'UI';
