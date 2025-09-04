@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { SafeAreaView, View, TouchableOpacity, StyleSheet, ScrollView, Image, Text } from 'react-native';
+import { SafeAreaView, View, TouchableOpacity, StyleSheet, ScrollView, Image, Text, Alert } from 'react-native';
 import { Tester, TestSuite, TestCase } from '@rnoh/testerino';
 import ImageHeader from './components/ImageHeader'
 import ImageFooter from './components/ImageFooter'
@@ -85,8 +85,25 @@ export function ImageViewingTester() {
             onRequestClose={() => { setIsVisible(false) }}
             onImageIndexChange={() => { setShowStr('onImageIndexChange  random: ' + Math.random().toFixed(3)) }}
             onLongPress={() => {
-              setIsVisible(false);
-              setOnLongPressStr('onLongPress  random: ' + Math.random().toFixed(3));
+              Alert.alert(
+                '温馨提示',
+                '您确定要关闭吗？',
+                [
+                  {
+                    text: '取消',
+                    onPress: () => { },
+                  },
+                  {
+                    text: '确定',
+                    onPress: () => {
+                      setTimeout(() => {
+                        setIsVisible(false);
+                        setOnLongPressStr('onLongPress  random: ' + Math.random().toFixed(3));
+                      }, 100);
+                    }
+                  }
+                ]
+              );
             }}
             delayLongPress={delayLongPressNum}
             animationType={animationTypeState}
