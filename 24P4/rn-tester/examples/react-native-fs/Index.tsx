@@ -601,8 +601,8 @@ function FsTest(): React.JSX.Element {
           />
 
           <TestCase
-            key={'starExample'}
-            itShould="fs api startExample"
+            key={'statExample'}
+            itShould="fs api statExample"
             tags={['C_API']}
             initialState={false}
             arrange={({setState}) => {
@@ -611,7 +611,7 @@ function FsTest(): React.JSX.Element {
                   <Text>{JSON.stringify(starExampleData)}</Text>
                   <Text>{RNFS.DocumentDirectoryPath + '/3.txt'}</Text>
                   <Button
-                    title="starExample"
+                    title="statExample"
                     color="#9a73ef"
                     onPress={() => {
                       starExample();
