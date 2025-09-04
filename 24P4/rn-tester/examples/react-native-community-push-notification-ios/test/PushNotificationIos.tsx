@@ -82,7 +82,8 @@ export default function PushNotificationIos() {
             repeats: true,
         });
 
-        PushNotificationIOS.addNotificationRequest({
+       setTimeout(()=>{
+          PushNotificationIOS.addNotificationRequest({
             id: 'test-2',
             title: 'Second',
             subtitle: 'subtitle',
@@ -91,7 +92,7 @@ export default function PushNotificationIos() {
             threadId: 'thread-id',
             repeats: true,
         });
-
+        setTimeout(()=>{
         PushNotificationIOS.addNotificationRequest({
             id: 'test-3',
             title: 'Third',
@@ -101,6 +102,8 @@ export default function PushNotificationIos() {
             threadId: 'thread-id',
             repeats: true,
         });
+        })
+        },100)
     };
 
     const setApplicationIconBadgeNumber = (number: number) => {
