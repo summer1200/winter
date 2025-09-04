@@ -33,7 +33,7 @@ const examples = [
   {
     title: 'Image, badge ("away")',
     source: {
-      uri: 'https://lh3.googleusercontent.com/-cw77lUnOvmI/AAAAAAAAAAI/AAAAAAAAAAA/WMNck32dKbc/s181-c/104220521160525129167.jpg',
+      uri: 'https://randomuser.me/api/portraits/women/24.jpg',
     },
     badgeProps: {size: 10, backgroundColor: Colors.$backgroundWarningHeavy},
     badgePosition: 'BOTTOM_RIGHT' as AvatarProps['badgePosition'],
@@ -43,7 +43,7 @@ const examples = [
     title: 'Smaller size, Badge ("offline")',
     size: 40,
     source: {
-      uri: 'https://lh3.googleusercontent.com/-CMM0GmT5tiI/AAAAAAAAAAI/AAAAAAAAAAA/-o9gKbC6FVo/s181-c/111308920004613908895.jpg',
+      uri: 'https://randomuser.me/api/portraits/women/24.jpg',
     },
     badgeProps: {size: 10, backgroundColor: Colors.$backgroundDisabled},
     badgePosition: 'BOTTOM_LEFT' as AvatarProps['badgePosition'],
@@ -54,7 +54,7 @@ const examples = [
     animate: true,
     imageProps: {animationDuration: 1000},
     source: {
-      uri: 'https://images.pexels.com/photos/19000252/pexels-photo-19000252.jpeg',
+      uri: 'https://randomuser.me/api/portraits/women/24.jpg',
     },
   },
   {
