@@ -75,7 +75,7 @@ class App extends Component {
     return deviceJSON;
   }
 
-  async getSyncDeviceInfo() {
+  getSyncDeviceInfo() {
     let deviceJSON = {};
 
     deviceJSON.manufacturer = DeviceInfo.getManufacturerSync();
@@ -120,7 +120,6 @@ class App extends Component {
     deviceJSON.supported64BitAbis = DeviceInfo.supported64BitAbisSync();
     deviceJSON.hasGms = DeviceInfo.hasGmsSync();
     deviceJSON.hasHms = DeviceInfo.hasHmsSync();
-    deviceJSON.isKeyboardConnected = await DeviceInfo.isKeyboardConnectedSync();
     deviceJSON.isMouseConnected = DeviceInfo.isMouseConnectedSync();
     deviceJSON.isWiredHeadphonesConnected = DeviceInfo.isWiredHeadphonesConnectedSync();
     deviceJSON.isBluetoothHeadphonesConnected = DeviceInfo.isBluetoothHeadphonesConnectedSync();
