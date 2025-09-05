@@ -7,8 +7,8 @@ export default class EntryAbility extends RNAbility {
     super.onCreate(want);
     RNThemeControlModule.recoverApplicationTheme(this.context);
     // 新建一个本地应用文件
-    let filesDir: string = this.context.filesDir;
-    let file: File = fs.openSync(filesDir + '/1.docx', fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+    let filesDir = this.context.filesDir;
+    let file = fs.openSync(filesDir + '/1.docx', fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
     fs.writeSync(file.fd, 'upload file test'); // 已同步方法将数据写入文件
     fs.closeSync(file);
   }
