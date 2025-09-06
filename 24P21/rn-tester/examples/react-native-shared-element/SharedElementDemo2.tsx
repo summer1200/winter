@@ -90,51 +90,47 @@ export default class SharedElementDemo2 extends React.Component {
                                     </Animated.View>
 
                                     {/* Scene 2 */}
-                                    {state.isScene2Visible ? (
-                                        <Animated.View
-                                            style={{
-                                                ...StyleSheet.absoluteFillObject,
-                                                transform: [
-                                                    {
-                                                        translateX: Animated.multiply(
-                                                            -width,
-                                                            Animated.add(state.progress, -1),
-                                                        ),
-                                                    },
-                                                ],
-                                            }}>
-                                            <View style={styles.scene2} ref={this.onSetScene2Ref}>
-                                                <SharedElement
-                                                    onNode={node => this.setState({ scene2Node: node })}>
-                                                    <Image
-                                                        style={styles.image2}
-                                                        source={require('./assets/placeholder2000x2000.jpg')}
-                                                    />
-                                                </SharedElement>
-                                            </View>
-                                        </Animated.View>
-                                    ) : undefined}
+                                    <Animated.View
+                                        style={{
+                                            ...StyleSheet.absoluteFillObject,
+                                            transform: [
+                                                {
+                                                    translateX: Animated.multiply(
+                                                        -width,
+                                                        Animated.add(state.progress, -1),
+                                                    ),
+                                                },
+                                            ],
+                                        }}>
+                                        <View style={styles.scene2} ref={this.onSetScene2Ref}>
+                                            <SharedElement
+                                                onNode={node => this.setState({ scene2Node: node })}>
+                                                <Image
+                                                    style={styles.image2}
+                                                    source={require('./assets/placeholder2000x2000.jpg')}
+                                                />
+                                            </SharedElement>
+                                        </View>
+                                    </Animated.View>
                                 </TouchableOpacity>
 
                                 {/* Transition overlay */}
-                                {state.isInProgress ? (
-                                    <View style={styles.sharedElementOverlay}>
-                                        <SharedElementTransition
-                                            start={{
-                                                node: state.scene1Node,
-                                                ancestor: state.scene1Ancestor,
-                                            }}
-                                            end={{
-                                                node: state.scene2Node,
-                                                ancestor: state.scene2Ancestor,
-                                            }}
-                                            position={state.progress}
-                                            animation="fade"
-                                            resize="auto"
-                                            align="auto"
-                                        />
-                                    </View>
-                                ) : undefined}
+                                <View style={styles.sharedElementOverlay}>
+                                    <SharedElementTransition
+                                        start={{
+                                            node: state.scene1Node,
+                                            ancestor: state.scene1Ancestor,
+                                        }}
+                                        end={{
+                                            node: state.scene2Node,
+                                            ancestor: state.scene2Ancestor,
+                                        }}
+                                        position={state.progress}
+                                        animation="fade"
+                                        resize="auto"
+                                        align="auto"
+                                    />
+                                </View>
                             </View>
                         </TestCase>
                     </TestSuite>
