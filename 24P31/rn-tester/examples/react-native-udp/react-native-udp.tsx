@@ -87,7 +87,8 @@ export function UDPTest() {
 
     const getAddress = () =>{
         let addressInfo = udpA.address();
-        Alert.alert("aUdp info"+ JSON.stringify(addressInfo))
+        // Alert.alert("aUdp info"+ JSON.stringify(addressInfo))
+        showModal("aUdp info"+ JSON.stringify(addressInfo))
     }
 
     const addAMembership = ()=>{
