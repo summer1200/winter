@@ -5,7 +5,6 @@
   "scripts": {
     "start": "hdc rport tcp:8081 tcp:8081 && react-native start",
     "install:dev": "npm run pack:pkg && npm i",
-    "postinstall": "node ./scripts/create-build-profile",
     "codegen": "react-native codegen-harmony --rnoh-module-path ./harmony/entry/oh_modules/@rnoh/react-native-openharmony",
     "pack:pkg": "",
     "install:pkg": "",
@@ -100,6 +99,7 @@
     "@react-navigation/native": "6.1.17",
     "@react-navigation/stack": "^6.4.0",
     "@shopify/flash-list": "^1.7.1",
+    "@shopify/react-native-skia": "^1.3.7",
     "@th3rdwave/react-navigation-bottom-sheet": "0.3.2",
     "@vonovak/react-native-theme-control": "^6.0.2",
     "date-fns": "^4.1.0",
@@ -111,6 +111,7 @@
     "react-native-autocomplete-input": "5.4.0",
     "react-native-autolink": "4.2.0",
     "react-native-awesome-gallery": "0.4.2",
+    "react-native-bars": "^2.4.3",
     "react-native-button": "3.1.0",
     "react-native-confetti-cannon": "1.5.2",
     "react-native-copilot": "3.3.2",
@@ -120,10 +121,11 @@
     "react-native-file-viewer": "^2.1.5",
     "react-native-gesture-handler": "^2.14.1",
     "react-native-graph": "1.1.0",
-    "react-native-harmony": "file:rnoh_package/react-native-harmony/rnoh-react-native-harmony-0.72.40.tgz",
+    "react-native-harmony": "file:rnoh_package/react-native-harmony/react-native-oh-react-native-harmony-0.72.82.tgz",
     "react-native-hyperlink": "0.0.22",
     "react-native-indicators": "0.17.0",
     "react-native-loading-spinner-overlay": "3.0.1",
+    "react-native-map-clustering": "^3.4.0",
     "react-native-mask-text": "0.14.2",
     "react-native-masked-text": "1.13.0",
     "react-native-material-menu": "2.0.0",
@@ -147,7 +149,10 @@
     "react-native-walkthrough-tooltip": "1.6.0",
     "react-navigation-header-buttons": "12.0.0",
     "rn-sliding-up-panel": "2.4.6",
-    "use-latest-callback": "^0.2.3"
+    "use-latest-callback": "^0.2.3",
+    "metro": "0.76.9",
+    "memfs": "4.17.2",
+    "react-native-paper":"5.14.5"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
@@ -170,7 +175,6 @@
     "typescript": "4.8.4"
   },
   "overrides": {
-    "@rnoh/react-native-harmony-cli": "file:rnoh_package/react-native-harmony-cli/rnoh-react-native-harmony-cli-0.0.27.tgz",
     "@react-native/codegen": "0.74.0",
     "use-latest-callback": "^0.2.3"
   }

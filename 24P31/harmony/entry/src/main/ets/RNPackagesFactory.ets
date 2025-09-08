@@ -19,7 +19,7 @@ import { RNFileAccessPackage } from '@react-native-oh-tpl/react-native-file-acce
 import {RNUdpPackage} from '@react-native-oh-tpl/react-native-udp/ts';
 import { RNBackgroundFetchPackage } from "@react-native-oh-tpl/react-native-background-fetch/ts";
 import {RNEmailLinkPackage} from '@react-native-oh-tpl/react-native-email-link/ts';
-import { RNKeysPackage } from '@react-native-oh-tpl/react-native-keys';
+// import { RNKeysPackage } from '@react-native-oh-tpl/react-native-keys';
 import { ReanimatedPackage } from '@react-native-oh-tpl/react-native-reanimated/ts';
 import { GestureHandlerPackage } from '@react-native-oh-tpl/react-native-gesture-handler/ts';
 import { RNNetworkInfoPackage } from '@react-native-oh-tpl/react-native-network-info/ts';
@@ -76,7 +76,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
     new RNPlatformColorsPackage(ctx),
     new RNBackgroundFetchPackage(ctx),
     new RNEmailLinkPackage(ctx),
-    new RNKeysPackage(ctx),
+    // new RNKeysPackage(ctx),
     new GestureHandlerPackage(ctx),
     new ReanimatedPackage(ctx),
     new RNNetworkInfoPackage(ctx),
