@@ -9,7 +9,7 @@ import {
   Marker,
   LatLng,
   CameraPosition,
-} from '../local-packages/react-native-amap3d';
+} from 'react-native-amap3d';
 
 const points = [
   {
