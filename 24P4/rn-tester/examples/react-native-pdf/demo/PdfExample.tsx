@@ -1,5 +1,12 @@
-import React from "react";
-import { View, Dimensions, StyleSheet, ScrollView } from "react-native";
+import React, { useRef, useState, useEffect } from 'react';
+import {
+  View,
+  Dimensions,
+  StyleSheet,
+  Text,
+  TextInput,
+  Keyboard,
+} from 'react-native';
 import Pdf from "react-native-pdf";
 
 export default function PdfExample() {
@@ -11,9 +18,74 @@ export default function PdfExample() {
   const minScale = 0.5;
   const maxScale = 5;
   const fitPolicy = 1;
+  const [pageCount, setPageCount] = useState(0);
+  const [pageNum, setPageNum] = useState('1');
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+  const [showInvalidHint, setShowInvalidHint] = useState(false);
+  const pdfRef = useRef(null);
+
+  // 监听键盘事件
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      event => {
+        setKeyboardHeight(event.endCoordinates.height);
+      },
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      'keyboardDidHide',
+      () => {
+        setKeyboardHeight(0);
+      },
+    );
+
+    return () => {
+      keyboardDidShowListener.remove();
+      keyboardDidHideListener.remove();
+    };
+  }, []);
   return (
     <View style={styles.sectionContainer}>
+       <View
+        style={[
+          styles.btnContainer,
+          { bottom: keyboardHeight > 0 ? keyboardHeight : 0 },
+        ]}>
+        <Text style={{ color: 'white', fontSize: 16, marginRight: 10 }}>
+          页码
+        </Text>
+        <TextInput
+          value={pageNum}
+          style={styles.textInputStyle}
+          selectionColor="white"
+          onChangeText={text => {
+            setPageNum(text);
+          }}
+          onBlur={e => {
+            if (pdfRef.current) {
+              const text = e.nativeEvent.text;
+              let num = Number(text);
+              if (isNaN(num)) {
+                setShowInvalidHint(true);
+              } else {
+                (pdfRef.current as any).setPage(num);
+                if (num < 1) {
+                  setPageNum('1');
+                } else if (num > pageCount) {
+                  setPageNum(pageCount.toString());
+                }
+                showInvalidHint && setShowInvalidHint(false);
+              }
+            }
+          }}
+        />
+        <Text style={{ color: 'white', fontSize: 16 }}>/ {pageCount}</Text>
+        {showInvalidHint && (
+          <Text style={{ color: 'red', fontSize: 12, position: 'absolute', right: 40, transform: [{ translateY: -5 }] }}>请输入有效页码</Text>
+        )}
+      </View>
       <Pdf
+        ref={pdfRef}
         source={localSource}
         style={styles.pdf}
         spacing={spacing}
@@ -29,6 +101,7 @@ export default function PdfExample() {
         onLoadComplete={(numberOfPages, filePath) => {
           console.log(`onLoadComplete parameter of numberOfPages: ${numberOfPages}`);
           console.log(`onLoadComplete parameter of filePath: ${filePath}`);
+          setPageCount(numberOfPages);
         }}
         onLoadProgress={(percent) => {
           console.log(`onLoadProgress parameter of percent: ${percent}`);
@@ -36,6 +109,7 @@ export default function PdfExample() {
         onPageChanged={(page, numberOfPages) => {
           console.log(`onPageChanged parameter of page: ${page}`);
           console.log(`onPageChanged parameter of numberOfPages: ${numberOfPages}`);
+          setPageNum(page.toString());
         }}
         onScaleChanged={(scale) => {
           console.log(`onScaleChanged parameter of scale: ${scale}`);
@@ -58,5 +132,30 @@ const styles = StyleSheet.create({
     flex: 1,
     width: Dimensions.get("window").width,
     height: Dimensions.get("window").height,
+  },
+  btnContainer: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    height: 60,
+    backgroundColor: '#3c3c3c',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingBottom: 10,
+    zIndex: 9999,
+    transitionProperty: 'bottom',
+    transitionDuration: '300ms',
+    transitionTimingFunction: 'ease-in-out',
+  },
+  textInputStyle: {
+    width: 30,
+    height: 25,
+    backgroundColor: 'black',
+    textAlign: 'center',
+    color: 'white',
+    marginRight: 5,
   },
 });
