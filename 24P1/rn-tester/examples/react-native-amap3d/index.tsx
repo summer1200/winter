@@ -8,6 +8,11 @@ import AMapDemo3 from './AMapDemoType3';
 import AMapDemo4 from './AMapDemoType4';
 import AMapDemo5 from './AMapDemoType5';
 import AMapDemo6 from './AMapDemoType6';
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+  initialWindowMetrics,
+} from 'react-native-safe-area-context';
 
 const Stack = createStackNavigator();
 
@@ -61,17 +66,21 @@ class Entrance extends React.Component {
 class AMapApp extends React.Component {
     render() {
         return (
-            <NavigationContainer>
-                <Stack.Navigator initialRouteName="amap3d组件测试">
-                    <Stack.Screen name="amap3d测试入口" component={Entrance} />
-                    <Stack.Screen name="AMapDemo" component={AMapDemo} />
-                    <Stack.Screen name="AMapDemo2" component={AMapDemo2} />
-                    <Stack.Screen name="AMapDemo3" component={AMapDemo3} />
-                    <Stack.Screen name="AMapDemo4" component={AMapDemo4} />
-                    <Stack.Screen name="AMapDemo5" component={AMapDemo5} />
-                    <Stack.Screen name="AMapDemo6" component={AMapDemo6} />
-                </Stack.Navigator>
-            </NavigationContainer>
+            <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+                <SafeAreaView style={{ flex: 1 }}>
+                    <NavigationContainer>
+                        <Stack.Navigator initialRouteName="amap3d组件测试">
+                          <Stack.Screen name="amap3d组件测试" component={Entrance} />
+                          <Stack.Screen name="AMapDemo" component={AMapDemo} />
+                          <Stack.Screen name="AMapDemo2" component={AMapDemo2} />
+                          <Stack.Screen name="AMapDemo3" component={AMapDemo3} />
+                          <Stack.Screen name="AMapDemo4" component={AMapDemo4} />
+                          <Stack.Screen name="AMapDemo5" component={AMapDemo5} />
+                          <Stack.Screen name="AMapDemo6" component={AMapDemo6} />
+                        </Stack.Navigator>
+                    </NavigationContainer>
+                </SafeAreaView>
+            </SafeAreaProvider>
         );
     }
 }
