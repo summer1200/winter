@@ -62,7 +62,7 @@
     "@react-native-oh-tpl/react-native-pager-view": "^6.2.3-0.2.8",
     "@react-native-oh-tpl/react-native-pdf": "^6.7.4-0.3.5",
     "@react-native-oh-tpl/react-native-permissions": "^4.1.2-0.1.5",
-    "@react-native-oh-tpl/react-native-picker": "^4.3.9-0.0.5",
+    "@react-native-oh-tpl/react-native-picker": "^4.4.0-rc.2",
     "@react-native-oh-tpl/react-native-progress": "^5.0.1-0.0.3",
     "@react-native-oh-tpl/react-native-qrcode": "^0.2.7-0.0.2",
     "@react-native-oh-tpl/react-native-reanimated": "^3.6.3",
