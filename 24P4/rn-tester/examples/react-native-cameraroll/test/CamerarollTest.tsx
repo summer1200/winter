@@ -7,7 +7,7 @@ import RNFS from 'react-native-fs';
 import { Tester, TestCase } from '@rnoh/testerino';
 
 export default function CameraRollTest() {
-const [saveUri, setSaveUri] = useState('');
+  const [saveUri, setSaveUri] = useState('');
   const SaveAssetInternetImage = (props: {
     setState: React.Dispatch<React.SetStateAction<string>>;
   }) => {
@@ -96,6 +96,184 @@ const [saveUri, setSaveUri] = useState('');
     );
   };
 
+  // save
+  const SaveInternetImage = (props: {
+    setState: React.Dispatch<React.SetStateAction<string>>;
+  }) => {
+    return (
+      <View style={{ height: 50 }}>
+        <Button
+          title="Save"
+          onPress={() => {
+            CameraRoll.save("https://res.vmallres.com/uomcdn/CN/cms/202408/5442d69d916d4bcf9ee740d595a164fb.jpg").then((res) => {
+              setSaveUri(JSON.stringify(res));
+              props.setState(JSON.stringify(res));
+            });
+          }}
+        />
+      </View>
+    );
+  };
+
+  const SaveLocalImage = (props: {
+    setState: React.Dispatch<React.SetStateAction<string>>;
+  }) => {
+    return (
+      <View style={{ height: 50 }}>
+        <Button
+          title="Save"
+          onPress={() => {
+            RNFS.downloadFile({
+              fromUrl:
+                'https://res.vmallres.com/uomcdn/CN/cms/202408/5442d69d916d4bcf9ee740d595a164fb.jpg', // URL to download file from
+              toFile: RNFS.DocumentDirectoryPath + '/5442d69d916d4bcf9ee740d595a164fb.jpg',
+            }).promise.then((res)=>{
+              if(res.statusCode === 200){
+                CameraRoll.save(`${RNFS.DocumentDirectoryPath}/5442d69d916d4bcf9ee740d595a164fb.jpg`).then((res) => {
+                  setSaveUri(JSON.stringify(res));
+                  props.setState(JSON.stringify(res));
+                });
+              }
+            })
+          }}
+        />
+      </View>
+    );
+  };
+
+  const SaveInternetVideo = (props: {
+    setState: React.Dispatch<React.SetStateAction<string>>;
+  }) => {
+    return (
+      <View style={{ height: 50 }}>
+        <Button
+          title="Save"
+          onPress={() => {
+            CameraRoll.save("https://vod.vmall.com/asset/d42cd405b6c0093a28a49a094d803e1c/play_video/5f1a9a9494ce32411cf679db98ac777a_2.mp4").then((res) => {
+              setSaveUri(JSON.stringify(res));
+              props.setState(JSON.stringify(res));
+            });
+          }}
+        />
+      </View>
+    );
+  };
+
+  const SaveLocalVideo = (props: {
+    setState: React.Dispatch<React.SetStateAction<string>>;
+  }) => {
+    return (
+      <View style={{ height: 50 }}>
+        <Button
+          title="Save"
+          onPress={() => {
+            RNFS.downloadFile({
+              fromUrl:
+                'https://vod.vmall.com/asset/d42cd405b6c0093a28a49a094d803e1c/play_video/5f1a9a9494ce32411cf679db98ac777a_2.mp4', // URL to download file from
+              toFile: RNFS.DocumentDirectoryPath + '/5f1a9a9494ce32411cf679db98ac777a_2.mp4',
+            }).promise.then((res)=>{
+              if(res.statusCode === 200){
+                CameraRoll.save(`${RNFS.DocumentDirectoryPath}/5f1a9a9494ce32411cf679db98ac777a_2.mp4`).then((res) => {
+                  setSaveUri(JSON.stringify(res));
+                  props.setState(JSON.stringify(res));
+                });
+              }
+            })
+          }}
+        />
+      </View>
+    );
+  };
+
+  // saveToCameraRoll
+  const SaveToCameraRollInternetImage = (props: {
+    setState: React.Dispatch<React.SetStateAction<string>>;
+  }) => {
+    return (
+      <View style={{ height: 50 }}>
+        <Button
+          title="saveToCameraRoll"
+          onPress={() => {
+            CameraRoll.saveToCameraRoll("https://res.vmallres.com/uomcdn/CN/cms/202408/5442d69d916d4bcf9ee740d595a164fb.jpg").then((res) => {
+              setSaveUri(JSON.stringify(res));
+              props.setState(JSON.stringify(res));
+            });
+          }}
+        />
+      </View>
+    );
+  };
+
+  const SaveToCameraRollLocalImage = (props: {
+    setState: React.Dispatch<React.SetStateAction<string>>;
+  }) => {
+    return (
+      <View style={{ height: 50 }}>
+        <Button
+          title="saveToCameraRoll"
+          onPress={() => {
+            RNFS.downloadFile({
+              fromUrl:
+                'https://res.vmallres.com/uomcdn/CN/cms/202408/5442d69d916d4bcf9ee740d595a164fb.jpg', // URL to download file from
+              toFile: RNFS.DocumentDirectoryPath + '/5442d69d916d4bcf9ee740d595a164fb.jpg',
+            }).promise.then((res)=>{
+              if(res.statusCode === 200){
+                CameraRoll.saveToCameraRoll(`${RNFS.DocumentDirectoryPath}/5442d69d916d4bcf9ee740d595a164fb.jpg`).then((res) => {
+                  setSaveUri(JSON.stringify(res));
+                  props.setState(JSON.stringify(res));
+                });
+              }
+            })
+          }}
+        />
+      </View>
+    );
+  };
+
+  const SaveToCameraRollInternetVideo = (props: {
+    setState: React.Dispatch<React.SetStateAction<string>>;
+  }) => {
+    return (
+      <View style={{ height: 50 }}>
+        <Button
+          title="saveToCameraRoll"
+          onPress={() => {
+            CameraRoll.saveToCameraRoll("https://vod.vmall.com/asset/d42cd405b6c0093a28a49a094d803e1c/play_video/5f1a9a9494ce32411cf679db98ac777a_2.mp4").then((res) => {
+              setSaveUri(JSON.stringify(res));
+              props.setState(JSON.stringify(res));
+            });
+          }}
+        />
+      </View>
+    );
+  };
+
+  const SaveToCameraRollLocalVideo = (props: {
+    setState: React.Dispatch<React.SetStateAction<string>>;
+  }) => {
+    return (
+      <View style={{ height: 50 }}>
+        <Button
+          title="saveToCameraRoll"
+          onPress={() => {
+            RNFS.downloadFile({
+              fromUrl:
+                'https://vod.vmall.com/asset/d42cd405b6c0093a28a49a094d803e1c/play_video/5f1a9a9494ce32411cf679db98ac777a_2.mp4', // URL to download file from
+              toFile: RNFS.DocumentDirectoryPath + '/5f1a9a9494ce32411cf679db98ac777a_2.mp4',
+            }).promise.then((res)=>{
+              if(res.statusCode === 200){
+                CameraRoll.saveToCameraRoll(`${RNFS.DocumentDirectoryPath}/5f1a9a9494ce32411cf679db98ac777a_2.mp4`).then((res) => {
+                  setSaveUri(JSON.stringify(res));
+                  props.setState(JSON.stringify(res));
+                });
+              }
+            })
+          }}
+        />
+      </View>
+    );
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.inputArea}>
@@ -131,6 +309,71 @@ const [saveUri, setSaveUri] = useState('');
             itShould="saveAsset接口，保存沙箱视频到相册"
             initialState={''}
             arrange={({ setState }) => <SaveAssetLocalVideo setState={setState} />}
+            assert={({ expect, state }) => {
+              expect(state).to.be.string;
+            }}
+          />
+          <TestCase
+            itShould="save接口，保存网络图片到相册"
+            initialState={''}
+            arrange={({ setState }) => <SaveInternetImage setState={setState} />}
+            assert={({ expect, state }) => {
+              expect(state).to.be.string;
+            }}
+          />
+          <TestCase
+            itShould="save接口，保存沙箱图片到相册"
+            initialState={''}
+            arrange={({ setState }) => <SaveLocalImage setState={setState} />}
+            assert={({ expect, state }) => {
+              expect(state).to.be.string;
+            }}
+          />
+          <TestCase
+            itShould="save接口，保存网络视频到相册"
+            initialState={''}
+            arrange={({ setState }) => <SaveInternetVideo setState={setState} />}
+            assert={({ expect, state }) => {
+              expect(state).to.be.string;
+            }}
+          />
+          <TestCase
+            itShould="save接口，保存沙箱视频到相册"
+            initialState={''}
+            arrange={({ setState }) => <SaveLocalVideo setState={setState} />}
+            assert={({ expect, state }) => {
+              expect(state).to.be.string;
+            }}
+          />
+          
+          <TestCase
+            itShould="saveToCameraRoll接口，保存网络图片到相册"
+            initialState={''}
+            arrange={({ setState }) => <SaveToCameraRollInternetImage setState={setState} />}
+            assert={({ expect, state }) => {
+              expect(state).to.be.string;
+            }}
+          />
+          <TestCase
+            itShould="saveToCameraRoll接口，保存沙箱图片到相册"
+            initialState={''}
+            arrange={({ setState }) => <SaveToCameraRollLocalImage setState={setState} />}
+            assert={({ expect, state }) => {
+              expect(state).to.be.string;
+            }}
+          />
+          <TestCase
+            itShould="saveToCameraRoll接口，保存网络视频到相册"
+            initialState={''}
+            arrange={({ setState }) => <SaveToCameraRollInternetVideo setState={setState} />}
+            assert={({ expect, state }) => {
+              expect(state).to.be.string;
+            }}
+          />
+          <TestCase
+            itShould="saveToCameraRoll接口，保存沙箱视频到相册"
+            initialState={''}
+            arrange={({ setState }) => <SaveToCameraRollLocalVideo setState={setState} />}
             assert={({ expect, state }) => {
               expect(state).to.be.string;
             }}
