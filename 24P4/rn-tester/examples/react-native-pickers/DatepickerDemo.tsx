@@ -134,7 +134,7 @@ export class DatePickerExample extends BaseComponent {
         startYear={this.state.startYear}
         endYear={this.state.endYear}
         onPickerConfirm={(value:any) => { this.state.onPickerConfirm = 'pass return：'+value }}
-        onPickerCancel={() => { this.state.onPickerCancel = 'pass' }}
+        onPickerCancel={() => { this.setState({...this.state, onPickerCancel:'pass'}) }}
 
         itemTextColor= {this.state.itemTextColor}
         itemSelectedColor= {this.state.itemSelectedColor}
@@ -158,7 +158,7 @@ export class DatePickerExample extends BaseComponent {
         startYear={this.state.startYear}
         endYear={this.state.endYear}
         onPickerConfirm={(value:any) => { this.state.onPickerConfirm = 'pass return：'+value }}
-        onPickerCancel={() => { this.state.onPickerCancel = 'pass' }}
+        onPickerCancel={() => { this.setState({...this.state, onPickerCancel:'pass'}) }}
 
         itemTextColor= {this.state.itemTextColor}
         itemSelectedColor= {this.state.itemSelectedColor}
