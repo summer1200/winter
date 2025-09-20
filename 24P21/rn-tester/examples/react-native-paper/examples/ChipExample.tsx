@@ -52,7 +52,8 @@ export function ChipText() {
         key: 'Chip style: mode  is flat',
         value: {
           icon:'information',
-          Type:'flat'
+          Type:'flat',
+          mode: 'flat',
         } ,
         text:'mode  is flat'
     },
@@ -61,7 +62,8 @@ export function ChipText() {
       value: {
         icon:'information',
         Type:'outlined',
-        style:[styles.chip]
+        style:[styles.chip],
+        mode: 'flat',
       },
       text:'mode  is outlined' 
      },
