@@ -75,7 +75,7 @@ export function CardTest() {
             key: 'Card fuction: onPressOut',
             value: {
                 mode: 'contained' as 'elevated' | 'outlined' | 'contained',
-                onPressIn: _onPressOut
+                onPressOut: _onPressOut
             }
         },
         {
