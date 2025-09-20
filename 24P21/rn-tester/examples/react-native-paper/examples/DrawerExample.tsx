@@ -87,6 +87,7 @@ export function DrawerText() {
         label: 'Starred',
         focusedIcon: 'star',
         unfocusedIcon: 'star-outline',
+        active:true
       },
     },
     {
@@ -95,7 +96,6 @@ export function DrawerText() {
         label: 'Starred',
         focusedIcon: 'star',
         unfocusedIcon: 'star-outline',
-        active:true
       },
     },
     {
@@ -180,6 +180,24 @@ export function DrawerText() {
         focusedIcon: 'star',
         unfocusedIcon: 'star-outline',
         testID:'Drawer1'
+      },
+    },
+    {
+      key: 'DrawerCollapsed style:style= {backgroundColor: "red"}',
+      value: {
+        label: 'Starred',
+        focusedIcon: 'star',
+        unfocusedIcon: 'star-outline',
+        style: {backgroundColor: "red"}
+      },
+    },
+    {
+      key: 'DrawerCollapsed style:style= {backgroundColor: "skyblue"}',
+      value: {
+        label: 'Starred',
+        focusedIcon: 'star',
+        unfocusedIcon: 'star-outline',
+        style: {backgroundColor: "skyblue"}
       },
     },
   ]
