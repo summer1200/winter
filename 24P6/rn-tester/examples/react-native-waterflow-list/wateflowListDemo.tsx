@@ -4,6 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import List1 from './waterflow_list1';
 import List2 from './waterflow_list2';
+import List3 from './waterflow_list3';
 
 const Stack = createStackNavigator();
 
@@ -14,6 +15,9 @@ class Home extends React.Component {
   onPress2 = () => {
       this.props.navigation.navigate('waterflow_list2');
   }
+  onPress3 = () => {
+      this.props.navigation.navigate('waterflow_list3');
+  }
 
   render() {
       return (
@@ -23,6 +27,9 @@ class Home extends React.Component {
               </View>
               <View style={{height:50,marginTop:12}}>
                   <Button title="waterflow_list2"  onPress={this.onPress2}></Button>
+              </View>
+              <View style={{height:50,marginTop:12}}>
+                  <Button title="waterflow_list3"  onPress={this.onPress3}></Button>
               </View>
               
           </View>
@@ -38,6 +45,7 @@ class App extends React.Component {
                     <Stack.Screen name="首页" component={Home} />
                     <Stack.Screen name="waterflow_list1" component={List1} />
                     <Stack.Screen name="waterflow_list2" component={List2} />
+                    <Stack.Screen name="waterflow_list3" component={List3} />
                 </Stack.Navigator>
             </NavigationContainer>
         );
