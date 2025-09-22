@@ -5,6 +5,7 @@ import { Tester, TestSuite, TestCase } from '@rnoh/testerino';
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 
 const Tabs = ["Home", "搜索", "我的"];
+const TestValues = ["Home", "搜索", "我的", "更多"];
 
 const styles = StyleSheet.create({
     container: {
@@ -80,6 +81,25 @@ export const T_SegmentedControl = () => {
         <Tester style={{ paddingBottom: 80 }}>
             <ScrollView>
                 <TestSuite name="react-native-segmented-control/segmented-control">
+                    <TestCase
+                        key={"values"}
+                        itShould={`values`}
+                        tags={['C_API']}
+                        initialState={false}
+                        arrange={({ setState }) => {
+                            return (
+                                <View style={{ flex: 1 }}>
+                                    <SegmentedControl
+                                        style={styles.segmentedControl}
+                                        values={TestValues}
+                                    />
+                                </View>
+                            );
+                        }}
+                        assert={async ({ expect, state }) => {
+                            expect(state).to.be.true;
+                        }}
+                    />
                     <TestCase
                         key={"momentary"}
                         itShould={`change momentary`}
