@@ -44,7 +44,10 @@ export class PickerViewExample extends BaseComponent {
         itemWidth={this.state.itemWidth}
         selectedIndex= {this.state.selectedIndex}
         list={['a','b','c','d','e','f','g']}
-        onPickerSelected={(toValue) => { this.state.onPickerSelected = 'pass 返回值:'+toValue }}  />
+        onPickerSelected={(toValue) => { 
+          // this.state.onPickerSelected = 'pass 返回值:'+toValue;
+          this.setState({...this.state, onPickerSelected: 'pass 返回值:'+toValue});
+        }}  />
       </View>
       </TestSuite>
       </ScrollView>
