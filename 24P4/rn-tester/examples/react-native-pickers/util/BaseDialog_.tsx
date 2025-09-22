@@ -4,7 +4,8 @@ import React, { Component } from 'react';
 import {
     View,
     Text,
-    TouchableOpacity,Button
+    TouchableOpacity, Button,
+    TextInput
 } from 'react-native';
 
 import { BaseDialog } from 'react-native-pickers';
@@ -24,12 +25,19 @@ class BaseDialog_ extends BaseDialog {
             height: this.getSize(150), width: this.getSize(307),
             backgroundColor: '#ffffff', borderRadius: this.getSize(6)
         }}>
-          <Button title='关闭弹窗' onPress={()=>{ 
-            this.dismiss(() => {
-              
-            });
-          }}></Button>
+          <Button title='关闭弹窗' onPress={() => {
+                this.dismiss(() => {
 
+                });
+            }}></Button>
+
+            <Text>
+                {this.props.removeSubviews ? 'removeSubviews=true，输入内容关闭后再打开不保留' : 'removeSubviews=false,输入内容关闭后再打开仍保留'}
+            </Text>
+
+            <TextInput
+                placeholder={'请输入内容'}
+            />
         </View >
     }
 
