@@ -30,6 +30,7 @@ export class SimpleChooseDialogExample extends BaseComponent {
       <TestSuite name='SimpleChooseDialogExample'>
       { tester_change('items ["a", "b", "c"]','items ["a", "b", "c"]',()=>{ this.setState({...this.state,items:['a', 'b', 'c']});this.SimpleChooseDialog.show() })}
       { tester_change('items ["a", "b", "c","d"]','items ["a", "b", "c","d"]',()=>{ this.setState({...this.state,items:['a', 'b', 'c','d']});this.SimpleChooseDialog.show() })}
+      { tester_change('items object','items object',()=>{ this.setState({...this.state,items:[{id: 1, name: '苹果'},{id: 2, name: '香蕉'}],itemKey:'name'});this.SimpleChooseDialog.show() })}
       { tester_change("itemKey key",'itemKey key',()=>{ this.setState({...this.state,itemKey:'key'});this.SimpleChooseDialog.show() })}
       { tester_change("itemKey key1",'itemKey key1',()=>{ this.setState({...this.state,itemKey:'key1'});this.SimpleChooseDialog.show() })}
       { tester_change("itemStyle { color: '#333333' }",'itemStyle { color: "#333333" }',()=>{ this.setState({...this.state,itemStyle:{ color: '#333333' }});this.SimpleChooseDialog.show() })}

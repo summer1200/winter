@@ -26,6 +26,7 @@ export class SimpleItemsDialogExample extends BaseComponent {
       <TestSuite name='SimpleItemsDialog'>
       { tester_change('items ["a", "b", "c"]','items ["a", "b", "c"]',()=>{ this.setState({...this.state,items:['a', 'b', 'c']});this.SimpleItemsDialog.show() })}
       { tester_change('items ["a", "b", "c","d"]','items ["a", "b", "c","d"]',()=>{ this.setState({...this.state,items:['a', 'b', 'c','d']});this.SimpleItemsDialog.show() })}
+      { tester_change('items object','items object',()=>{ this.setState({...this.state,items:[{id: 1, name: '苹果'},{id: 2, name: '香蕉'}],itemKey:'name'});this.SimpleItemsDialog.show() })}
       { tester_change("itemKey key",'itemKey key',()=>{ this.setState({...this.state,itemKey:'key'});this.SimpleItemsDialog.show() })}
       { tester_change("itemKey key1",'itemKey key1',()=>{ this.setState({...this.state,itemKey:'key1'});this.SimpleItemsDialog.show() })}
       { tester_change("itemStyle { fontSize: 20,color: '#333333' }",'itemStyle { fontSize: 20,color: "#333333" }',()=>{ this.setState({...this.state,itemStyle:{ fontSize: 20,color: '#333333' }});this.SimpleItemsDialog.show() })}
