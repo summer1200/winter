@@ -86,7 +86,7 @@ export default function List1(){
            return item.height;
        }}
       columnFlatListProps={{
-        style: { marginHorizontal: 25, },
+        style: { marginHorizontal: 30, },
       }}
       columnsFlatListProps={{
         ListHeaderComponent: () => <View><Text>Hello every one</Text></View>,
