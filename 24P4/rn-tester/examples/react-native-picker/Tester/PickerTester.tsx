@@ -938,7 +938,7 @@ export const PickerTester = () => {
                         }}
                     />
                     <TestCase
-                        key={"getInitStatus_21"}
+                        key={"getInitStatus_21_1"}
                         itShould={`hide`}
                         tags={['C_API']}
                         initialState={false}
