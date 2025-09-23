@@ -845,6 +845,16 @@ export const FlashListTest = () => {
                             disableAutoLayout={true}
                         />
                     </TestCase>
+                    <TestCase itShould="disableAutoLayout_false">
+                        <View  style={{ height: 200 }}>
+                          <FlashList
+                            data={DATA}
+                            renderItem={renderItem}
+                            estimatedItemSize={80}
+                            disableAutoLayout={false}
+                           />
+                        </View>
+                    </TestCase>
                     <TestCase itShould="disableHorizontalListHeightMeasurement">
                         <FlashList
                             data={DATA}
