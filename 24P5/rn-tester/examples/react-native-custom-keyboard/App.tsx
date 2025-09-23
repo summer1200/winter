@@ -1,4 +1,4 @@
-import React, { useState } from 'react';  
+import React, { useRef, useState, useEffect } from 'react';
 import {  
   View,  
   SafeAreaView,  
@@ -6,6 +6,7 @@ import {
   TouchableOpacity,  
   ScrollView,  
   StyleSheet,  
+  findNodeHandle,
 } from 'react-native';  
 import {  
   CustomTextInput,  
@@ -131,7 +132,19 @@ register('registered-keyboard', () => InsertTextKeyboard);
 function App() {  
   const [installStatus, setInstallStatus] = useState('');  
   const [registerStatus, setRegisterStatus] = useState('');  
-  const [isKeyboardRegistered, setIsKeyboardRegistered] = useState(false);  
+  const [isKeyboardRegistered, setIsKeyboardRegistered] = useState(false); 
+  const textInputRef = useRef(null);
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      const tag = findNodeHandle(textInputRef.current);
+      if (tag) {
+        install(tag, 'delete-keyboard');
+      }
+    }, 100);
+
+    return () => clearTimeout(timeoutId);
+  }, []); 
 
   // Define function for installing a keyboard  
   const handleInstallKeyboard = () => {  
@@ -191,6 +204,7 @@ function App() {
         <TestCase style={styles.demoSection} itShould='install interface demonstration'>  
           <Text style={styles.demoTitle}>install interface demonstration</Text>  
           <CustomTextInput  
+            ref={textInputRef}
             style={styles.textInput}  
             customKeyboardType="insert-text-keyboard"  
             placeholder="Tap here to see a bound custom keyboard, indicating install success"  
