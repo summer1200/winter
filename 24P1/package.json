@@ -36,7 +36,7 @@
     "@react-native-oh-tpl/react-native-image-picker": "^7.0.3-0.1.6",
     "@react-native-oh-tpl/react-native-bindingx": "^1.0.3-0.0.4",
     "@react-native-oh-tpl/react-native-gesture-handler": "^2.14.17-rc.0",
-    "@react-native-oh-tpl/flash-list": "^1.6.3-0.2.8",
+    "@react-native-oh-tpl/flash-list": "1.6.3-0.2.9-rc.0",
     "@react-native-oh-tpl/react-native-calendar-events": "^2.2.0-0.0.4",
     "@react-native-oh-tpl/react-native-clippathview": "^1.1.8-0.2.2",
     "@react-native-oh-tpl/react-native-safe-module": "^1.2.0-0.0.1",

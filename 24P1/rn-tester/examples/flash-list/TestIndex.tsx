@@ -4,6 +4,7 @@ import { NavigationContainer, useNavigation } from "@react-navigation/native";
 import { createStackNavigator, StackNavigationProp } from "@react-navigation/stack";
 
 import FlashlistDemo2 from "./FlashListDemo2";
+import OnScrollDemo from "./OnScrollDemo";
 import { FlashListTest } from "./FlashListTest";
 
 interface ExampleItem {
@@ -15,6 +16,7 @@ export type RootStackParamList = {
   Example: undefined;
   Example1: undefined;
   Example2: undefined;
+  OnScrollDemo: undefined;
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -26,6 +28,7 @@ const NavigationTree = () => {
         <Stack.Screen name="Example" component={HomeScreen} />
         <Stack.Screen name="Example1" component={FlashListTest} />
         <Stack.Screen name="Example2" component={FlashlistDemo2} />
+        <Stack.Screen name="OnScrollDemo" component={OnScrollDemo} />
       </Stack.Navigator>
     </NavigationContainer>
   );
@@ -38,7 +41,8 @@ const HomeScreen = () => {
   const data: ExampleItem[] = [
     { title: "Example", destination: "Example" },
     { title: "Example1", destination: "Example1" },
-    { title: "Example2", destination: "Example2" }
+    { title: "Example2", destination: "Example2" },
+    { title: "OnScrollDemo", destination: "OnScrollDemo" }
   ];
   return (
     <FlatList
