@@ -27,6 +27,7 @@ export default function BlobUtilTest () {
   const [readResB,setReadResB] = useState("")
   const [readResA,setReadResA] = useState("")
   const [dirRes,setDirRes] = useState("")
+  const [dirResFalse,setDirResFalse] = useState("")
   const [readStreamRes,setReadStreamRes] = useState("")
   const [isRes,setIsRes] = useState("")
   const [existsRes,setExistRes] = useState("")
@@ -168,6 +169,15 @@ export default function BlobUtilTest () {
   const isDir = (setState: ArgState) => {
     ReactNativeBlobUtil.fs.isDir(text).then(res => {
       setDirRes(JSON.stringify(res))
+      setState(true)
+
+    }).catch(res => console.log("err", res)
+    )
+  }
+
+  const isDirFalse = (setState: ArgState) => {
+    ReactNativeBlobUtil.fs.isDir(text + "/text1.txt").then(res => {
+      setDirResFalse(JSON.stringify(res))
       setState(true)
 
     }).catch(res => console.log("err", res)
@@ -513,6 +523,27 @@ export default function BlobUtilTest () {
                     <Text>执行结果：{dirRes}</Text>
                     <Button title={"active"} onPress={() => {
                       isDir(setState)
+
+                    }}></Button>
+                  </View>
+                );
+              }}
+              assert={async ({ expect, state }) => {
+                expect(state).to.be.true;
+              }}
+            />
+
+            <TestCase
+              key={`getInitStatus_13_1  `}
+              itShould={"是否是目录  isDir属性 false"}
+              tags={['C_API']}
+              initialState={false}
+              arrange={({ setState }) => {
+                return (
+                  <View style={{ flex: 1 }}>
+                    <Text>执行结果：{dirResFalse}</Text>
+                    <Button title={"active"} onPress={() => {
+                      isDirFalse(setState)
 
                     }}></Button>
                   </View>
