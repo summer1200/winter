@@ -227,6 +227,26 @@ export function PopoverOnePopoverExample() {
 
   };
 
+  function PopoverAnchor() {
+    return (
+      <PopoverController>
+        {({ openPopover, closePopover, popoverVisible, setPopoverAnchor, popoverAnchorRect }) => (
+          <>
+            <Button title="自定义setPopoverAnchor" ref={setPopoverAnchor} onPress={openPopover} />
+
+            <Popover
+              visible={popoverVisible}
+              onClose={closePopover}
+              fromRect={popoverAnchorRect}
+              placement="top">
+              <Text style={{ color: 'white' }}>我是弹出内容</Text>
+            </Popover>
+          </>
+        )}
+      </PopoverController>
+    );
+  }
+
 
   return (
     <ScrollView>
@@ -264,7 +284,7 @@ export function PopoverOnePopoverExample() {
             initialState={false}
             arrange={({ setState }) => {
               return (
-                <PopoverControllerApp title='自定义setPopoverAnchor' s_setPopoverAnchor={() => setState(true)} />
+                <PopoverAnchor />
               );
             }}
             assert={({ state, expect }) => {
