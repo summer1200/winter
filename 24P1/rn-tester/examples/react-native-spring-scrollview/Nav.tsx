@@ -12,6 +12,9 @@ import BouncesAndScrollEnableDirectionalLockEnabledTrueExample from './BouncesAn
 import BouncesAndScrollEnabledFalseExample from './BouncesAndScrollEnabledFalseExample'
 import InputTapToHideKeyboardFalseExample from './InputTapToHideKeyboardFalseExample'
 import HomeDemo from './Home'
+import AllLoadedFalseExample from './AllLoadedFalseExample'
+import AllLoadedTrueExample from './AllLoadedTrueExample'
+
 const Stack = createStackNavigator();
 export class Nav extends React.Component {
     render() {
@@ -29,6 +32,8 @@ export class Nav extends React.Component {
                 <Stack.Screen name="BouncesDirectionalLockEnabledFalseExample" component={BouncesAndScrollEnableDirectionalLockEnabledFalseExample} />
                 <Stack.Screen name="BouncesDirectionalLockEnabledTrueExample" component={BouncesAndScrollEnableDirectionalLockEnabledTrueExample} />
                 <Stack.Screen name="BouncesAndScrollEnabledFalseExample" component={BouncesAndScrollEnabledFalseExample} />
+                <Stack.Screen name="AllLoadedFalseExample" component={AllLoadedFalseExample} />
+                <Stack.Screen name="AllLoadedTrueExample" component={AllLoadedTrueExample} />
             </Stack.Navigator>
         </NavigationContainer>;
     };

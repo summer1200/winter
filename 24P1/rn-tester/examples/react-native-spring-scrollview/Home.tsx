@@ -85,6 +85,20 @@ export default class HomeDemo extends React.Component  {
                 >
                     <Text style={styles.text}>ScrollToAndOnScrollExample</Text>
                 </TouchableHighlight>
+                
+                <TouchableHighlight
+                    onPress={() => { this.props.navigation.navigate("AllLoadedFalseExample") }}
+                    style={styles.button}
+                >
+                    <Text style={styles.text}>AllLoadedFalseExample</Text>
+                </TouchableHighlight>
+
+                <TouchableHighlight
+                    onPress={() => { this.props.navigation.navigate("AllLoadedTrueExample") }}
+                    style={styles.button}
+                >
+                    <Text style={styles.text}>AllLoadedTrueExample</Text>
+                </TouchableHighlight>
 
             </View>
             </ScrollView>
