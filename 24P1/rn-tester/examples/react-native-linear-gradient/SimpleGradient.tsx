@@ -7,17 +7,28 @@ const SimpleGradient = () => {
   return (
     <View style={styles.container}>
       <LinearGradient
-          colors={['red', 'white']}
-          style={styles.gradient}
-        />
-          <LinearGradient
-          colors={['green', 'white']}
-          style={styles.gradient}
-        />
-          <LinearGradient
-          colors={['blue', 'white']}
-          style={styles.gradient}
-        />
+        colors={['red', 'white']}
+        style={styles.gradient}
+      />
+
+      <LinearGradient
+        colors={['green', 'white']}
+        style={styles.gradient}
+      />
+      <LinearGradient
+        colors={['blue', 'white']}
+        style={styles.gradient}
+      />
+
+      <LinearGradient
+        colors={['#ff0000', '#00ff00']}
+        style={styles.gradient}
+      />
+      <LinearGradient
+        colors={['rgba(255, 0, 0, 1)', 'rgba(0, 128, 255, 0.8)']}
+        style={styles.gradient}
+      />
+
   
     </View>
   );
