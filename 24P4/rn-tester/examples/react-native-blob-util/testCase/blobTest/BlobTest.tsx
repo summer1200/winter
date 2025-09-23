@@ -16,6 +16,7 @@ type ArgState = React.Dispatch<React.SetStateAction<boolean>>
 
 export default function BlobUtilTest () {
   const [text, setText] = useState<null | string>(null)
+  const [dirsText, setDirsText] = useState<null | string>(null)
   const [hashRes,setHashRes] = useState("")
   const [resAss,setResAss] = useState("")
   const [resDf,setResDf] = useState("")
@@ -252,8 +253,9 @@ export default function BlobUtilTest () {
                 return (
                   <View style={{ flex: 1 }}>
 
-                    <Text>目录：{text}</Text>
+                    <Text>目录：{dirsText}</Text>
                     <Button title={"active"} onPress={() => {
+                      setDirsText(JSON.stringify(ReactNativeBlobUtil.fs.dirs))
                       setText(ReactNativeBlobUtil.fs.dirs.CacheDir)
                       setState(true)
                     }}></Button>
