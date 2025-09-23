@@ -82,6 +82,7 @@
         "startWindowIcon": "$media:icon",
         "startWindowBackground": "$color:start_window_background",
         "visible": true,
+        "orientation": "auto_rotation",
         "skills": [
           {
             "entities": [
