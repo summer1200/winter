@@ -132,9 +132,11 @@ export function DialogText() {
       dialogActions: {
         onPress: _showVisibility('DialogActions6')
       },
-      value: {
+      dialogValue: {
         visible: _getVisibility("DialogActions6"),
         onDismiss: _showVisibility('DialogActions6'),
+      },
+      dialogActionValue: {
         style: { backgroundColor: MD2Colors.red100 },
         theme: { colors: { primary: 'green' } }
       }
@@ -152,9 +154,11 @@ export function DialogText() {
       dialogActions: {
         onPress: _showVisibility('DialogContent7')
       },
-      value: {
+      dialogValue: {
         visible: _getVisibility("DialogContent7"),
         onDismiss: _showVisibility('DialogContent7'),
+      },
+      dialogContentValue: {
         style: { backgroundColor: MD2Colors.red100 }
       }
     }
@@ -275,8 +279,8 @@ export function DialogText() {
               <TestCase itShould={item.key} key={item.key}>
                 <Button  {...item.buttonValue}>{item.buttonKey}</Button>
                 <Portal>
-                  <Dialog {...item.value}>
-                    <Dialog.Actions>
+                  <Dialog {...item.dialogValue}>
+                    <Dialog.Actions {...item.dialogActionValue}>
                       <Button {...item.dialogActions}>Cancel</Button>
                       <Button onPress={() => console.log('Ok')}>Ok</Button>
                     </Dialog.Actions>
@@ -290,8 +294,8 @@ export function DialogText() {
               <TestCase itShould={item.key} key={item.key}>
                 <Button  {...item.buttonValue}>{item.buttonKey}</Button>
                 <Portal>
-                  <Dialog {...item.value}>
-                    <Dialog.Content>
+                  <Dialog {...item.dialogValue}>
+                    <Dialog.Content {...item.dialogContentValue}>
                       <Text variant="bodyMedium">This is simple dialog</Text>
                     </Dialog.Content>
                   </Dialog>
