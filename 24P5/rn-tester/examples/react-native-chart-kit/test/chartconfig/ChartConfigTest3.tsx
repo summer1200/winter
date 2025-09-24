@@ -66,6 +66,30 @@ export function ChartConfigTest3() {
     },
   };
 
+  const useShadowColorConfig1 = {
+    backgroundGradientFrom: '#ffffff',
+    backgroundGradientFromOpacity: 1,
+    backgroundGradientTo: '#ffffff',
+    backgroundGradientToOpacity: 1,
+    fillShadowGradientFrom: '#ffa126',
+    fillShadowGradientFromOpacity: 1,
+    fillShadowGradientTo: '#2663ff',
+    fillShadowGradientToOpacity: 0.5,
+    fillShadowGradientToOffset: 0.5,
+    useShadowColorFromDataset: false,
+    decimalPlaces: 2, // optional, defaults to 2dp
+    color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
+    labelColor: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
+    style: {
+      borderRadius: 16,
+    },
+    propsForDots: {
+      r: '6',
+      strokeWidth: '2',
+      stroke: '#ffa726',
+    },
+  };
+
   const colorConfig = {
     backgroundGradientFrom: '#ffffff',
     backgroundGradientFromOpacity: 1,
@@ -244,6 +268,19 @@ export function ChartConfigTest3() {
               width={screenWidth}
               height={220}
               chartConfig={useShadowColorConfig}
+            />
+          </TestCase>
+        </TestSuite>
+      </Tester>
+
+      <Tester>
+        <TestSuite name="useShadowColorFromDataset">
+          <TestCase itShould="test Chart Style useShadowColorFromDataset property with value false">
+            <LineChart
+              data={lineChartData}
+              width={screenWidth}
+              height={220}
+              chartConfig={useShadowColorConfig1}
             />
           </TestCase>
         </TestSuite>
