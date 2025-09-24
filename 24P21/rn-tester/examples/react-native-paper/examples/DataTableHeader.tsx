@@ -33,9 +33,11 @@ export function DataTableHeader() {
                     </TestCase>
 
                     <TestCase itShould='设置不同的style'>
-                        <DataTable.Header>
-                            <DataTable.Title style={{ backgroundColor: 'red' }}>名称</DataTable.Title>
-                            <DataTable.Title style={{ borderWidth: 5, borderColor: 'green' }}>名称</DataTable.Title>
+                        <DataTable.Header style={{ backgroundColor: 'red' }}>
+                            <DataTable.Title>名称</DataTable.Title>
+                        </DataTable.Header>
+                        <DataTable.Header style={{ borderWidth: 5, borderColor: 'green' }} >
+                            <DataTable.Title >名称</DataTable.Title>
                         </DataTable.Header>
                     </TestCase>
 
