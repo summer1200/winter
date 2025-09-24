@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { Alert, ScrollView, StyleSheet } from 'react-native';
 
 import { Button, IconButton, MD2Colors, MD3Colors, } from 'react-native-paper';
 
@@ -276,7 +276,9 @@ function IconButtonDemo() {
   const measureView = () => {  
     if (viewRef.current) {  
       // 这里只是为了演示如何访问ref  
-      console.log('View is referenced');
+      viewRef.current.measure((x, y, width, height) => {
+        Alert.alert('使用ref测量',`位置: ${x},${y} 尺寸: ${width}x${height}`);
+      });
     }  
   };  
   return (
