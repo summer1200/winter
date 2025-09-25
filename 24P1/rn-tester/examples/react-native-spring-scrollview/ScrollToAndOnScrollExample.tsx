@@ -12,15 +12,39 @@ import {SpringScrollView} from 'react-native-spring-scrollview';
 
 const AnimatedSpringScrollView = Animated.createAnimatedComponent(SpringScrollView);
 export default class ScrollToAndOnScrollExample extends React.Component {
+  state = {
+    offsetY:0
+  }
   _contentCount = 20;
   _scrollView;
   _nativeOffset = {
     y: new Animated.Value(0),
   };
 
+  componentDidMount() {
+    this._nativeOffset.y.addListener(({ value }) => {
+      console.log('nativeOffsetY',value)
+      this.setState({
+        offsetY:value
+      })
+    });
+  }
   render() {
     const arr = [];
     for (let i = 0; i < this._contentCount; ++i) arr.push(i);
+
+  const _stickyHeaderStyle = {
+    position: 'absolute',
+    top: 20,
+    left: 0,
+    right: 0,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'red',
+    transform: [{translateY: this.state.offsetY}],
+  };
+
     return (
       <View style={styles.container}>
         <TouchableOpacity style={styles.scrollTo} onPress={this._scrollTo}>
@@ -55,26 +79,15 @@ export default class ScrollToAndOnScrollExample extends React.Component {
               'onMomentumScrollEnd' work well!
             </Text>
           ))}
+          <Animated.View style={_stickyHeaderStyle}>
+          <TouchableOpacity  onPress={this._onNativeContentOffsetExtract}>
+            <Text>Test `onNativeContentOffsetExtract`</Text>
+           </TouchableOpacity>
+          </Animated.View>
         </SpringScrollView>
-        <Animated.View style={this._stickyHeaderStyle}>
-        <TouchableOpacity  onPress={this._onNativeContentOffsetExtract}>
-          <Text>Test `onNativeContentOffsetExtract`</Text>
-          </TouchableOpacity>
-        </Animated.View>
       </View>
     );
   }
-_stickyHeaderStyle = {
-    position: 'absolute',
-    top: 20,
-    left: 0,
-    right: 0,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'red',
-    transform: [{translateY: this._nativeOffset.y}],
-  };
 
   _onScroll = offset => {
     console.log("onScroll", offset.nativeEvent);
