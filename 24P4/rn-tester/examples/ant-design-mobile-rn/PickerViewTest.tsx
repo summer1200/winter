@@ -22,6 +22,20 @@ export default () => {
     ],
   ];
 
+  const basicColumns1 = [
+    [
+      { label: '周一周一周一周一周一周一周一周一周一周一', value: 'Mon', key: '1' },
+      { label: '周二', value: 'Tues', key: '2' },
+      { label: '周三', value: 'Wed', key: '3' },
+      { label: '周四', value: 'Thur', key: '4' },
+      { label: '周五', value: 'Fri', key: '5' },
+    ],
+    [
+      { label: '上午上午上午上午上午上午上午上午上午上午', value: 'am', key: '6' },
+      { label: '下午', value: 'pm', key: '7' },
+    ],
+  ];
+
   const fruitOptions = [
     { label: 'Apple', value: 'apple' },
     { label: 'Banana', value: 'banana' },
@@ -78,7 +92,7 @@ export default () => {
         <PickerView data={basicColumns} cascade={false} itemHeight={50} />
       </TestCase>
       <TestCase itShould="render a PickerView numberOfLines={2}" tags={['C_API']}>
-        <PickerView data={basicColumns} cascade={false} numberOfLines={2} />
+        <PickerView data={basicColumns1} cascade={false} numberOfLines={2} />
       </TestCase>
       <TestCase itShould="render a PickerView renderMaskTop backgroundColor='pink'" tags={['C_API']}>
         <PickerView data={basicColumns} cascade={false} renderMaskTop={() => <View style={{ backgroundColor: 'pink', width: 400, height: 100 }}><Text>top</Text></View>} />
