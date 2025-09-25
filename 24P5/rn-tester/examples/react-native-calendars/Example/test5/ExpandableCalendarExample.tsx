@@ -107,8 +107,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(0,0,0,0.1)'
     },
     testVertical: {
-        marginVertical: 20,
-        marginBottom: 100,
+        marginVertical: 50,
     },
     viewContainer: {
         flexDirection: 'row',
