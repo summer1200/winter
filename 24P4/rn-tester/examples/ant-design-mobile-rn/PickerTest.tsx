@@ -4,6 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { Picker, List, Button } from '@ant-design/react-native';
 import { TestSuite, TestCase } from '@rnoh/testerino';
 import datas from './pickerData/data.json';
+import datas1 from './pickerData/data1.json';
 
 export default () => {
   const [value, setvalue] = useState<any>(new Date());
@@ -192,7 +193,7 @@ export default () => {
       </TestCase>
       <TestCase itShould="render a Picker numberOfLines={3}" tags={['C_API']}>
         <List>
-          <Picker data={datas} numberOfLines={3}>
+          <Picker data={datas1} numberOfLines={3}  itemHeight={60}>
             <List.Item arrow="horizontal">{'省市选择'}</List.Item>
           </Picker>
         </List>
