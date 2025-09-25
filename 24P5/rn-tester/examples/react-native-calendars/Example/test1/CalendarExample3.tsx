@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView,Image } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Image } from 'react-native';
 import { Calendar, CalendarList, Agenda, CalendarProvider, AgendaList } from 'react-native-calendars';
 import { Tester, TestCase, TestSuite } from '@rnoh/testerino';
 
@@ -14,8 +14,8 @@ export function CalendarExample3() {
 
 
     return <ScrollView style={styles.container}>
-        
-      
+
+
         <Tester>
             <TestSuite name='disableArrowRight'>
                 <TestCase itShould="test Calendar disableArrowRight property with value true">
@@ -45,8 +45,14 @@ export function CalendarExample3() {
             <TestSuite name='onPressArrowLeft and onPressArrowRight'>
                 <TestCase itShould="test Calendar arrow function ">
                     <Calendar
-                        onPressArrowLeft={addMonth => addMonth()}
-                        onPressArrowRight={subtractMonth => subtractMonth()}
+                        onPressArrowLeft={addMonth => {
+                            console.log('触发onPressArrowLeft事件')
+                            addMonth()
+                        }}
+                        onPressArrowRight={subtractMonth => {
+                             console.log('触发onPressArrowRight事件')
+                            subtractMonth()
+                        }}
                     />
                 </TestCase>
             </TestSuite>
@@ -56,7 +62,7 @@ export function CalendarExample3() {
             <TestSuite name='renderArrow'>
                 <TestCase itShould="test Calendar renderArrow property for left arrow ">
                     <Calendar
-                        renderArrow={direction => <View><Image source={leftArrowIcon} style={{width: 15, height: 15}}></Image></View>}
+                        renderArrow={direction => <View><Image source={leftArrowIcon} style={{ width: 15, height: 15 }}></Image></View>}
                     />
                 </TestCase>
             </TestSuite>
