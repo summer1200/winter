@@ -113,7 +113,7 @@ function TappingTest() {
         />
       </TestCase>
 
-      <TestCase itShould="maxDeltaY,tap - change color on tap as long as finger didn't move more than 100px vertical (maxDeltaY)">
+      {/* <TestCase itShould="maxDeltaY,tap - change color on tap as long as finger didn't move more than 100px vertical (maxDeltaY)">
         <StateKeeper<string>
           renderContent={(backgroundColor, setBackgroundColor) => {
             return (
@@ -159,7 +159,7 @@ function TappingTest() {
             );
           }}
           />
-        </TestCase>
+        </TestCase> */}
   
         <TestCase
           itShould="maxDelayMs,tap - toggle color on double tap in 300 milliseconds"

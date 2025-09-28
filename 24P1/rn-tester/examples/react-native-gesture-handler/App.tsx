@@ -9,6 +9,7 @@ import GestureHandlers from './GestureHandlers';
 import Buttons from './Buttons';
 import Touchables from './Touchables';
 import DDGestureDemo from './DDGestureDemo';
+import MaxDeltaY from './MaxDeltaY';
 
 const Stack = createStackNavigator();
 
@@ -33,6 +34,9 @@ class Home extends React.Component {
     }
 	onPress7 = () => {
         this.props.navigation.navigate('滴滴出行');
+    }
+    onPress8 = () => {
+        this.props.navigation.navigate('MaxDeltaY');
     }
 
 
@@ -60,6 +64,9 @@ class Home extends React.Component {
 				<View style={{height:50,marginTop:12}}>
                     <Button title="滴滴出行"  onPress={this.onPress7}></Button>
                 </View>
+                <View style={{height:50,marginTop:12}}>
+                    <Button title="MaxDeltaY"  onPress={this.onPress8}></Button>
+                </View>
             </View>
         );
     }
@@ -78,6 +85,7 @@ class App extends React.Component {
                     <Stack.Screen name="Buttons" component={Buttons} />
                     <Stack.Screen name="Touchables" component={Touchables} />
 					<Stack.Screen name="滴滴出行" component={DDGestureDemo} />
+                    <Stack.Screen name="MaxDeltaY" component={MaxDeltaY} />
                 </Stack.Navigator>
             </NavigationContainer>
         );
