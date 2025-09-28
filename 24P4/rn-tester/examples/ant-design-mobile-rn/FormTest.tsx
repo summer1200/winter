@@ -1,5 +1,5 @@
 import React, {useState, useRef, useEffect} from 'react';
-import {Alert, View, Text, Image} from 'react-native';
+import {Alert, View, Text, Image, ViewProps} from 'react-native';
 import {
   Button,
   Form,
@@ -324,8 +324,17 @@ function FormComponent() {
       console.log('Form values:', values);
     };
 
+    const Container: React.FC<ViewProps> = ({ children }) => {
+      return (
+        <View>
+          <Text>自定义的容器</Text>
+          {children}
+        </View>
+      );
+    };
+
     return (
-      <Form form={form} onFinish={onFinish}>
+      <Form component={Container} onFinish={onFinish}>
         <InputItem name="username" placeholder="Username">
           Username
         </InputItem>
