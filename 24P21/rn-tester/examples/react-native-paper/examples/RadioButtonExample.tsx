@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View,Alert } from 'react-native';
 
 import {
   MD2Colors,
@@ -104,7 +104,7 @@ const RadioButtonExample = () => {
       }
     },
     {
-      key: 'RadioButton style:color ={MD2Colors.blue100}',
+      key: 'RadioButton style:color ={MD2Colors.blue100(1)}',
       value: {
         value: "second",
         color: MD2Colors.blue100,
@@ -135,6 +135,16 @@ const RadioButtonExample = () => {
       value: {
         value: "second",
         testID: 'RadioButton1',
+        status: _getStatus("RadioButton8") as status,
+        onPress: _showStatus("RadioButton8")
+      }
+    },
+
+    {
+      key: 'RadioButton style:testID ={ "RadioButton2" }',
+      value: {
+        value: "second",
+        testID: 'RadioButton2',
         status: _getStatus("RadioButton8") as status,
         onPress: _showStatus("RadioButton8")
       }
@@ -214,6 +224,13 @@ const RadioButtonExample = () => {
       },
       customRender: <>
         <RadioButton.Item label='checked demo' value='1' status='checked' onPress={() => {
+            Alert.alert(
+              "提示",
+              "RadioButton.Item onPress!",
+              [
+                { text: "确定", onPress: () => console.log("确定 pressed") }
+              ]
+            );
           console.log('RadioButton.Item onPress!')
         }}></RadioButton.Item>
       </>
@@ -227,6 +244,13 @@ const RadioButtonExample = () => {
       },
       customRender: <>
         <RadioButton.Item label='checked demo' value='2' status='checked' onLongPress={() => {
+            Alert.alert(
+              "提示",
+              "RadioButton.Item onLongPress!",
+              [
+                { text: "确定", onPress: () => console.log("确定 pressed") }
+              ]
+            );
           console.log('RadioButton.Item onLongPress!')
         }}></RadioButton.Item>
       </>
@@ -254,7 +278,7 @@ const RadioButtonExample = () => {
       </>
     },
     {
-      key: 'RadioButtonItem style:color={MD2Colors.red100}',
+      key: 'RadioButtonItem style:color={MD2Colors.red100}(1)',
       value: {
         label: 'First item',
         value: 'first',
@@ -396,11 +420,12 @@ const RadioButtonExample = () => {
       }
     },
     {
-      key: 'RadioButtonItem style:position = { "trailing" }',
+      key: ' RadioButtonItem hitSlop: { top: 50, bottom: 50, left: 50, right: 50 }',
       value: {
         label: 'First item',
         value: 'first',
-        position: 'trailing' as 'leading' | 'trailing'
+        rippleColor: MD2Colors.red100,
+        hitSlop: { top: 50, bottom: 50, left: 50, right: 50 },
       }
     },
   ]
@@ -420,7 +445,7 @@ const RadioButtonExample = () => {
                 <RadioButton {...item.value} />
               </TestCase>
             );
-          })},
+          })}
 
           <TestCase itShould={'RadioButtonGroupProps value: first'} key={'RadioButtonGroupProps value1'}>
             <RadioButton.Group onValueChange={newValue => setinitialValueFirst(newValue)} value={initialValueFirst}>
@@ -497,7 +522,7 @@ const RadioButtonExample = () => {
                 }
               </TestCase>
             );
-          })},
+          })}
         </TestSuite>
       </Tester>
     </ScrollView>
