@@ -15,6 +15,7 @@ import {
 } from '@ant-design/react-native';
 import {TestSuite, TestCase} from '@rnoh/testerino';
 import dayjs from 'dayjs';
+import { FeedbackIcons } from '@ant-design/react-native/lib/form/FormItem';
 
 const Col = Row.Item;
 
@@ -836,9 +837,15 @@ function FormFeedbackIconsTest() {
     console.log('Form values:', values);
     setstate(values.username);
   };
+
+  // 定义 FeedbackIcons 函数
+  const customFeedbackIcons: FeedbackIcons = ({ status, errors, warnings }) => {
+    return { [status]: <Image source={require('./assets/antdesign.png')} /> };
+  };
+
   return (
     <View style={{padding: 20}}>
-      <Form form={form} onFinish={onFinish}>
+      <Form form={form} onFinish={onFinish} feedbackIcons={customFeedbackIcons}>
         <Form.Item
           name="username"
           label="Username"
