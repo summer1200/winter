@@ -5,7 +5,7 @@ import { SmartManualTestCaseProps } from '@rnoh/testerino/src/react-native/Manua
 
 import Modal from 'react-native-modal';
 
-export function ModalDemo() {
+export  function ModalDemo() {
   const scrollViewRef = useRef<ScrollView>(null);
 
   const [isModalVisible, setModalVisible] = useState({
@@ -58,11 +58,15 @@ export function ModalDemo() {
 
   // 切换显示状态
   const toggleModal = (type: keyof typeof isModalVisible) => {
+    // 使用函数式更新确保获取最新状态
+    const currentValue = isModalVisible[type];
+    const newValue = !currentValue;
+    
     return new Promise((resolve, reject) => {
-      setModalVisible({ ...isModalVisible, [type]: !isModalVisible[type] });
+      setModalVisible(prevState => ({ ...prevState, [type]: newValue }));
       setTimeout(() => {
-        resolve(!isModalVisible[type])
-      }, 500)
+        resolve(newValue)
+      }, 300)
     })
   };
 
@@ -89,7 +93,10 @@ export function ModalDemo() {
                     title={'Default'}
                     onPress={() => { toggleModal('default').then(res => setState(res)) }}
                   />
-                  <Modal isVisible={isModalVisible.default}>
+                  <Modal 
+                    isVisible={isModalVisible.default}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent onPress={() => toggleModal('default')} />
                   </Modal>
                 </View>
@@ -111,7 +118,9 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.animationSlide}
                     animationIn="slideInUp"
-                    animationOut="slideOutDown">
+                    animationOut="slideOutDown"
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent onPress={() => toggleModal('animationSlide')} />
                   </Modal>
                 </View>
@@ -133,7 +142,9 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.animationSlide2}
                     animationIn="slideInLeft"
-                    animationOut="slideOutRight">
+                    animationOut="slideOutRight"
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent onPress={() => toggleModal('animationSlide2')} />
                   </Modal>
                 </View>
@@ -155,7 +166,9 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.animationTiming}
                     animationInTiming={300}
-                    animationOutTiming={300}>
+                    animationOutTiming={300}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent onPress={() => toggleModal('animationTiming')} />
                   </Modal>
                 </View>
@@ -176,7 +189,9 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.animationTiming2}
                     animationInTiming={900}
-                    animationOutTiming={900}>
+                    animationOutTiming={900}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent onPress={() => toggleModal('animationTiming2')} />
                   </Modal>
                 </View>
@@ -195,7 +210,11 @@ export function ModalDemo() {
                     title={'avoidKeyboard'}
                     onPress={() => { toggleModal('avoidKeyboard').then(res => setState(res)) }}
                   />
-                  <Modal isVisible={isModalVisible.avoidKeyboard} avoidKeyboard={false}>
+                  <Modal 
+                    isVisible={isModalVisible.avoidKeyboard} 
+                    avoidKeyboard={false}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent
                       input={true}
                       onPress={() => toggleModal('avoidKeyboard')}
@@ -216,7 +235,11 @@ export function ModalDemo() {
                     title={'avoidKeyboard'}
                     onPress={() => { toggleModal('avoidKeyboard2').then(res => setState(res)) }}
                   />
-                  <Modal isVisible={isModalVisible.avoidKeyboard2} avoidKeyboard={true}>
+                  <Modal 
+                    isVisible={isModalVisible.avoidKeyboard2} 
+                    avoidKeyboard={true}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent
                       input={true}
                       onPress={() => toggleModal('avoidKeyboard2')}
@@ -239,7 +262,10 @@ export function ModalDemo() {
                     onPress={() => { toggleModal('coverScreen').then(res => setState(res)) }}
                   />
                   <Modal
-                    isVisible={isModalVisible.coverScreen} coverScreen={false} >
+                    isVisible={isModalVisible.coverScreen} 
+                    coverScreen={false}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true} >
                     <DefaultModalContent
                       onPress={() => toggleModal('coverScreen')}
                     />
@@ -260,7 +286,10 @@ export function ModalDemo() {
                     onPress={() => { toggleModal('coverScreen2').then(res => setState(res)) }}
                   />
                   <Modal
-                    isVisible={isModalVisible.coverScreen2} coverScreen={true} >
+                    isVisible={isModalVisible.coverScreen2} 
+                    coverScreen={true}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true} >
                     <DefaultModalContent
                       onPress={() => toggleModal('coverScreen2')}
                     />
@@ -283,7 +312,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.hasBackdrop}
-                    hasBackdrop={false}>
+                    hasBackdrop={false}
+                    useNativeDriver={true}>
                     <DefaultModalContent
                       onPress={() => toggleModal('hasBackdrop')}
                     />
@@ -305,7 +335,9 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.hasBackdrop2}
-                    hasBackdrop={true}>
+                    hasBackdrop={true}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent
                       onPress={() => toggleModal('hasBackdrop2')}
                     />
@@ -329,7 +361,9 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.backdropCO}
                     backdropColor="green"
-                    backdropOpacity={0.8}>
+                    backdropOpacity={0.8}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent
                       onPress={() => toggleModal('backdropCO')}
                     />
@@ -352,7 +386,9 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.backdropCO2}
                     backdropColor="blue"
-                    backdropOpacity={0.3}>
+                    backdropOpacity={0.3}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent
                       onPress={() => toggleModal('backdropCO2')}
                     />
@@ -376,7 +412,9 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.backdropTransitionTiming}
                     backdropTransitionInTiming={300}
-                    backdropTransitionOutTiming={300}>
+                    backdropTransitionOutTiming={300}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent
                       onPress={() => toggleModal('backdropTransitionTiming')}
                     />
@@ -399,7 +437,9 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.backdropTransitionTiming2}
                     backdropTransitionInTiming={900}
-                    backdropTransitionOutTiming={900}>
+                    backdropTransitionOutTiming={900}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent
                       onPress={() => toggleModal('backdropTransitionTiming2')}
                     />
@@ -422,6 +462,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.customBackdrop}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     customBackdrop={
                       <SafeAreaView style={styles.customBackdrop}>
                         <Text style={styles.customBackdropText}>
@@ -452,7 +494,9 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.deviceWH}
                     deviceHeight={300}
-                    deviceWidth={200}>
+                    deviceWidth={200}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent
                       onPress={() => toggleModal('deviceWH')}
                     />
@@ -475,7 +519,9 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.deviceWH2}
                     deviceHeight={400}
-                    deviceWidth={300}>
+                    deviceWidth={300}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}>
                     <DefaultModalContent onPress={() => toggleModal('deviceWH2')} />
                   </Modal>
                 </View>
@@ -496,6 +542,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.onBackButtonPress}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onBackButtonPress={() => {
                       setState(true);
                       toggleModal('onBackButtonPress');
@@ -520,6 +568,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.onBackdropPress}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onBackdropPress={() => {
                       setState(true);
                       toggleModal('onBackdropPress');
@@ -544,6 +594,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.onModalWillHide}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onModalWillHide={() => setState(true)}>
                     <DefaultModalContent
                       onPress={() => toggleModal('onModalWillHide')}
@@ -566,6 +618,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.onModalHide}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onModalHide={() => setState(true)}>
                     <DefaultModalContent
                       onPress={() => toggleModal('onModalHide')}
@@ -588,6 +642,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.onModalWillShow}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onModalWillShow={() => setState(true)}>
                     <DefaultModalContent
                       onPress={() => toggleModal('onModalWillShow')}
@@ -610,6 +666,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.onModalShow}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onModalShow={() => setState(true)}>
                     <DefaultModalContent
                       onPress={() => toggleModal('onModalShow')}
@@ -633,6 +691,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.onSwipeStart}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeStart={() => { setState(true) }}
                     swipeDirection={['up', 'left', 'right', 'down']}>
                     <DefaultModalContent
@@ -658,6 +718,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.onSwipeMove}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeMove={() => { setState(true) }}
                     swipeDirection={['up', 'left', 'right', 'down']}>
                     <DefaultModalContent
@@ -683,6 +745,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.onSwipeComplete}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeComplete={() => {
                       setState(true)
                       toggleModal('onSwipeComplete');
@@ -711,6 +775,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.onSwipeCancel}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeCancel={() => setState(true)}
                     swipeDirection={['up', 'left', 'right', 'down']}>
                     <DefaultModalContent
@@ -736,6 +802,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.panResponderThreshold}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeComplete={() => toggleModal('panResponderThreshold').then(res => setState(res))}
                     panResponderThreshold={4}
                     swipeThreshold = {100}
@@ -763,6 +831,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.panResponderThreshold2}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeComplete={() => toggleModal('panResponderThreshold2').then(res => setState(res))}
                     panResponderThreshold={8}
                     swipeThreshold = {250}
@@ -791,6 +861,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.scrollOffsetMax}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeComplete={() => toggleModal('scrollOffsetMax')}
                     swipeDirection={['left', 'right']}
                     scrollTo={handleScrollTo}
@@ -840,6 +912,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.scrollOffsetMax2}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeComplete={() => toggleModal('scrollOffsetMax2')}
                     swipeDirection={['left', 'right']}
                     scrollTo={handleScrollTo}
@@ -888,6 +962,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.scrollTo}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeComplete={() => toggleModal('scrollTo')}
                     swipeDirection={['left', 'right']}
                     scrollTo={null}
@@ -939,6 +1015,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.scrollHorizontal}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeComplete={() => toggleModal('scrollHorizontal')}
                     swipeDirection={['up', 'down']}
                     scrollTo={handleScrollTo}
@@ -988,10 +1066,11 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.swipeThreshold}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeComplete={() =>
                       toggleModal('swipeThreshold').then(res => setState(res))
                     }
-                    useNativeDriverForBackdrop
                     swipeThreshold={100}
                     swipeDirection={['up', 'down', 'left', 'right']}>
                     <DefaultModalContent
@@ -1017,10 +1096,11 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.swipeThreshold2}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeComplete={() =>
                       toggleModal('swipeThreshold2').then(res => setState(res))
                     }
-                    useNativeDriverForBackdrop
                     swipeThreshold={300}
                     swipeDirection={['up', 'down', 'left', 'right']}>
                     <DefaultModalContent
@@ -1077,6 +1157,7 @@ export function ModalDemo() {
                   <Modal
                     isVisible={isModalVisible.useNativeDriver2}
                     useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onBackButtonPress={() => {
                       toggleModal('useNativeDriver2')
                     }}>
@@ -1130,6 +1211,7 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.useNativeDriverForBackdrop2}
+                    useNativeDriver={true}
                     onSwipeComplete={() =>
                       toggleModal('useNativeDriverForBackdrop2')
                     }
@@ -1159,6 +1241,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.hideModalContentWhileAnimating}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     hideModalContentWhileAnimating={false}>
                     <DefaultModalContent
                       onPress={() => toggleModal('hideModalContentWhileAnimating')}
@@ -1183,6 +1267,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.hideModalContentWhileAnimating2}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     hideModalContentWhileAnimating={true}>
                     <DefaultModalContent
                       onPress={() => toggleModal('hideModalContentWhileAnimating2')}
@@ -1208,6 +1294,8 @@ export function ModalDemo() {
                   />
                   <Modal
                     isVisible={isModalVisible.propagateSwipe}
+                    useNativeDriver={true}
+                    useNativeDriverForBackdrop={true}
                     onSwipeComplete={() => toggleModal('propagateSwipe')}
                     swipeDirection={['left', 'right',]}
                     scrollTo={handleScrollTo}

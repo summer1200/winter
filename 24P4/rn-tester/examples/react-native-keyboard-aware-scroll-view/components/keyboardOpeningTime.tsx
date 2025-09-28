@@ -10,7 +10,7 @@ export const keyboardOpeningTime: React.FC = (): JSX.Element => {
     const [enableAutomaticScroll, setEnableAutomaticScroll] = useState(true);
     const [extraHeight, setExtraHeight] = useState(100);
     const [extraScrollHeight, setExtraScrollHeight] = useState(60);
-    const [keyboardOpeningTime, setKeyboardOpeningTime] = useState(60);
+    const [keyboardOpeningTime, setKeyboardOpeningTime] = useState(10000);
     const [enableResetScrollToCoords, setEnableResetScrollToCoords] = useState(true);
     const inputRef = useRef<TextInput | null>(null);
     let scroll: JSX.Element | null = null;
