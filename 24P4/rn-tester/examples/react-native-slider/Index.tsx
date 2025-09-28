@@ -18,6 +18,7 @@ export default function SliderTest() {
   const [transitionValue1, setTransitionValue1] = useState(0);
   const [typeValue, setTpeValue] = useState(0);
   const [typeValue1, setTpeValue1] = useState(0);
+  const [value, setValue] = useState(0.3);
   return (
       <ScrollView>
         <View>
@@ -210,6 +211,18 @@ export default function SliderTest() {
               </TestCase>
               <TestCase itShould={'debugTouchArea(显示触摸区域): false'}>
                 <Slider value={0.2} debugTouchArea={false} />
+              </TestCase>
+
+              <TestCase itShould={`thumbImage 示例值： ${Math.round(value * 100)}%`}>
+                <Slider 
+                  value={0.2} 
+                  onValueChange={setValue}
+                  thumbImage={{ uri: 'https://legacy.reactjs.org/logo-og.png', width: 30, height: 30 }}
+                  thumbTintColor="transparent"
+                  minimumTrackTintColor="#007AFF"
+                  maximumTrackTintColor="#C7C7CC"
+                  thumbStyle={styles.thumbStyle}
+                />
               </TestCase>
 
               <TestCase
