@@ -237,7 +237,7 @@ export default () => {
         <FormListNameExample />
       </TestCase>
       <TestCase
-        itShould="Form.List rules={[{ required: true, message: 'This field is required' }]}"
+        itShould="Form.List rules={'至少需要添加一个项目'}"
         tags={['C_API']}>
         <FormListRluesExample />
       </TestCase>
@@ -1839,7 +1839,13 @@ function FormListRluesExample() {
   return (
     <View style={{padding: 20}}>
       <Form form={form} name="formListRlueExample" onFinish={onFinish}>
-        <Form.List name="itesssdams">
+        <Form.List name="itesssdams" rules={[{
+          validator: async (_, itesssdams) => {
+            if (!itesssdams || itesssdams.length === 0) {
+              Alert.alert('','至少需要添加一个项目！');
+            }
+          }
+        }]}>
           {(fields, {add, remove}) => (
             <View>
               {fields.map(({key, name}) => (
