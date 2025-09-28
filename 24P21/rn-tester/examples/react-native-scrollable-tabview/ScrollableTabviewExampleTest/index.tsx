@@ -27,6 +27,7 @@ import ScrollableTabviewExample24 from './ScrollableTabviewExample24';
 import ScrollableTabviewExample25 from './ScrollableTabviewExample25';
 import ScrollableTabviewExample26 from './ScrollableTabviewExample26';
 import ScrollableTabviewExample27 from './ScrollableTabviewExample27';
+import ScrollableTabviewExample28 from './ScrollableTabviewExample28';
 
 
 export const ScrollableTabviewExampleDemo = () => {
@@ -139,6 +140,10 @@ export const ScrollableTabviewExampleDemo = () => {
 
             <Page name="ScrollableTabviewExampleDemo27">
               <ScrollableTabviewExample27 />
+            </Page>
+
+            <Page name="ScrollableTabviewExampleDemo28">
+              <ScrollableTabviewExample28 />
             </Page>
 
           </NavigationContainer>
