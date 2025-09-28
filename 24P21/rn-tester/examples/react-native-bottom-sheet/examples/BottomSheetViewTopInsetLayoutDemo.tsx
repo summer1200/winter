@@ -41,7 +41,7 @@ const BottomSheetViewTopInsetLayoutDemo = () => {
       <View style={styles.container}>
        <Button title="topInset is 10" onPress={() => handleTopInset(10)} />
         <View style={{height:10}}></View>
-        <Button title="topInset is 20" onPress={() => handleTopInset(20)} />
+        <Button title="topInset is 80" onPress={() => handleTopInset(80)} />
         <View style={{height:10}}></View>
         <Button title="Open" onPress={() => handleSnapPress(1)} />
         <View style={{height:10}}></View>
