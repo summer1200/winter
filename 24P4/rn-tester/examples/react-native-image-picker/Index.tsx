@@ -41,8 +41,6 @@ export const ImagePickerTest = () => {
                                             launchImageLibrary({ mediaType: mediaType }, (data) => {
                                                 if (data.assets?.length) {
                                                     setUrlInfo(data.assets[0].uri)
-                                                } else if (data.didCancel) {
-                                                    setUrlInfo('您取消了选择');
                                                 }
                                             })
                                         }}>
@@ -88,6 +86,9 @@ export const ImagePickerTest = () => {
                                                 if (data.assets?.length) {
                                                     setUrlInfo(data.assets[0].uri)
                                                 }
+                                                if (data.didCancel != undefined) {
+                                                    setUrlInfo(url => (url ?? '') + ` didCancel: ${data.didCancel}`);
+                                                }
                                             })
                                         }}>
                                             <Text style={{ width: 160, height: '100%', fontWeight: 'bold', textAlign: 'center' }} onPress={() => {
@@ -130,8 +131,6 @@ export const ImagePickerTest = () => {
                                             launchImageLibrary({ mediaType: mediaType }, (data) => {
                                                 if (data.assets?.length) {
                                                     setUrlInfo(data.assets[0].uri)
-                                                } else if (data.didCancel) {
-                                                    setUrlInfo('您取消了选择');
                                                 }
                                             })
                                         }}>
@@ -176,6 +175,9 @@ export const ImagePickerTest = () => {
                                                 if (data.assets?.length) {
                                                     setUrlInfo(data.assets[0].uri)
                                                 }
+                                                if (data.didCancel != undefined) {
+                                                    setUrlInfo(url => (url ?? '') + ` didCancel: ${data.didCancel}`);
+                                                }
                                             })
                                         }}>
                                             <Text style={{ width: 160, height: '100%', fontWeight: 'bold', textAlign: 'center' }} onPress={() => {
@@ -218,8 +220,6 @@ export const ImagePickerTest = () => {
                                             launchImageLibrary({ mediaType: 'photo', includeBase64: isBase64 }, (data) => {
                                                 if (data.assets?.length) {
                                                     setUrlInfo(JSON.stringify(data.assets))
-                                                } else if (data.didCancel) {
-                                                    setUrlInfo('您取消了选择');
                                                 }
                                             })
                                         }}>
@@ -265,8 +265,6 @@ export const ImagePickerTest = () => {
                                                     if (data.assets.length = 2) {
                                                         setState(true)
                                                     }
-                                                } else if (data.didCancel) {
-                                                    setUrlInfo('您取消了选择');
                                                 }
                                             })
                                         }}>
@@ -310,10 +308,14 @@ export const ImagePickerTest = () => {
                                                 if (urlInfo) {
                                                     setState(true)
                                                 }
+
+
+
                                                 if (data.didCancel) {
                                                     setUrlInfo('您取消了选择');
                                                 }
                                                 
+
                                             })
                                         }}>
                                             <Text style={{ width: 160, height: '100%', fontWeight: 'bold', textAlign: 'center' }} onPress={() => {
