@@ -179,18 +179,15 @@ export default class ScrollableTabviewExample10 extends React.Component {
                             itShould="sectionListProps方法传入,展示对应的数据结构,仅只有数据展示,无其他功能">
                             <View style={{ width: '100%', height: 1100 }}>
                                 <ScrollableTabView
-                                    sectionListProps={{
-                                        sections: DATA,
-                                        keyExtractor: (item, index) => item + index,
-                                        renderItem: ({ item }) => (
-                                            <View style={styles2.item}>
-                                                <Text style={styles2.title}>{item}</Text>
+                                    title={()=>{
+                                        return(
+                                            <View>
+                                                <Text>这里是title</Text>
                                             </View>
-                                        ),
-                                        renderSectionHeader: ({ section: { title } }) => (
-                                            <Text style={styles2.header}>{title}</Text>
                                         )
                                     }}
+                                    stacks={this.state.stacks}
+                                    firstIndex={this.state.firstIndex}
                                 />
                             </View>
                         </TestCase>

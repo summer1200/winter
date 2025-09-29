@@ -309,6 +309,13 @@ export const ImagePickerTest = () => {
                                                     setState(true)
                                                 }
 
+
+
+                                                if (data.didCancel) {
+                                                    setUrlInfo('您取消了选择');
+                                                }
+                                                
+
                                             })
                                         }}>
                                             <Text style={{ width: 160, height: '100%', fontWeight: 'bold', textAlign: 'center' }} onPress={() => {
