@@ -46,6 +46,7 @@ import DispatchCommandExample from './example/DispatchCommandExample'
 import ReactionsCounterExample from './example/ReactionsCounterExample'
 import UseSharedValueExample from './example/UseSharedValueExample'
 import ItemLayoutAnimationExample from './example/ItemLayoutAnimationExample'
+import WithSpringClampExample from './example/WithSpringClampExample'
 
 function App() {
     return (
@@ -156,6 +157,9 @@ function App() {
                             </Page>
                             <Page name="ItemLayoutAnimationExample">
                                 <ItemLayoutAnimationExample />
+                            </Page>
+                            <Page name="WithSpringClampExample">
+                                <WithSpringClampExample />
                             </Page>
                             <View
                                 style={[
