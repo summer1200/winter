@@ -44,6 +44,8 @@ import PagerExample from './example/PagerExample'
 import ChessboardExample from './example/ChessboardExample'
 import DispatchCommandExample from './example/DispatchCommandExample'
 import ReactionsCounterExample from './example/ReactionsCounterExample'
+import UseSharedValueExample from './example/UseSharedValueExample'
+import ItemLayoutAnimationExample from './example/ItemLayoutAnimationExample'
 
 function App() {
     return (
@@ -148,6 +150,12 @@ function App() {
                             </Page>
                             <Page name="ReactionsCounterExample">
                                 <ReactionsCounterExample />
+                            </Page>
+                            <Page name="UseSharedValueExample">
+                                <UseSharedValueExample />
+                            </Page>
+                            <Page name="ItemLayoutAnimationExample">
+                                <ItemLayoutAnimationExample />
                             </Page>
                             <View
                                 style={[
