@@ -446,7 +446,7 @@ export default class ScrollableTabviewExample15 extends React.Component {
                   stacks={this.state.stacks}
                   tabsStyle={{ borderTopWidth: 0.5, borderTopColor: "#efefef" }}
                   tabWrapStyle={(item, index) => {
-                    if (index == 1) return { zIndex: 10 };
+                    if (index == 1) return { backgroundColor: "green", };
                   }}
                   useScrollStyle={{
                     paddingHorizontal: 50,

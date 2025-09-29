@@ -109,7 +109,8 @@ export default class ScrollableTabviewExample2 extends React.Component {
       useScroll: false,
       scroll: "0",
       scroll2Horizontal: "0",
-      errorText: ''
+      errorText: '',
+      text: '文本描述'
     };
   }
 
@@ -154,6 +155,14 @@ export default class ScrollableTabviewExample2 extends React.Component {
   render() {
     return (
       <Tester>
+        <TestSuite name="TesterScrollableTabviewExample2" >
+            <TestCase
+              tags={['C_API']}
+              itShould={this.state.text}>
+              <Text>{this.state.text}</Text>
+            </TestCase>
+        </TestSuite>
+
         <TestSuite name="TesterScrollableTabviewExample2">
           <TestCase
             tags={['C_API']}
@@ -174,6 +183,13 @@ export default class ScrollableTabviewExample2 extends React.Component {
                 syncToSticky={true}
                 onEndReachedThreshold={0.4}
                 onTabviewChanged={() => {
+                }}
+                onBeforeRefresh={ (next)=>{
+                    this.setState({
+                            text: '下拉刷新前置函数',
+                        })
+                    console.log('下拉刷新前置函数')
+                    next();
                 }}
                 fixedHeader={false}
                 fillScreen={true}

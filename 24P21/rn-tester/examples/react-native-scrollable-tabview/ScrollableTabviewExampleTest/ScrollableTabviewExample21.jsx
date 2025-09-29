@@ -104,11 +104,12 @@ export default class ScrollableTabviewExample21 extends React.Component {
         this.state = {
             rootTime: Date.now(),
             stacks: [],
-            firstIndex: 0,
+            firstIndex: 5,
             useScroll: false,
             scroll: "0",
             scroll2Horizontal: "0",
-            errorText: ''
+            errorText: '',
+            errorFlag: false
         };
     }
 
@@ -181,10 +182,16 @@ export default class ScrollableTabviewExample21 extends React.Component {
                             <Button
                                 title='errorToThrow 为 true'
                                 onPress={() => {
-                                    const errorToThrow = true;
-                                    this.handleButtonClick(errorToThrow)
+                                    this.setState({
+                                         errorFlag: true,
+                                    })
+                                    this.setState({
+                                         firstIndex: 6,
+                                    })
+
                                 }} />
                             <ScrollableTabView
+                                firstIndex={this.state.firstIndex}
                                 stacks={[
                                     {
                                         screen: () => {
@@ -192,7 +199,7 @@ export default class ScrollableTabviewExample21 extends React.Component {
                                         },
                                     },
                                 ]}
-                                errorToThrow={true}
+                                errorToThrow={this.state.errorFlag}
                             ></ScrollableTabView>
                         </View>
                     </TestCase>

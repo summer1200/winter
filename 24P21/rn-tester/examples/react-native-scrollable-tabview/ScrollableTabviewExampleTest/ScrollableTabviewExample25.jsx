@@ -511,8 +511,8 @@ export default class ScrollableTabviewExample25 extends React.Component {
                                 title={<Title></Title>}
                                 titleArgs={{
                                     interpolateOpacity: {
-                                        inputRange: [0, 1],
-                                        outputRange: [150, 0],
+                                        inputRange: [-300, -100, 0, 100, 101],
+                                        outputRange: [300, 0, 1, 0, 0],
                                         extrapolate: "clamp",
                                     },
                                     style: {},

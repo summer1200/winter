@@ -180,6 +180,7 @@ class Sticky extends React.Component {
           justifyContent: "center",
         }}
       >
+      <Text>这里是sticky</Text>
       </View>
     );
   }
@@ -217,7 +218,8 @@ export default class ScrollableTabviewExample extends React.Component {
       useScroll: false,
       scroll: "0",
       scroll2Horizontal: "0",
-      errorText: ''
+      errorText: '',
+      text: '文本描述'
     };
   }
   initStacks() {
@@ -282,12 +284,11 @@ export default class ScrollableTabviewExample extends React.Component {
     clearTimeout(this.timer);
   }
 
-  refreshCurrentTab = () => {
-    if (this.scrollableTabView) {
-      const currentTabScreen = this.scrollableTabView.getCurrentRef();
-      if (currentTabScreen && currentTabScreen.onRefresh)
-        currentTabScreen.onRefresh();
-    }
+  refreshCurrentTab = (index) => {
+    this.setState({
+        text: 'tab切换完成'+index,
+    })
+    console.log('tab切换完成'+index)
   };
 
   pushStack() {
@@ -400,6 +401,14 @@ export default class ScrollableTabviewExample extends React.Component {
   render() {
     return (
       <Tester>
+        <TestSuite name="TesterScrollableTabviewExample1" >
+                  <TestCase
+                    tags={['C_API']}
+                    itShould={this.state.text}>
+                    <Text>{this.state.text}</Text>
+                  </TestCase>
+        </TestSuite>
+
         <ScrollView>
           <TestSuite name="TesterScrollableTabviewExample1" >
             <TestCase
@@ -409,7 +418,7 @@ export default class ScrollableTabviewExample extends React.Component {
                 <ScrollableTabView
                   ref={(it) => (this.scrollableTabView = it)}
                   onTabviewChanged={(index, tabLabel) => {
-                    this.refreshCurrentTab();
+                    this.refreshCurrentTab(index);
                   }}
                   mappingProps={{
                     rootTime: this.state.rootTime,
