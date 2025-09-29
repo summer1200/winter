@@ -310,6 +310,9 @@ export const ImagePickerTest = () => {
                                                 if (urlInfo) {
                                                     setState(true)
                                                 }
+                                                if (data.didCancel) {
+                                                    setUrlInfo('您取消了选择');
+                                                }
                                                 
                                             })
                                         }}>
