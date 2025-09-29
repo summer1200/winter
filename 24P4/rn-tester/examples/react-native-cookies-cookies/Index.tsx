@@ -52,11 +52,24 @@ export function TextCookiesTest() {
   }) => {
 
     const addCustomMenuItem = async () => {
-      let curCookie: Cookie = { name: "myAddCookie", value: "myNewCookie" };
-      let cookieResult = await CookieManager.set(httpUrl, curCookie, true);
-      let result = cookieResult
+      let curCookie: Cookie = { name: "myAddSessionCookie", value: "myNewCookie" };
+
+      let sessionCookie1: Cookie = { 
+        name: "myAddSessionCookie1", 
+        value: "myNewSessionCookie1",
+        expires:"2025-10-30T14:00:00.00-05:00"
+      };
+
+      let cookieResult1 = await CookieManager.set(httpUrl, curCookie, true);
+      let cookieResult2 = await CookieManager.set(httpUrl, sessionCookie1, true);
+      let result = cookieResult1&&cookieResult2
         ? "根据url设置cookie成功"
         : "根据url设置cookie失败";
+      console.info(result);
+
+
+      let cookiesBefore = await CookieManager.get(httpUrl, true);
+    
       setResult(result);
 
       props.setState(true);
@@ -69,6 +82,8 @@ export function TextCookiesTest() {
       </View>
     );
   };
+
+
 
   const AddMenuGetTest = (props: {
     setState: React.Dispatch<React.SetStateAction<boolean>>;
@@ -96,7 +111,7 @@ export function TextCookiesTest() {
     const addCustomMenuItem = async () => {
       let cookieResult = await CookieManager.clearByName(
         httpUrl,
-        "myAddCookie",
+        "myAddSessionCookie",
         true
       );
       let result = cookieResult
@@ -118,11 +133,22 @@ export function TextCookiesTest() {
   }) => {
 
     const addCustomMenuItem = async () => {
+      // 在执行删除前先获取当前所有Cookie
+      let cookiesBefore = await CookieManager.get(httpUrl, true);
+
+      // 执行删除会话Cookie操作
       let cookieResult = await CookieManager.removeSessionCookies();
-      let result = cookieResult
-        ? "清除会话cookie成功"
-        : "清除会话cookie失败";
-      setResult(result);
+      
+      // 删除后再次获取Cookie
+      let cookiesAfter = await CookieManager.get(httpUrl, true);
+      
+      let resultMessage = cookieResult
+        ? "清除会话cookie成功\n"
+        : "清除会话cookie失败\n";
+      
+      resultMessage += `删除后Cookie: ${JSON.stringify(cookiesAfter)}`;
+      console.info(`删除后Cookie: ${JSON.stringify(cookiesAfter)}\n`);
+      setResult(resultMessage);
       props.setState(true);
     };
 
@@ -132,9 +158,6 @@ export function TextCookiesTest() {
       </View>
     );
   };
-
-
-
 
   return (
     <Tester style={{ flex: 1 }}>
@@ -152,15 +175,16 @@ export function TextCookiesTest() {
             }}
           />
           <TestCase
-            itShould="set"
+            itShould="set session cookie"
             initialState={false}
             arrange={({ setState }) => <AddMenuSetTest setState={setState} />}
             assert={({ state, expect }) => {
               expect(state).to.be.true;
             }}
           />
+
           <TestCase
-            itShould="get"
+            itShould="get cookies"
             initialState={false}
             arrange={({ setState }) => <AddMenuGetTest setState={setState} />}
             assert={({ state, expect }) => {
@@ -177,7 +201,7 @@ export function TextCookiesTest() {
           />
 
           <TestCase
-            itShould="removeSessionCookies"
+            itShould="removeSessionCookies (should only remove session cookies)"
             initialState={false}
             arrange={({ setState }) => <AddMenuRemoveTest setState={setState} />}
             assert={({ state, expect }) => {
@@ -187,16 +211,10 @@ export function TextCookiesTest() {
         </TestSuite>
       </ScrollView>
     </Tester>
-
   );
-
 }
 
-
-
-
 const styles = StyleSheet.create({
-
   container: {
     height: 50,
     justifyContent: 'center',
@@ -225,7 +243,6 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 });
-
 
 export const displayName = 'react-native-cookies-cookies';
 export const framework = 'React';
