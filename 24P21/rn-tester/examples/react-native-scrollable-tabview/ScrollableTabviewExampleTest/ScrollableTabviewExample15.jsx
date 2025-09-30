@@ -235,7 +235,8 @@ export default class ScrollableTabviewExample15 extends React.Component {
           useScroll: false,
           scroll: "0",
           scroll2Horizontal: "0",
-          errorText: ''
+          errorText: '',
+          object: {}
         };
       }
     
@@ -316,6 +317,10 @@ export default class ScrollableTabviewExample15 extends React.Component {
       refreshCurrentTab = () => {
         if (this.scrollableTabView) {
           const currentTabScreen = this.scrollableTabView.getCurrentRef();
+          console.log(currentTabScreen);
+          this.setState({
+                    object: currentTabScreen,
+           });
           if (currentTabScreen && currentTabScreen.onRefresh)
             currentTabScreen.onRefresh();
         }
@@ -430,6 +435,14 @@ export default class ScrollableTabviewExample15 extends React.Component {
     render() {
         return (
             <Tester>
+            <TestSuite name="TesterScrollableTabviewExample15" >
+                <TestCase
+                  tags={['C_API']}
+                  itShould="对象变化" >
+                  {this.state.object.props ? JSON.stringify(this.state.object.props) : ''}
+                </TestCase>
+            </TestSuite>
+
            <TestSuite name="TesterScrollableTabviewExample15" >
             <TestCase
               tags={['C_API']}
