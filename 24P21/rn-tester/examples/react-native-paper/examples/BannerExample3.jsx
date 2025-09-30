@@ -31,6 +31,10 @@ const ForwardedBanner = forwardRef((props, ref) => {
                 primary: "rgb(220, 184, 255)"
               }}}
             actions={[{ label: '关闭', onPress: () => {setVisible(false);props.hideB(false)} }]}
+            //style属性
+            style={{
+                backgroundcolor: '#d13434',
+            }}
         >
             {props.children}
         </Banner>
