@@ -41,7 +41,11 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Basic',
     module: require('../examples/react-native-sound-player/App').default,
   },
-  
+  {
+    key: 'photo-manipulator',
+    category: 'Tools',
+    module: require('../examples/photo-manipulator/App').default,
+  },
 ];
 
 const APIs: Array<RNTesterModuleInfo> = [
