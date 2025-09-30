@@ -21,6 +21,7 @@
     "react-native-harmony": "file:rnoh_package/react-native-harmony/rnoh-react-native-harmony-0.72.58.tgz",
     "react-native-qrcode-svg": "6.2.0",
     "@react-native-ohos/react-native-wechat-lib": "3.0.6-rc.5",
+	"@react-native-ohos/react-native-photo-manipulator": "1.9.3-rc.1",
     "@react-native-oh-tpl/react-native-image-picker": "^7.0.3-0.1.6",
     "@react-native-oh-tpl/react-native-video": "^5.2.1-0.2.33",
     "@react-native-oh-tpl/react-native-gesture-handler": "^2.14.1-2.14.15",

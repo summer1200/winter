@@ -45,6 +45,11 @@ const Components: Array<RNTesterModuleInfo> = [
     key: 'pull-to-refrsh',
     category: 'UI',
     module: require('../examples/pull-to-refresh/home').default,
+  },
+  {
+    key: 'photo-manipulator',
+    category: 'Tools',
+    module: require('../examples/photo-manipulator/App').default,
   }
 ];
 

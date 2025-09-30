@@ -52,6 +52,8 @@ class Screen1 extends React.Component {
 class Screen2 extends React.Component {
   constructor(props) {
     super(props);
+    console.log(props)
+    this.topropsTextValue = props.topropsTextValue
     this.state = {
       notMore: false,
       list: Array.from({ length: 10 }, (val, i) => {
@@ -111,6 +113,7 @@ class Screen2 extends React.Component {
           props所带属性:{" "}
           {JSON.stringify(Object.keys(this.props).join("|"), null, 2)}
         </Text>
+        <Text>传递过来的topropsTextValue: {this.topropsTextValue}</Text>
         <Text>topropsTextValue: {this.props.topropsTextValue}</Text>
         <Text>时间戳: {this.props.rootTime}</Text>
         {this.state.notMore && (

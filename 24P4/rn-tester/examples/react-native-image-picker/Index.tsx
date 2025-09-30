@@ -87,6 +87,9 @@ export const ImagePickerTest = () => {
                                             launchCamera({ mediaType: mediaType, cameraType: 'back' }, (data) => {
                                                 if (data.assets?.length) {
                                                     setUrlInfo(data.assets[0].uri)
+                                                } 
+                                                if (data.didCancel != undefined) {
+                                                    setUrlInfo(url => (url ?? '') + ` didCancel: ${data.didCancel}`);
                                                 }
                                             })
                                         }}>
@@ -175,6 +178,9 @@ export const ImagePickerTest = () => {
                                             launchCamera({ mediaType: 'photo', cameraType: cameraType }, (data) => {
                                                 if (data.assets?.length) {
                                                     setUrlInfo(data.assets[0].uri)
+                                                }
+                                                if (data.didCancel != undefined) {
+                                                    setUrlInfo(url => (url ?? '') + ` didCancel: ${data.didCancel}`);
                                                 }
                                             })
                                         }}>
