@@ -15,6 +15,7 @@
 #include "ViewPagerPackage.h"
 #include "SVGPackage.h"
 #include "RNSoundPlayerPackage.h"
+#include "PullToRefreshPackage.h"
 
 using namespace rnoh;
 
@@ -36,6 +37,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 	std::make_shared<LottieAnimationViewPackage>(ctx),
 	std::make_shared<ViewPagerPackage>(ctx),
 	std::make_shared<SVGPackage>(ctx),
-	std::make_shared<RNSoundPlayerPackage>(ctx)
+	std::make_shared<RNSoundPlayerPackage>(ctx),
+	std::make_shared<PullToRefreshPackage>(ctx)
   };
 } 

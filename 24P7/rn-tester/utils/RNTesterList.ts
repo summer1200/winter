@@ -41,7 +41,11 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Basic',
     module: require('../examples/react-native-sound-player/App').default,
   },
-  
+  {
+    key: 'pull-to-refrsh',
+    category: 'UI',
+    module: require('../examples/pull-to-refresh/home').default,
+  }
 ];
 
 const APIs: Array<RNTesterModuleInfo> = [
