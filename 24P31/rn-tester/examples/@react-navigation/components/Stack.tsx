@@ -951,17 +951,13 @@ export const StackExamples = () => {
                     <TestCase itShould='页面名称，现改成中文' tags={['C_API']}>
                       <View style={styles.container}>
                         <NavigationContainer>
-                          <Stack.Navigator>
-                            <Stack.Screen name="Home" component={HomeScreen} options={{
-                              title: '主页'
-                            }} />
-                            <Stack.Screen name="Notifications" component={NotificationsScreen} options={{
-                              title: '通知'
-                            }} />
-                            <Stack.Screen name="Settings" component={SettingsScreen} options={{
-                              title: '设置'
-                            }} />
-                          </Stack.Navigator >
+                          <Stack.Navigator screenOptions={({ route }) => ({
+                            title: route.name === 'Home' ? '主页': route.name === 'Notifications'? '通知':'设置',
+                            })}>
+                            <Stack.Screen name="Home" component={HomeScreen}  />
+                            <Stack.Screen name="Notifications" component={NotificationsScreen}/>
+                            <Stack.Screen name="Settings" component={SettingsScreen} />
+                          </Stack.Navigator>
                         </NavigationContainer>
                       </View>
                     </TestCase>
