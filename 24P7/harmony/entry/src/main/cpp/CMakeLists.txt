@@ -29,6 +29,8 @@ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-pager-view/src
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-svg/src/main/cpp" ./svg)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-sound-player/src/main/cpp" ./sound-player)
 add_subdirectory("${OH_MODULES}/@react-native-ohos/pull_to_refresh/src/main/cpp" ./pull_to_refresh)
+add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-photo-manipulator/src/main/cpp" ./photo-manipulator)
+
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -58,4 +60,5 @@ target_link_libraries(rnoh_app PUBLIC rnoh_pager_view)
 target_link_libraries(rnoh_app PUBLIC rnoh_svg)
 target_link_libraries(rnoh_app PUBLIC rnoh_sound_player)
 target_link_libraries(rnoh_app PUBLIC rnoh_pull_to_refresh)
+target_link_libraries(rnoh_app PUBLIC rnoh_photo_manipulator)
 # RNOH_END: link_packages

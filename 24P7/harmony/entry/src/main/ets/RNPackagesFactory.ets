@@ -12,6 +12,7 @@ import { WebViewPackage } from '@react-native-oh-tpl/react-native-webview/ts';
 import {LottieAnimationViewPackage} from '@react-native-oh-tpl/lottie-react-native/ts';
 import { RNSoundPlayerPackage } from '@react-native-oh-tpl/react-native-sound-player/ts';
 import { ViewPagerPackage } from '@react-native-oh-tpl/react-native-pager-view/ts';
+import { RNPhotoManipulatorPackage } from '@react-native-ohos/react-native-photo-manipulator/ts';
 
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -29,6 +30,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 	  new LottieAnimationViewPackage(ctx),
 	  new RNSoundPlayerPackage(ctx),
 	  new ViewPagerPackage(ctx),
+	  new RNPhotoManipulatorPackage(ctx),
 	  
   ];
 }
