@@ -233,6 +233,8 @@ export const AutoHeightWebViewwDemo = () => {
                 <View style={{ flex: 1 }}>
                   <AutoHeightWebView source={{ html: html }} onSizeUpdated={(size) => {
                     setSize(size.height)
+                    console.log('size.height：',size.height)
+                    console.log('size.width：',size.width)
                   }} />
                   <Button title={"start"} onPress={() => {
                     if (size) {
