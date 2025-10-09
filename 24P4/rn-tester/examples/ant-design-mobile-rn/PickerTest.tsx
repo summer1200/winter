@@ -90,7 +90,7 @@ export default () => {
       <TestCase itShould="render a Picker onVisibleChange()" tags={['C_API']} initialState={false}
         arrange={({ setState }: any) =>
           <List>
-            <Picker data={datas} value={value3} onVisibleChange={() => { setState(true); }}>
+            <Picker data={datas} value={value3} onVisibleChange={(visible) => { !visible && setState(true); }}>
               <List.Item arrow="horizontal">{'省市选择'}</List.Item>
             </Picker>
           </List>
