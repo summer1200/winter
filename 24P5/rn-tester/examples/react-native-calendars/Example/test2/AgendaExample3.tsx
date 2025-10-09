@@ -1,31 +1,43 @@
-import React, { useState ,useMemo} from 'react';
-import { View, Text, Button, StyleSheet, ScrollView } from 'react-native';
-import { Calendar, CalendarList, Agenda, CalendarProvider, AgendaList,ExpandableCalendar } from 'react-native-calendars';
-import { Tester, TestCase, TestSuite } from '@rnoh/testerino';
+import React, { useState, useCallback } from 'react';
+import { Alert, StyleSheet, Text, View, TouchableOpacity, ScrollView } from 'react-native';
+import { Agenda, DateData, AgendaEntry, AgendaSchedule } from 'react-native-calendars';
 import testIDs from '../testIDs';
+import { TestCase, Tester, TestSuite } from '@rnoh/testerino';
 
 export function AgendaExample3() {
-    const [daySelected, setDaySelected] = useState('');
-    const [onDaySelected, setOnDaySelected] = useState('');
-    const INITIAL_DATE_ONE = '2022-07-07';
-    const INITIAL_DATE_TWO = '2022-07-08';
-    const [selectedDate, setSelectedDate] = useState(INITIAL_DATE_ONE);
-    const marked = useMemo(() => {
-        return {
-            [selectedDate]: {
-                selected: true,
-                disableTouchEvent: true,
-                selectedColor: '#5E60CE',
-                selectedTextColor: 'white'
-            }
-        };
-    }, [selectedDate]);
+    // 渲染每个日程项
+    const renderItem = useCallback((reservation: AgendaEntry, isFirst: boolean) => {
+        const fontSize = isFirst ? 16 : 14;
+        const color = isFirst ? 'black' : '#43515c';
 
-    return <ScrollView style={styles.container}>
+        return (
+            <TouchableOpacity
+                testID={testIDs.agenda.ITEM}
+                style={[styles.item, { height: reservation.height }]}
+                key={reservation.day}
+            >
+                <Text style={{ fontSize, color }}>{reservation.name}</Text>
+            </TouchableOpacity>
+        );
+    }, []);
 
+    // 渲染空白日期
+    const renderEmptyDate = useCallback(() => {
+        return (
+            <View style={styles.emptyDate}>
+                <Text>This is empty date!</Text>
+            </View>
+        );
+    }, []);
 
-<Tester>
-            <TestSuite name='onDateChange'>
+    // 判断行是否变化（用于性能优化）
+    const rowHasChanged = useCallback((r1: AgendaEntry, r2: AgendaEntry) => {
+        return r1.name !== r2.name;
+    }, []);
+
+    return <View style={styles.container}>
+        <Tester>
+            <TestSuite name='onDayChange'>
                 <TestCase itShould="test Calendar onDateChanged function"
                     assert={({ expect, state }) => {
                         expect(state).to.be.true;
@@ -33,21 +45,29 @@ export function AgendaExample3() {
                     initialState={false}
                     tags={['C_API']}
                     arrange={({ setState }) => {
-                        return <CalendarProvider
-                            date={INITIAL_DATE_TWO}
-                            onDateChanged={(date: string, source: string) => {
-                                setSelectedDate(date)
-                                setState(true)
-                            }}
-                        >
-                            <ExpandableCalendar markedDates={marked} />
-                        </CalendarProvider>
+                        return <View style={{ height: 190 }}>
+                            <Agenda
+                                testID={testIDs.agenda.CONTAINER}
+                                items={{
+                                    '2012-05-22': [{ name: 'item 1' }],
+                                    '2012-05-23': [{ name: 'item 2' }],
+                                    '2012-05-24': [{ name: 'item 3' }],
+                                    '2012-05-25': [{ name: 'item 4' }]
+                                }}
+                                selected={'2012-05-22'}
+                                renderItem={renderItem}
+                                renderEmptyDate={renderEmptyDate}
+                                rowHasChanged={rowHasChanged}
+                                showClosingKnob={true}
+                                onDayChange={() => {
+                                    setState(true)
+                                }}
+                            />
+                        </View>
                     }}
                 >
                 </TestCase>
             </TestSuite>
-        </Tester>
-        <Tester>
             <TestSuite name='onCalendarToggled'>
                 <TestCase
                     itShould="test Agenda onCalendarToggled function"
@@ -57,41 +77,58 @@ export function AgendaExample3() {
                     initialState={false}
                     tags={['C_API']}
                     arrange={({ setState }) => {
-
-                        return <Agenda
-                            onCalendarToggled={calendarOpened => {
-                                console.log(calendarOpened);
-                                setState(true)
-
-                            }}
-                            renderEmptyData={()=>(
-                                <View style={{display:"flex",alignItems:'center',padding:'10'}}>
-                                    <Text>无日程</Text>
-                                </View>
-                            )}
-                        />
+                        return <View style={{ height: 200 }}>
+                            <Agenda
+                                testID={testIDs.agenda.CONTAINER}
+                                items={{
+                                    '2012-05-22': [{ name: 'item 1' }],
+                                    '2012-08-23': [{ name: 'item 2' }],
+                                    '2012-09-24': [{ name: 'item 3' }],
+                                    '2012-11-25': [{ name: 'item 4' }]
+                                }}
+                                selected={'2012-05-23'}
+                                renderItem={renderItem}
+                                renderEmptyDate={renderEmptyDate}
+                                rowHasChanged={rowHasChanged}
+                                showClosingKnob={true}
+                                onCalendarToggled={() => {
+                                    setState(true)
+                                }}
+                            />
+                        </View>
                     }}
                 >
                 </TestCase>
             </TestSuite>
         </Tester>
-
-    </ScrollView >
+    </View >
 }
 
+// 样式保持不变
 const styles = StyleSheet.create({
     container: {
         width: '100%',
-        height: '100%',
+        height: 1800,
     },
     item: {
-        width: '100%',
-        marginBottom: 20,
-        borderColor: 'blue',
-        borderWidth: 1,
+        backgroundColor: 'white',
+        flex: 1,
+        borderRadius: 5,
+        padding: 10,
+        marginRight: 10,
+        marginTop: 17,
     },
-    itemText: {
-        color: 'blue',
-        fontSize: 12,
-    }
-})
+    emptyDate: {
+        height: 15,
+        flex: 1,
+        paddingTop: 30,
+    },
+    customDay: {
+        margin: 10,
+        fontSize: 24,
+        color: 'green',
+    },
+    dayItem: {
+        marginLeft: 34,
+    },
+});
