@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, Text, Button, PixelRatio } from "react-native";
-import {TestCase, Tester} from "@react-native-oh-tpl/testerino"
+import {TestCase, Tester} from "@rnoh/testerino"
 import { getStatusBarHeight } from 'react-native-status-bar-height';
 
 const App = (props) => {
