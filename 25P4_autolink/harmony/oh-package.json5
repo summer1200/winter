@@ -13,6 +13,7 @@
     "@rnoh/react-native-openharmony": "file:./react_native_openharmony/react-native-openharmony-0.72.90.har",
   },
   dependencies: {
+    "@react-native-ohos/react-native-fs": "file:..\\node_modules\\@react-native-ohos\\react-native-fs\\harmony\\fs.har",
     "@react-native-ohos/react-native-localize": "file:..\\node_modules\\@react-native-ohos\\react-native-localize\\harmony\\rn_localize.har",
     "@react-native-ohos/react-native-orientation-locker": "file:..\\node_modules\\@react-native-ohos\\react-native-orientation-locker\\harmony\\orientation_locker.har",
     "@react-native-ohos/react-native-webview": "file:..\\node_modules\\@react-native-ohos\\react-native-webview\\harmony\\rn_webview.har",

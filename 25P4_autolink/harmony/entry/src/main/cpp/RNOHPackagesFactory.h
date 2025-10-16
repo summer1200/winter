@@ -5,12 +5,14 @@
 // clang-format off
 #pragma once
 #include "RNOH/Package.h"
+#include "FsPackage.h"
 #include "LocalizePackage.h"
 #include "OrientationLockerPackage.h"
 #include "WebViewPackage.h"
 
 std::vector<rnoh::Package::Shared> createRNOHPackages(const rnoh::Package::Context &ctx) {
   return {
+    std::make_shared<rnoh::FsPackage>(ctx),
     std::make_shared<rnoh::LocalizePackage>(ctx),
     std::make_shared<rnoh::OrientationLockerPackage>(ctx),
     std::make_shared<rnoh::WebViewPackage>(ctx),

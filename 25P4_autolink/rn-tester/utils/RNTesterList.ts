@@ -31,6 +31,11 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Basic',
     module: require('../examples/react-native-webview/tests/WebViewTest'),
   },
+  {
+    key: 'react-native-fs',
+    category: 'Basic',
+    module: require('../examples/react-native-fs/Index'),
+  },
 ];
 
 const APIs: Array<RNTesterModuleInfo> = [

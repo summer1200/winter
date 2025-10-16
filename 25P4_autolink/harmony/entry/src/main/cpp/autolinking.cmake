@@ -4,11 +4,13 @@ cmake_minimum_required(VERSION 3.5)
 
 # @api
 function(autolink_libraries target)
+    add_subdirectory("${OH_MODULES_DIR}/@react-native-ohos/react-native-fs/src/main/cpp" ./rnoh_fs)
     add_subdirectory("${OH_MODULES_DIR}/@react-native-ohos/react-native-localize/src/main/cpp" ./rnoh_localize)
     add_subdirectory("${OH_MODULES_DIR}/@react-native-ohos/react-native-orientation-locker/src/main/cpp" ./rnoh_orientation_locker)
     add_subdirectory("${OH_MODULES_DIR}/@react-native-ohos/react-native-webview/src/main/cpp" ./rnoh_webview)
 
     set(AUTOLINKED_LIBRARIES
+        rnoh_fs
         rnoh_localize
         rnoh_orientation_locker
         rnoh_webview
