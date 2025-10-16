@@ -41,6 +41,11 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Basic',
     module: require('../examples/react-native-picker-picker/App'),
   },
+  {
+    key: 'BarcodeMaskExample',
+    category: 'UI',
+    module: require('../examples/react-native-barcode-mask/BarcodeMaskDemo'),
+  }
 ];
 
 const APIs: Array<RNTesterModuleInfo> = [
