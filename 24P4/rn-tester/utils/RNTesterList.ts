@@ -372,7 +372,7 @@ const Components: Array<RNTesterModuleInfo> = [
   {
     key: 'react-native-status-bar-height',
     category: 'UI',
-    module: require('../examples/react-native-status-bar-height/index'),
+    module: require('../examples/react-native-status-bar-height/Index'),
   },
   {
     key: 'react-navigation-tabs',
