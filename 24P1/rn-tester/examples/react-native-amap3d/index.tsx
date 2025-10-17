@@ -8,6 +8,8 @@ import AMapDemo3 from './AMapDemoType3';
 import AMapDemo4 from './AMapDemoType4';
 import AMapDemo5 from './AMapDemoType5';
 import AMapDemo6 from './AMapDemoType6';
+import AMapDemo7 from './AMapDemoType7';
+import AMapDemo8 from './AMapDemoType8';
 import {
   SafeAreaProvider,
   SafeAreaView,
@@ -35,7 +37,12 @@ class Entrance extends React.Component {
     onPress6 = () => {
         this.props.navigation.navigate('AMapDemo6');
     }
-
+    onPress7 = () => {
+        this.props.navigation.navigate('AMapDemo7');
+    }
+    onPress8 = () => {
+        this.props.navigation.navigate('AMapDemo8');
+    }
 
     render() {
         return (
@@ -58,6 +65,12 @@ class Entrance extends React.Component {
                 <View style={{height:50,marginTop:12}}>
                     <Button title="Amap3dDemo6"  onPress={this.onPress6}></Button>
                 </View>
+                <View style={{height:50,marginTop:12}}>
+                    <Button title="Amap3dDemo7"  onPress={this.onPress7}></Button>
+                </View>
+                <View style={{height:50,marginTop:12}}>
+                    <Button title="Amap3dDemo8"  onPress={this.onPress8}></Button>
+                </View>
             </View>
         );
     }
@@ -77,6 +90,8 @@ class AMapApp extends React.Component {
                           <Stack.Screen name="AMapDemo4" component={AMapDemo4} />
                           <Stack.Screen name="AMapDemo5" component={AMapDemo5} />
                           <Stack.Screen name="AMapDemo6" component={AMapDemo6} />
+                          <Stack.Screen name="AMapDemo7" component={AMapDemo7} />
+                          <Stack.Screen name="AMapDemo8" component={AMapDemo8} />
                         </Stack.Navigator>
                     </NavigationContainer>
                 </SafeAreaView>
@@ -85,23 +100,23 @@ class AMapApp extends React.Component {
     }
 }
 
-//export default AMapApp;
+export default AMapApp;
 
-export default {
-    displayName: 'react-native-amap3d',
-    framework: 'React',
-    category: 'UI',
-    title: 'react-native-amap3d',
-    documentationURL: 'react-native-amap3d',
-    description: 'React Native Element Dropdown',
-    examples: [
-      {
-        title: 'react-native-picker-select',
-        render: function (): any {
-          return <AMapApp />;
-        },
-      },
-    ],
-  };
+// export default {
+//     displayName: 'react-native-amap3d',
+//     framework: 'React',
+//     category: 'UI',
+//     title: 'react-native-amap3d',
+//     documentationURL: 'react-native-amap3d',
+//     description: 'React Native Element Dropdown',
+//     examples: [
+//       {
+//         title: 'react-native-picker-select',
+//         render: function (): any {
+//           return <AMapApp />;
+//         },
+//       },
+//     ],
+//   };
 
 
