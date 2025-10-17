@@ -5,6 +5,7 @@ import {SafeAreaFrameContextTest} from './SafeAreaFrameContextTest'
 import {SafeAreaInsetContextTest} from './SafeAreaInsetContextTest';
 import {SafeAreaViewTest} from './SafeAreaViewTest';
 import {WithSafeAreaInsetsTest} from './WithSafeAreaInsetsTest';
+import {SafeAreaProviderTest} from './SafeAreaProviderTest';
 
 interface IDemoItem {
   name: string;
@@ -19,6 +20,7 @@ const demos: IDemoItem[] = [
   { Component: SafeAreaFrameContextTest, name: 'SafeAreaFrameContext', key: 'SafeAreaFrameContextTest' },
   { Component: SafeAreaInsetContextTest, name: 'SafeAreaInsetContext', key: 'SafeAreaInsetContextTest' },
   { Component: SafeAreaViewTest, name: 'SafeAreaView', key: 'SafeAreaViewTest' },
+  { Component: SafeAreaProviderTest, name: 'SafeAreaProvider', key: 'SafeAreaProviderTest' },
   { Component: WithSafeAreaInsetsTest, name: 'WithSafeAreaInsets', key: 'WithSafeAreaInsetsTest' }
 ];
 

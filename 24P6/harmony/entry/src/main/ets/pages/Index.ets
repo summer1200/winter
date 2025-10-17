@@ -14,11 +14,14 @@ import font from '@ohos.font';
 import { createRNPackages } from '../RNPackagesFactory';
 import { RNCPicker, PICKER_TYPE } from "@react-native-oh-tpl/picker"
 import { RNCSearchBar } from "@react-native-oh-tpl/react-native-search-bar"
+import { VisionCameraView } from "@react-native-oh-tpl/react-native-vision-camera";
+
 
 const arkTsComponentNames: Array<string> = [
   "SampleView",
   "GeneratedSampleView",
   "PropsDisplayer",
+  VisionCameraView.NAME,
   PICKER_TYPE,
   RNCSearchBar.NAME
 ];
@@ -27,6 +30,12 @@ const arkTsComponentNames: Array<string> = [
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
   // There seems to be a problem with the placement of ArkTS components in mixed mode. Nested Stack temporarily avoided.
   Stack() {
+    if (ctx.componentName === VisionCameraView.NAME) {
+        VisionCameraView({
+            ctx: ctx.rnComponentContext,
+            tag: ctx.tag,
+            })
+         }
     if (ctx.componentName === RNCSearchBar.NAME) {
       RNCSearchBar({
        ctx: ctx.rnComponentContext,

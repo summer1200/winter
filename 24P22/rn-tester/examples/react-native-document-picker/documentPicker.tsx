@@ -124,7 +124,7 @@ function DocumentPickerDemo(): JSX.Element {
         { label: 'documentDirectory', selected: false },
         { label: 'cachesDirectory', selected: false },
     ]);
-
+    const [inProgress, setInProgress] = useState('');
     const copyTo = dirUi.find(d => d.selected)?.label;
 
     const pickOpt: DocumentPickerOptions<'harmony'> = {
@@ -341,16 +341,20 @@ function DocumentPickerDemo(): JSX.Element {
                         initialState={false}
                         arrange={({ setState }) => {
                             return (
-                                <TouchableOpacity
-                                    onPress={async () => {
-                                        const err = {
-                                            code: 'ASYNC_OP_IN_PROGRESS'
-                                        };
-                                        setState(isInProgress(err));
-                                    }}
-                                    style={styles.btn}>
-                                    <Text style={styles.btnText}> isInProgress </Text>
-                                </TouchableOpacity>
+                            <View>
+                              <TouchableOpacity
+                                onPress={async () => {
+                                  const err = {
+                                    code: 'ASYNC_OP_IN_PROGRESS',
+                                  };
+                                  setInProgress(JSON.stringify(isInProgress(err)))
+                                  setState(isInProgress(err));
+                                }}
+                                style={styles.btn}>
+                                <Text style={styles.btnText}> isInProgress </Text>
+                              </TouchableOpacity>
+                              <Text> {inProgress} </Text>
+                            </View>
                             );
                         }}
                         assert={async ({ expect, state }) => {

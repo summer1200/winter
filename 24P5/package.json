@@ -16,7 +16,7 @@
     "@freakycoder/react-native-bounceable": "^1.0.3",
     "@gorhom/portal": "^1.0.14",
     "@react-native-oh-tpl/audio-toolkit": "^2.0.3-0.0.5",
-    "@react-native-oh-tpl/react-native-alipay": "^5.0.2-0.0.1",
+    "@react-native-oh-tpl/react-native-alipay": "5.0.2-0.0.2-rc.1",
     "@react-native-oh-tpl/react-native-config": "^1.5.3-0.0.3",
     "@react-native-oh-tpl/react-native-custom-keyboard": "^1.0.3-0.0.2",
     "@react-native-oh-tpl/react-native-doc-viewer": "^2.7.8-0.0.2",
