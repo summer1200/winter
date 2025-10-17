@@ -12,11 +12,8 @@ function App({ }): JSX.Element {
   const [backColor, setBackColor] = React.useState("red");
   const [mode, setMode] = React.useState('margin');
   const [top, setTop] = React.useState(true);
-  const [right, setRight] = React.useState(true);
   const [bottom, setBottom] = React.useState(true);
-  const [left, setLeft] = React.useState(true);
   const [layout, setLayout] = React.useState('null');
-  const [height, setHeight] = React.useState(500);
   const [insets, setInsets] = React.useState<EdgeInsets>();
   const [frame, setFrame] = React.useState<Rect>();
   const [statusBarStyle, setStatusBarStyle] = React.useState<StatusBarStyle>(
@@ -33,17 +30,9 @@ function App({ }): JSX.Element {
     if (top) {
       arr.push('top');
     }
-
-    if (right) {
-      arr.push('right');
-    }
     if (bottom) {
       arr.push('bottom');
     }
-    if (left) {
-      arr.push('left');
-    }
-
     edges = arr
   }
 
@@ -73,17 +62,8 @@ function App({ }): JSX.Element {
           setLayout(JSON.stringify(e.nativeEvent.layout))
         }}>
 
-        {/* <StatusBar
-        barStyle={statusBarStyle}
-        translucent={translucent}
-      /> */}
-
         <View>
-          <Text style={{ height: 36 }}>{edges}</Text>
-          <Text style={{ height: 36 }}>{layout}</Text>
-          <Text style={{ height: 36 }}>top:{insets?.top},right:{insets?.right},bottom:{insets?.bottom},left:{insets?.left}</Text>
-          <Text style={{ height: 36 }}>x:{frame?.x},y:{frame?.y},width:{frame?.width},height:{frame?.height}</Text>
-
+          <Text style={{ height: 36, marginBottom: 40 }}>{JSON.stringify(initialWindowMetrics)}</Text>
           <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 20 }}>
             <View style={styles.button}
               onTouchEnd={() =>
@@ -91,26 +71,7 @@ function App({ }): JSX.Element {
               }>
               <Text style={styles.buttonText}>mode:{mode}</Text>
             </View>
-
-            <View style={[styles.button, styles.margin20]}
-              onTouchEnd={() =>
-                setBackColor(backColor == 'red' ? 'green' : 'red')
-              }>
-              <Text style={styles.buttonText}>background:{backColor}</Text>
-            </View>
           </View>
-
-          <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 20 }}>
-
-            <View style={[styles.button]}
-              onTouchEnd={() =>
-                setHeight(height + 100)
-              }>
-              <Text style={styles.buttonText}>height:{height}</Text>
-            </View>
-          </View>
-
-
           <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 20, }}>
 
             <View style={[styles.button80, { backgroundColor: top ? 'orange' : 'white' }]}
@@ -122,15 +83,6 @@ function App({ }): JSX.Element {
               <Text style={styles.buttonText}>top</Text>
             </View>
 
-            <View style={[styles.button80, { marginLeft: 10, backgroundColor: right ? 'orange' : 'white' }]}
-              onTouchEnd={() => {
-                setRight(!right)
-                setEdges()
-              }
-              }>
-              <Text style={styles.buttonText}>right</Text>
-            </View>
-
             <View style={[styles.button80, { marginLeft: 10, backgroundColor: bottom ? 'orange' : 'white' }]}
               onTouchEnd={() => {
                 setBottom(!bottom)
@@ -139,16 +91,6 @@ function App({ }): JSX.Element {
               }>
               <Text style={styles.buttonText}>bottom</Text>
             </View>
-
-            <View style={[styles.button80, { marginLeft: 10, backgroundColor: left ? 'orange' : 'white' }]}
-              onTouchEnd={() => {
-                setLeft(!left)
-                setEdges()
-              }
-              }>
-              <Text style={styles.buttonText}>left</Text>
-            </View>
-
           </View>
         </View>
       </SafeAreaView>
