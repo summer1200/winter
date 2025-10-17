@@ -23,7 +23,6 @@ export const AutoHeightWebViewwDemo = () => {
         <style>
             body {
               width:3000px;
-              height:210px;
               padding-right:170px;
               padding-left:170px;
               font-size: 60px;
@@ -132,8 +131,10 @@ export const AutoHeightWebViewwDemo = () => {
             arrange={({ setState }) => {
               const [isShow, setIsshow] = useState(true)
               return (
-                <View style={{ height: 120}}>
-                  {isShow && <AutoHeightWebView  source={{ html: horizontalHtml }} showsHorizontalScrollIndicator={showsHorizontalScrollIndicator} />}
+               <View style={{ marginVertical: 10 }}>
+                  {isShow && <AutoHeightWebView  source={{ html: horizontalHtml }} showsHorizontalScrollIndicator={showsHorizontalScrollIndicator} style={{ 
+      height: 150, 
+    }}/>}
                   <Button title={"start"} onPress={() => {
                     setShowsHorizontalScrollIndicator(true)
                     setState(true)
@@ -219,6 +220,8 @@ export const AutoHeightWebViewwDemo = () => {
                 <View style={{ flex: 1 }}>
                   <AutoHeightWebView source={{ html: html }} onSizeUpdated={(size) => {
                     setSize(size.height)
+                    console.log('size.height：',size.height)
+                    console.log('size.width：',size.width)
                   }} />
                   <Button title={"start"} onPress={() => {
                     if (size) {

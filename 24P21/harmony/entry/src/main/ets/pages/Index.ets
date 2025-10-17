@@ -11,6 +11,7 @@ import {
   RNOHCoreContext
 } from '@rnoh/react-native-openharmony';
 import font from '@ohos.font';
+import fileIo from '@ohos.file.fs';
 import { SpinKitView } from "@react-native-oh-tpl/react-native-spinkit";
 import { createRNPackages } from '../RNPackagesFactory';
 import { RTNCameraKitView } from "@react-native-oh-tpl/react-native-camera-kit";
@@ -35,6 +36,7 @@ import { RNDateTimePicker, DATETIME_PICKER_VIEW_TYPE } from "@react-native-oh-tp
 import { HighlighterView } from "@react-native-oh-tpl/react-native-ui-lib";
 import { VisionCameraView } from "@react-native-oh-tpl/react-native-vision-camera";
 import { NativeScan } from "@react-native-oh-tpl/react-native-qr-decode-image-camera";
+
 
 const permissions: Array<Permissions> = [
   'ohos.permission.ACCESS_BLUETOOTH',
@@ -260,6 +262,25 @@ struct Index {
   @StorageLink('RNOHCoreContext') private rnohCoreContext: RNOHCoreContext | undefined = undefined
   @State shouldShow: boolean = false
   private logger!: RNOHLogger
+  filesDir: string = getContext().filesDir + '/';
+  cacheDir: string = getContext().cacheDir + '/';
+  tempDir: string = getContext().tempDir + '/';
+
+  writeFile(path: string, value: ArrayBuffer): void {
+    // 写入相关文件
+    try {
+      // 通过文件路径（沙箱） 打开文件：注意，如果是第一次创建文件，需要授予权限 fileIo.OpenMode.CREATE
+      let file = fileIo.openSync(path, fileIo.OpenMode.CREATE | fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.READ_ONLY);
+      fileIo.truncateSync(path);
+      fileIo.writeSync(file.fd, value);
+      fileIo.fsyncSync(file.fd);
+      fileIo.close(file.fd);
+      console.info("wxx success" + path)
+
+    } catch (e) {
+      console.info("error-----------------------" + path)
+    }
+  }
 
   async aboutToAppear() {
     this.logger = this.rnohCoreContext!.logger.clone("Index")
@@ -284,6 +305,31 @@ struct Index {
       // 申请权限
       reqPermissionsFromUser(permissions, context);
     }
+
+    getContext().resourceManager.getRawFileContent('files.pdf', (error, value) => {
+      // 这里读取到文件内容可以进行下一步操作
+      if (error == null) {
+        let arrayBuffer = value.buffer.slice(value.byteOffset, value.byteLength + value.byteOffset);
+        this.writeFile(this.filesDir + 'files.pdf', arrayBuffer);
+      }
+    });
+    getContext().resourceManager.getRawFileContent('cache.pdf', (error, value) => {
+      // 这里读取到文件内容可以进行下一步操作
+      if (error == null) {
+        let arrayBuffer = value.buffer.slice(value.byteOffset, value.byteLength + value.byteOffset);
+        this.writeFile(this.cacheDir + 'cache.pdf', arrayBuffer);
+      }
+    });
+
+    getContext().resourceManager.getRawFileContent('temp.pdf', (error, value) => {
+      // 这里读取到文件内容可以进行下一步操作
+      if (error == null) {
+        let arrayBuffer = value.buffer.slice(value.byteOffset, value.byteLength + value.byteOffset);
+        this.writeFile(this.tempDir + 'temp.pdf', arrayBuffer);
+      }
+    });
+
+
   }
 
   onBackPress(): boolean | undefined {

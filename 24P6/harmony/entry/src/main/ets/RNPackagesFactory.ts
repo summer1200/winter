@@ -5,6 +5,7 @@ import {RNBuglyPackage} from '@react-native-oh-tpl/rn-bugly/ts';
 import {RNFileSelectorPackage}  from '@react-native-oh-tpl/react-native-file-selector/ts';
 import {SafeAreaViewPackage} from '@react-native-oh-tpl/react-native-safe-area-context/ts';
 import { RNCPickerPackage } from '@react-native-oh-tpl/picker/ts';
+import { VisionCameraModulePackage } from "@react-native-oh-tpl/react-native-vision-camera/ts";
 
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -15,5 +16,6 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
     new RNFileSelectorPackage(ctx),
     new SafeAreaViewPackage(ctx),
     new RNCPickerPackage(ctx),
+    new VisionCameraModulePackage(ctx)
   ];
 }

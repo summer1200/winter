@@ -41,6 +41,7 @@ import BottomSheetVirtualizedListDemo from './examples/BottomSheetVirtualizedLis
 import BottomSheetBackdropDemo from './examples/BottomSheetBackdropDemo'
 import BottomSheetFooterDemo from './examples/BottomSheetFooterDemo'
 import BottomSheetInputDemo from './examples/BottomSheetInputDemo'
+import BottomSheetModalContainerComponentDemo from './examples/BottomSheetModalContainerComponentDemo'
 
 const App = () => {
   // renders
@@ -141,6 +142,9 @@ const App = () => {
 
           <Page name="EXAMPLE: BottomSheetModalDemo">
             <BottomSheetModalDemo/>
+          </Page>
+           <Page name="EXAMPLE: BottomSheetModalContainerComponentDemo">
+            <BottomSheetModalContainerComponentDemo/>
           </Page>
           {/* <Page name="EXAMPLE: BottomSheetScrollViewDemo">
             <BottomSheetScrollViewDemo/>
