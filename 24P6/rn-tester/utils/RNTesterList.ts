@@ -45,6 +45,11 @@ const Components: Array<RNTesterModuleInfo> = [
     key: 'BarcodeMaskExample',
     category: 'UI',
     module: require('../examples/react-native-barcode-mask/BarcodeMaskDemo'),
+  },
+  {
+    key: 'react-native-text-shadow',
+    category: 'UI',
+    module: require('../examples/react-native-text-shadow/App'),
   }
 ];
 
