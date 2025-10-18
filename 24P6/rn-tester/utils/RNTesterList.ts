@@ -50,6 +50,11 @@ const Components: Array<RNTesterModuleInfo> = [
     key: 'react-native-text-shadow',
     category: 'UI',
     module: require('../examples/react-native-text-shadow/App'),
+  },
+  {
+    key: 'react-native-swiper-flatlist',
+    category: 'Navigation',
+    module: require('../examples/react-native-swiper-flatlist/MainApp').default,
   }
 ];
 

@@ -6,16 +6,18 @@ import {RNFileSelectorPackage}  from '@react-native-oh-tpl/react-native-file-sel
 import {SafeAreaViewPackage} from '@react-native-oh-tpl/react-native-safe-area-context/ts';
 import { RNCPickerPackage } from '@react-native-oh-tpl/picker/ts';
 import { VisionCameraModulePackage } from "@react-native-oh-tpl/react-native-vision-camera/ts";
+import { GestureHandlerPackage } from '@react-native-oh-tpl/react-native-gesture-handler/ts';
 
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SslPinningPackage(ctx),
-	  new RNRealmPackage(ctx),
-	  new RNBuglyPackage(ctx),
+	new RNRealmPackage(ctx),
+	new RNBuglyPackage(ctx),
     new RNFileSelectorPackage(ctx),
     new SafeAreaViewPackage(ctx),
     new RNCPickerPackage(ctx),
-    new VisionCameraModulePackage(ctx)
+    new VisionCameraModulePackage(ctx),
+	new GestureHandlerPackage(ctx),
   ];
 }
