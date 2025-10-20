@@ -102,7 +102,7 @@ function AMapDemo6() {
         />
 
         <Marker
-          icon={{uri: 'https://i.postimg.cc/bwLp5kkp/address.jpg'}}
+          icon={{uri: 'https://i.postimg.cc/bwLp5kkp/address.jpg', height: 100}}
           draggable={true}
           position={{ latitude: 40.846901, longitude: 116.597972 }}
           onPress={() => Alert.alert('onPress')}
@@ -114,7 +114,7 @@ function AMapDemo6() {
         />
 
         <Marker
-          icon={{uri: 'https://i.postimg.cc/DZcwMwnp/location.webp'}}
+          icon={{uri: 'https://i.postimg.cc/DZcwMwnp/location.webp', width: 80}}
           draggable={true}
           position={{ latitude: 40.846901, longitude: 117.597972 }}
           onPress={() => Alert.alert('onPress')}
@@ -126,7 +126,7 @@ function AMapDemo6() {
         />
 
         <Marker
-          icon={{uri: 'https://i.postimg.cc/wjD9QnTy/1.gif'}}
+          icon={{uri: 'https://i.postimg.cc/wjD9QnTy/1.gif', width: 100, height: 100}}
           draggable={true}
           position={{ latitude: 39.806901, longitude: 117.397972 }}
           onPress={() => Alert.alert('onPress')}
