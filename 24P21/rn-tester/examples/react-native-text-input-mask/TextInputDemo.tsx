@@ -12,7 +12,7 @@ import { Tester, TestSuite, TestCase } from '@rnoh/testerino';
 interface OtherControlProps {
   showExtractedValue?: boolean;
   explain?: React.JSX.Element;
-}
+} 
 
 const BasicTextInputMaskDemo: React.FC<
   TextInputMaskProps & OtherControlProps
