@@ -55,6 +55,11 @@ const Components: Array<RNTesterModuleInfo> = [
     key: 'react-native-swiper-flatlist',
     category: 'Navigation',
     module: require('../examples/react-native-swiper-flatlist/MainApp').default,
+  },
+  {
+	key: 'react-native-appearance',
+    category: 'UI',
+    module: require('../examples/react-native-appearance/AppearanceExample'),
   }
 ];
 
