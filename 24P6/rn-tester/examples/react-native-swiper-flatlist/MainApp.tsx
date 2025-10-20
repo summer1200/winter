@@ -6,7 +6,9 @@ import App1 from './App';
 import App2 from './App2';
 import App3 from './App3';
 import App4 from './App4';
-type ScreenType = 'main' | 'app1' | 'app2' | 'app3' | 'app4';
+import App5 from './App5';
+import App6 from './App6';
+type ScreenType = 'main' | 'app1' | 'app2' | 'app3' | 'app4' | 'app5'| 'app6';
 
 function MainApp() {
   const [currentScreen, setCurrentScreen] = useState<ScreenType>('main');
@@ -21,6 +23,10 @@ function MainApp() {
         return <App3 />;
       case 'app4':
         return <App4 />;
+      case 'app5':
+        return <App5 />;
+      case 'app6':
+        return <App6 />;
       default:
         return (
           <View style={styles.menuContainer}>
@@ -55,6 +61,18 @@ function MainApp() {
               onPress={() => setCurrentScreen('app4')}
             >
               <Text style={styles.buttonText}>SwiperFlatlistWithHandler垂直方向属性</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.button}
+              onPress={() => setCurrentScreen('app5')}
+            >
+              <Text style={styles.buttonText}>RN 可见性配置</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.button}
+              onPress={() => setCurrentScreen('app6')}
+            >
+              <Text style={styles.buttonText}>手势库支持</Text>
             </TouchableOpacity>
           </View>
         );
@@ -128,19 +146,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default {
-  displayName: 'react-native-swiper-flatlist-test',
-  framework: 'React',
-  category: 'UI',
-  title: 'react-native-swiper-flatlist',
-  documentationURL: 'https://github.com/gusgard/react-native-swiper-flatlist',
-  description: 'react-native-swiper-flatlist',
-  examples: [
-    {
-      title: 'React Native swiper-flatlist',
-      render: function (): any {
-        return <MainApp />;
-      },
-    },
-  ]
-}
+export default MainApp;

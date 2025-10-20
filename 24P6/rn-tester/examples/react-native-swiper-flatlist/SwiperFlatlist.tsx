@@ -39,7 +39,7 @@ export default () => {
     const prevIndex = scrollRef.current?.getPrevIndex();
     Alert.alert(`the previous index is ${prevIndex}`);
   };
-  const [currentIndex, setCurrentIndex] = React.useState(0);
+  
   const [currentIndex2, setCurrentIndex2] = React.useState(0);
   const [currentIndex3, setCurrentIndex3] = React.useState(0);
   const [currentIndex4, setCurrentIndex4] = React.useState(0);
@@ -62,6 +62,13 @@ export default () => {
 
   // 处理可视项变化
   const handleViewableItemsChanged = React.useCallback(({ viewableItems }) => {
+    if (viewableItems.length > 0) {
+      console.log('可视项:', viewableItems[0].index);
+      showToastMessage(`可视项:${viewableItems[0].index}`)
+    }
+  }, []);
+
+  const handleViewableItemsChanged2 = React.useCallback(({ viewableItems }) => {
     if (viewableItems.length > 0) {
       console.log('可视项:', viewableItems[0].index);
       showToastMessage(`可视项:${viewableItems[0].index}`)
@@ -295,7 +302,7 @@ export default () => {
                 autoplay={true}
                 autoplayDelay={1}
                 showPagination={true}
-                autoplayLoop= {true}
+                autoplayLoop={true}
                 autoplayLoopKeepAnimation={false}
                 getItemLayout={(data, index) => ({
                   length: styles.swiperContainer.width,  // 每个项目的固定宽度
@@ -314,7 +321,7 @@ export default () => {
                 autoplayLoopKeepAnimation={true}
                 autoplayDelay={4}
                 showPagination
-                autoplayLoop= {true}
+                autoplayLoop={true}
                 autoplayInvertDirection={false}
                 getItemLayout={(data, index) => ({
                   length: styles.swiperContainer.width,  // 每个项目的固定宽度
@@ -423,86 +430,7 @@ export default () => {
               )}
             </View>
           </TestCase>
-          <TestCase itShould="自定义可视项配置 (viewabilityConfig minimumViewTime: 500,viewAreaCoveragePercentThreshold: 80)">
-            <View style={styles.swiperContainer}>
-              <SwiperFlatList
-                data={swiperData}
-                renderItem={renderSwiperItem}
-                showPagination
-                viewabilityConfig={{
-                  // 项目需要覆盖至少 80% 的视窗区域
-                  minimumViewTime: 500,
-                  waitForInteraction: true,
-                  viewAreaCoveragePercentThreshold: 80,
-                }}
-                onViewableItemsChanged={handleViewableItemsChanged}
-                getItemLayout={(data, index) => ({
-                  length: styles.swiperContainer.width,  // 每个项目的固定宽度
-                  offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
-                  index: index,
-                })}
-              />
-              {showToast && (
-                <View
-                  style={{
-                    position: 'absolute',
-                    bottom: 20,
-                    left: 20,
-                    right: 20,
-                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                    paddingHorizontal: 16,
-                    paddingVertical: 12,
-                    borderRadius: 8,
-                    zIndex: 1000,
-                  }}
-                >
-                  <Text style={{ color: 'white', textAlign: 'center', fontSize: 14 }}>
-                    {toastMessage}
-                  </Text>
-                </View>
-              )}
-            </View>
-          </TestCase>
-          <TestCase itShould="自定义可视项配置 (viewabilityConfig minimumViewTime: 3000,viewAreaCoveragePercentThreshold: 50)">
-            <View style={styles.swiperContainer}>
-              <SwiperFlatList
-                data={swiperData}
-                renderItem={renderSwiperItem}
-                showPagination
-                viewabilityConfig={{
-                  // 项目需要覆盖至少 50% 的视窗区域
-                  minimumViewTime: 3000,
-                  waitForInteraction: true,
-                  viewAreaCoveragePercentThreshold: 50,
-                }}
-                onViewableItemsChanged={handleViewableItemsChanged}
-                getItemLayout={(data, index) => ({
-                  length: styles.swiperContainer.width,  // 每个项目的固定宽度
-                  offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
-                  index: index,
-                })}
-              />
-              {showToast && (
-                <View
-                  style={{
-                    position: 'absolute',
-                    bottom: 20,
-                    left: 20,
-                    right: 20,
-                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                    paddingHorizontal: 16,
-                    paddingVertical: 12,
-                    borderRadius: 8,
-                    zIndex: 1000,
-                  }}
-                >
-                  <Text style={{ color: 'white', textAlign: 'center', fontSize: 14 }}>
-                    {toastMessage}
-                  </Text>
-                </View>
-              )}
-            </View>
-          </TestCase>
+          
           {/* 分页器测试 */}
           <TestCase itShould="自定义分页器样式 paginationActiveColor + paginationDefaultColor">
             <View style={styles.swiperContainer}>
@@ -535,8 +463,8 @@ export default () => {
               />
               <Pagination
                 size={(swiperData.slice(0, 3)).length}
-                scrollToIndex={({ index }) => { 
-                  showToastMessage(`scrollToIndex : ${index}`) 
+                scrollToIndex={({ index }) => {
+                  showToastMessage(`scrollToIndex : ${index}`)
                   scrollRef4.current?.scrollToIndex({ index })
                 }}
                 paginationIndex={currentIndex4} // 当前激活的索引
@@ -545,25 +473,25 @@ export default () => {
                 e2eID="swiper-flatlist-test"
               />
             </View>
-             {showToast && (
-                <View
-                  style={{
-                    position: 'absolute',
-                    bottom: 20,
-                    left: 20,
-                    right: 20,
-                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                    paddingHorizontal: 16,
-                    paddingVertical: 12,
-                    borderRadius: 8,
-                    zIndex: 1000,
-                  }}
-                >
-                  <Text style={{ color: 'white', textAlign: 'center', fontSize: 14 }}>
-                    {toastMessage}
-                  </Text>
-                </View>
-              )}
+            {showToast && (
+              <View
+                style={{
+                  position: 'absolute',
+                  bottom: 20,
+                  left: 20,
+                  right: 20,
+                  backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                  paddingHorizontal: 16,
+                  paddingVertical: 12,
+                  borderRadius: 8,
+                  zIndex: 1000,
+                }}
+              >
+                <Text style={{ color: 'white', textAlign: 'center', fontSize: 14 }}>
+                  {toastMessage}
+                </Text>
+              </View>
+            )}
           </TestCase>
           <TestCase itShould="自定义分页器 Pagination + size = 3 + e2eID:swiper-flatlist-test + paginationIndex = 1">
             <View style={styles.swiperContainer}>
@@ -581,7 +509,7 @@ export default () => {
               />
               <Pagination
                 size={(swiperData.slice(0, 3)).length}
-                scrollToIndex={({ index }) => {  scrollRef2.current?.scrollToIndex({ index })}}
+                scrollToIndex={({ index }) => { scrollRef2.current?.scrollToIndex({ index }) }}
                 paginationIndex={1} // 当前激活的索引
                 paginationActiveColor="blue"
                 paginationDefaultColor="gray"

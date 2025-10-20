@@ -2,6 +2,7 @@ import * as React from 'react';
 import { StyleSheet, View, Dimensions, Text } from 'react-native';
 import { Tester, TestSuite, TestCase } from '@rnoh/testerino';
 import { SwiperFlatListWithGestureHandler } from 'react-native-swiper-flatlist/WithGestureHandler';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 const { width, height } = Dimensions.get('window');
 export default () => {
     const swiperData = [
@@ -18,43 +19,45 @@ export default () => {
     );
 
     return (
-        <Tester>
-            <TestSuite name="SwiperFlatList测试">
-                <TestCase itShould="基础水平轮播 SwiperFlatListWithGestureHandler vertical= {false} ">
-                    <View style={styles.testContainer}>
-                        <SwiperFlatListWithGestureHandler
-                            data={swiperData}
-                            renderItem={renderSwiperItem}
-                            vertical={false}
-                            showPagination={true}
-                            autoplay
-                            //当没有该属性时 会拿取当前整个屏幕的宽与高 影响滑动阈值判断
-                            getItemLayout={(data, index) => ({
-                                length: styles.testContainer.height,  // 每个项目的固定高度
-                                offset: styles.testContainer.height * index,  // 累计偏移量 = 高度 × 索引
-                                index: index,
-                            })}
-                        />
-                    </View>
-                </TestCase>
-                <TestCase itShould="基础垂直轮播 SwiperFlatListWithGestureHandler vertical={true}">
-                    <View style={styles.testContainer}>
-                        <SwiperFlatListWithGestureHandler
-                            data={swiperData}
-                            renderItem={renderSwiperItem}
-                            vertical={true}
-                            showPagination={true}
-                            autoplay
-                            getItemLayout={(data, index) => ({
-                                length: styles.testContainer.height,
-                                offset: styles.testContainer.height * index,
-                                index: index,
-                            })}
-                        />
-                    </View>
-                </TestCase>
-            </TestSuite>
-        </Tester>
+        <GestureHandlerRootView style={{ flex: 1 }}>
+            <Tester>
+                <TestSuite name="SwiperFlatList测试">
+                    <TestCase itShould="基础水平轮播 SwiperFlatListWithGestureHandler vertical= {false} ">
+                        <View style={styles.testContainer}>
+                            <SwiperFlatListWithGestureHandler
+                                data={swiperData}
+                                renderItem={renderSwiperItem}
+                                vertical={false}
+                                showPagination={true}
+                                autoplay
+                                //当没有该属性时 会拿取当前整个屏幕的宽与高 影响滑动阈值判断
+                                getItemLayout={(data, index) => ({
+                                    length: styles.testContainer.height,  // 每个项目的固定高度
+                                    offset: styles.testContainer.height * index,  // 累计偏移量 = 高度 × 索引
+                                    index: index,
+                                })}
+                            />
+                        </View>
+                    </TestCase>
+                    <TestCase itShould="基础垂直轮播 SwiperFlatListWithGestureHandler vertical={true}">
+                        <View style={styles.testContainer}>
+                            <SwiperFlatListWithGestureHandler
+                                data={swiperData}
+                                renderItem={renderSwiperItem}
+                                vertical={true}
+                                showPagination={true}
+                                autoplay
+                                getItemLayout={(data, index) => ({
+                                    length: styles.testContainer.height,
+                                    offset: styles.testContainer.height * index,
+                                    index: index,
+                                })}
+                            />
+                        </View>
+                    </TestCase>
+                </TestSuite>
+            </Tester>
+        </GestureHandlerRootView>
     );
 };
 
