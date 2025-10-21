@@ -12,7 +12,7 @@ import { Tester, TestSuite, TestCase } from '@rnoh/testerino';
 interface OtherControlProps {
   showExtractedValue?: boolean;
   explain?: React.JSX.Element;
-} 
+}
 
 const BasicTextInputMaskDemo: React.FC<
   TextInputMaskProps & OtherControlProps
@@ -335,12 +335,14 @@ const TextInputDemo = () => {
 
               <TestCase itShould="strategy EXTRACTED_VALUE_CAPACITY mask [00]-[0] affineFormats  [00]-[000] / [00]-[00000]">
                 <BasicTextInputMaskDemo
-                affineFormats={["[00]-[000]","[00]-[00000]"]}
+                affineFormats={["[00]-[000_]","[00]-[00000]"]}
                   showExtractedValue={true}
-                  mask={'[00]-[0]'}
+                  mask={'[00]-[00000]'}
                   affinityCalculationStrategy='EXTRACTED_VALUE_CAPACITY'
+                  maxLength={8}
                 ></BasicTextInputMaskDemo>
               </TestCase>
+
 
               {/* <TestCase itShould="strategy EXTRACTED_VALUE_CAPACITY">
                 <BasicTextInputMaskDemo
@@ -418,7 +420,7 @@ const styles = StyleSheet.create({
   },
 });
 
-export default TextInputDemo;
+export default  TextInputDemo;
 
 // 使用 export 导出
 export const displayName = "TextInputExample";
