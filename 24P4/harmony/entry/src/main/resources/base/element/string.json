@@ -39,6 +39,42 @@
     {
       "name": "in_location",
       "value": "定位权限"
+    },
+    {
+      "name": "read_calendar",
+      "value": "允许应用读日历。"
+    },
+    {
+      "name": "write_calendar",
+      "value": "允许应用写日历。"
+    },
+    {
+      "name": "activity_motion",
+      "value": "允许应用访问运动。"
+    },
+    {
+      "name": "read_health_data",
+      "value": "允许应用读取心率数据。"
+    },
+    {
+      "name": "distributed_datasync",
+      "value": "允许应用访问数据库。"
+    },
+    {
+      "name": "read_media",
+      "value": "允许应用访问文件。"
+    },
+    {
+      "name": "media_location",
+      "value": "允许应用读取图片和视频。"
+    },
+    {
+      "name": "microphone_reason",
+      "value": "使用麦克风"
+    },
+    {
+      "name": "ACCESS_BLUETOOTH",
+      "value": "access bluetooth"
     }
   ]
 }

@@ -19,8 +19,7 @@ export const PermissionTest = () => {
         "ohos.permission.DISTRIBUTED_DATASYNC",
         "ohos.permission.READ_MEDIA",
         "ohos.permission.MEDIA_LOCATION",
-        "ohos.permission.ACCESS_BLUETOOTH",
-        'ohos.permission.READ_IMAGEVIDEO'
+        "ohos.permission.ACCESS_BLUETOOTH"
     ];
 
     const [camer, setCamer] = useState("还未获取")
