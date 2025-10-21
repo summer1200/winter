@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    height: 60,
+    height: 120,
     backgroundColor: '#3c3c3c',
     left: 0,
     right: 0,
