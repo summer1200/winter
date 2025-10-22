@@ -369,6 +369,11 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'basic',
     module: require('../examples/react-native-drax/test/tester/index'),
   },
+  {
+    key: 'react-native-status-bar-height',
+    category: 'UI',
+    module: require('../examples/react-native-status-bar-height/Index'),
+  },
   // {
   //   key: 'react-native-maps',
   //   category: 'basic',
