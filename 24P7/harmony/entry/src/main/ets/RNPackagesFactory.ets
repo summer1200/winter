@@ -13,6 +13,7 @@ import {LottieAnimationViewPackage} from '@react-native-oh-tpl/lottie-react-nati
 import { RNSoundPlayerPackage } from '@react-native-oh-tpl/react-native-sound-player/ts';
 import { ViewPagerPackage } from '@react-native-oh-tpl/react-native-pager-view/ts';
 import { RNPhotoManipulatorPackage } from '@react-native-ohos/react-native-photo-manipulator/ts';
+import { SmartAssetsPackage } from "@react-native-oh-tpl/react-native-smartassets"
 
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -31,6 +32,6 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 	  new RNSoundPlayerPackage(ctx),
 	  new ViewPagerPackage(ctx),
 	  new RNPhotoManipulatorPackage(ctx),
-	  
+	  new SmartAssetsPackage(ctx),
   ];
 }

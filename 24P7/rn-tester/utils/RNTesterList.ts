@@ -7,6 +7,11 @@ const Components: Array<RNTesterModuleInfo> = [
     module: require('../examples/Button/ButtonExample'),
   },
   {
+    key: 'SmartAssetsImage',
+    category: 'UI',
+    module: require('../examples/react-native-smartassets/SmartAssetsImage'),
+  },
+  {
     key: 'ReactNativeButton',
     category: 'Basic',
     module: require('../examples/react-native-button/index'),

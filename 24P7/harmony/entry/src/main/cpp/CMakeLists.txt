@@ -30,6 +30,7 @@ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-svg/src/main/c
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-sound-player/src/main/cpp" ./sound-player)
 add_subdirectory("${OH_MODULES}/@react-native-ohos/pull_to_refresh/src/main/cpp" ./pull_to_refresh)
 add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-photo-manipulator/src/main/cpp" ./photo-manipulator)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-smartassets/src/main/cpp" ./smartassets)
 
 # RNOH_END: manual_package_linking_1
 
@@ -61,4 +62,5 @@ target_link_libraries(rnoh_app PUBLIC rnoh_svg)
 target_link_libraries(rnoh_app PUBLIC rnoh_sound_player)
 target_link_libraries(rnoh_app PUBLIC rnoh_pull_to_refresh)
 target_link_libraries(rnoh_app PUBLIC rnoh_photo_manipulator)
+target_link_libraries(rnoh_app PUBLIC smartassets)
 # RNOH_END: link_packages
