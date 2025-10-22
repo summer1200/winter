@@ -100,23 +100,23 @@ class AMapApp extends React.Component {
     }
 }
 
-export default AMapApp;
+// export default AMapApp;
 
-// export default {
-//     displayName: 'react-native-amap3d',
-//     framework: 'React',
-//     category: 'UI',
-//     title: 'react-native-amap3d',
-//     documentationURL: 'react-native-amap3d',
-//     description: 'React Native Element Dropdown',
-//     examples: [
-//       {
-//         title: 'react-native-picker-select',
-//         render: function (): any {
-//           return <AMapApp />;
-//         },
-//       },
-//     ],
-//   };
+export default {
+    displayName: 'react-native-amap3d',
+    framework: 'React',
+    category: 'UI',
+    title: 'react-native-amap3d',
+    documentationURL: 'react-native-amap3d',
+    description: 'React Native Element Dropdown',
+    examples: [
+      {
+        title: 'react-native-picker-select',
+        render: function (): any {
+          return <AMapApp />;
+        },
+      },
+    ],
+  };
 
 
