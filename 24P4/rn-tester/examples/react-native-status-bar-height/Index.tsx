@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, Button, PixelRatio } from "react-native";
 import {TestCase, Tester} from "@rnoh/testerino"
-import { getStatusBarHeight } from 'react-native-status-bar-height';
+import { getStatusBarHeight } from '@react-native-ohos/react-native-status-bar-height';
 
 const App = (props) => {
     let [statusBarHeight,setData] = useState<number>(0);
@@ -29,19 +29,18 @@ const App = (props) => {
   );
 };
 
-    export default {
-      displayName: "react-native-status-bar-height",
-      framework: "React",
-      category: "UI",
-      title: "react-native-status-bar-height",
-      documentationURL: "https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-status-bar-height.md",
-      description: "help you to get status bar height",
-      examples: [
-        {
-          title: "react-native-status-bar-height",
-          render: function (): any {
-            return <App/>;
-          },
-        },
-      ],
-    };
+export const displayName = "react-native-status-bar-height";
+export const framework = "React";
+export const category = "UI";
+export const title = "react-native-status-bar-height";
+export const documentationURL = "https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-status-bar-height.md";
+export const description = "help you to get status bar height";
+
+export const examples = [
+  {
+    title: "react-native-status-bar-height",
+    render: function (): any {
+      return <App />;
+    },
+  },
+];
