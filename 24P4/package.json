@@ -81,7 +81,7 @@
     "@react-native-oh-tpl/react-native-view-pdf": "^0.14.0-0.0.2",
     "@react-native-oh-tpl/react-native-view-shot": "^3.8.0-0.3.2",
     "@react-native-oh-tpl/react-native-webview": "^13.10.2-1.2.33",
-    "@react-native-ohos/react-native-status-bar-height": "^2.6.1-rc.1",
+    "@react-native-ohos/react-native-status-bar-height": "^2.6.1-rc.2",
     "@react-native-oh-tpl/rn-placeholder": "^3.0.4",
     "@react-native-oh-tpl/segmented-control": "^2.5.2-0.1.2",
     "@react-native-oh-tpl/slider": "^4.4.3-0.3.3",
