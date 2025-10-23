@@ -35,9 +35,13 @@ export function AgendaExample3() {
         return r1.name !== r2.name;
     }, []);
 
-    return <View style={styles.container}>
-        <Tester>
-            <TestSuite name='onDayChange'>
+    return <ScrollView style={styles.container}
+        scrollEnabled={false}
+    >
+
+
+<Tester>
+            <TestSuite name='onDateChange'>
                 <TestCase itShould="test Calendar onDateChanged function"
                     assert={({ expect, state }) => {
                         expect(state).to.be.true;
