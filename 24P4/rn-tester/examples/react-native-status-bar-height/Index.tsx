@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, Button, PixelRatio } from "react-native";
 import {TestCase, Tester} from "@rnoh/testerino"
-import { getStatusBarHeight } from '@react-native-ohos/react-native-status-bar-height';
+import { getStatusBarHeight } from 'react-native-status-bar-height';
 
 const App = (props) => {
     let [statusBarHeight,setData] = useState<number>(0);

@@ -420,6 +420,24 @@ export function AppbarDemo() {
             </Appbar>
           </TestCase>
 
+          <TestCase itShould='Appbar style safeAreaInsets = {left:30}'>
+            <Appbar safeAreaInsets={{ left: 30 }}>
+              <Appbar.Action icon="archive" onPress={() => { }} />
+              <Appbar.Action icon="email" onPress={() => { }} />
+              <Appbar.Action icon="label" onPress={() => { }} />
+              <Appbar.Action icon="delete" onPress={() => { }} />
+            </Appbar>
+          </TestCase>
+
+          <TestCase itShould='Appbar style safeAreaInsets = { right: 30}'>
+              <Appbar style={{justifyContent:'flex-end'}} safeAreaInsets={{ right: 30 }}>
+                <Appbar.Action icon="archive" onPress={() => { }} />
+                <Appbar.Action icon="email" onPress={() => { }} />
+                <Appbar.Action icon="label" onPress={() => { }} />
+                <Appbar.Action icon="delete" onPress={() => { }} />
+              </Appbar>
+          </TestCase>
+
           <TestCase itShould={"Appbar style children"} key={"Appbar style children"}>
             <Appbar
               children={<>

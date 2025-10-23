@@ -492,6 +492,31 @@ export function RatingsDemo() {
 
           <TestCase
             tags={['C_API']}
+            itShould="Tester Scrollable Tabview Example(unSelectedColor=gray)">
+            <AirbnbRating
+              count={5}
+              reviews={["Terrible", "Bad", "Okay", "Good", "Great"]}
+              defaultRating={2}
+              size={30}
+              unSelectedColor="gray"
+              onFinishRating={ratingCompleted}
+            />
+          </TestCase>
+          <TestCase
+            tags={['C_API']}
+            itShould="Tester Scrollable Tabview Example(unSelectedColor=#f10f3c)">
+            <AirbnbRating
+              count={5}
+              reviews={["Terrible", "Bad", "Okay", "Good", "Great"]}
+              defaultRating={2}
+              size={30}
+              unSelectedColor="#f10f3c"
+              onFinishRating={ratingCompleted}
+            />
+          </TestCase>
+
+          <TestCase
+            tags={['C_API']}
             itShould="Tester Scrollable Tabview Example(reviewColor=blue)">
             <AirbnbRating
               count={5}
@@ -672,6 +697,56 @@ export function RatingsDemo() {
               reviews={["Terrible", "Bad", "Okay", "Good", "Great"]}
               size={20}
               ratingContainerStyle={{ backgroundColor: "blue" }}
+              onFinishRating={ratingCompleted}
+            />
+          </TestCase>
+
+          <TestCase
+            tags={['C_API']}
+            itShould="Tester Scrollable Tabview Example(starStyle=marginHorizontal: 10)">
+            <AirbnbRating
+              count={5}
+              reviews={["Terrible", "Bad", "Okay", "Good", "Great"]}
+              defaultRating={3}
+              size={20}
+              starStyle={{ marginHorizontal: 10 }}
+              onFinishRating={ratingCompleted}
+            />
+          </TestCase>
+		  <TestCase
+            tags={['C_API']}
+            itShould="Tester Scrollable Tabview Example(starStyle=marginHorizontal: 20)">
+            <AirbnbRating
+              count={5}
+              reviews={["Terrible", "Bad", "Okay", "Good", "Great"]}
+              defaultRating={3}
+              size={20}
+              starStyle={{ marginHorizontal: 20 }}
+              onFinishRating={ratingCompleted}
+            />
+          </TestCase>
+		  
+          <TestCase
+            tags={['C_API']}
+            itShould="Tester Scrollable Tabview Example(starStyle=borderColor: 'green', borderWidth: 1)">
+            <AirbnbRating
+              count={5}
+              reviews={["Terrible", "Bad", "Okay", "Good", "Great"]}
+              defaultRating={3}
+              size={20}
+              starStyle={{borderColor: 'green', borderWidth: 1 }}
+              onFinishRating={ratingCompleted}
+            />
+          </TestCase>
+		  <TestCase
+            tags={['C_API']}
+            itShould="Tester Scrollable Tabview Example(starStyle=borderColor: 'red', borderWidth: 4)">
+            <AirbnbRating
+              count={5}
+              reviews={["Terrible", "Bad", "Okay", "Good", "Great"]}
+              defaultRating={3}
+              size={20}
+              starStyle={{borderColor: 'red', borderWidth: 4 }}
               onFinishRating={ratingCompleted}
             />
           </TestCase>

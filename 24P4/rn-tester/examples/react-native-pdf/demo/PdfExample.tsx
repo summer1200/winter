@@ -81,7 +81,7 @@ export default function PdfExample() {
         />
         <Text style={{ color: 'white', fontSize: 16 }}>/ {pageCount}</Text>
         {showInvalidHint && (
-          <Text style={{ color: 'red', fontSize: 12, position: 'absolute', right: 40, transform: [{ translateY: -5 }] }}>请输入有效页码</Text>
+          <Text style={{ color: 'red', fontSize: 12, position: 'absolute', right: 25, transform: [{ translateY: -26 }] }}>请输入有效页码</Text>
         )}
       </View>
       <Pdf
@@ -139,12 +139,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    height: 60,
+    height: 120,
     backgroundColor: '#3c3c3c',
     left: 0,
     right: 0,
     bottom: 0,
-    paddingBottom: 10,
+    paddingBottom: 50,
     zIndex: 9999,
     transitionProperty: 'bottom',
     transitionDuration: '300ms',

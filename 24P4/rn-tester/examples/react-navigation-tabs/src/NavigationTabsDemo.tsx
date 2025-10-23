@@ -89,4 +89,8 @@ const styles = {
   },
 };
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6c532e3ab731995ffa1a7edd8302f2b916b97622
 export default tabsDemo

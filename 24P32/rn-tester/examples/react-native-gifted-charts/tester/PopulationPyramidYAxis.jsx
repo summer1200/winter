@@ -78,7 +78,7 @@ export default function () {
                         data={popData}
                         {...item}
                       />
-                    <View>
+                    </View>
                       : (<Button title='点击显示图表' onPress={() => setSelectedIndex(index)} />)
                     }
 
