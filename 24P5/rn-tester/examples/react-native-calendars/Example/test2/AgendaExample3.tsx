@@ -21,7 +21,9 @@ export function AgendaExample3() {
         };
     }, [selectedDate]);
 
-    return <ScrollView style={styles.container}>
+    return <ScrollView style={styles.container}
+        scrollEnabled={false}
+    >
 
 
 <Tester>
