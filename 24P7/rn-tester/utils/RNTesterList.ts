@@ -55,6 +55,11 @@ const Components: Array<RNTesterModuleInfo> = [
     key: 'photo-manipulator',
     category: 'Tools',
     module: require('../examples/photo-manipulator/App').default,
+  },
+  {
+    key: 'colorpicker',
+    category: 'UI',
+    module: require('../examples/react-native-color-picker/App').default,
   }
 ];
 

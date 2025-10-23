@@ -18,12 +18,16 @@ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/picker/src/main/cpp" ./pick
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/rn-bugly/src/main/cpp" ./bugly)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-search-bar/src/main/cpp" ./search-bar)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-safe-area-context/src/main/cpp" ./safe-area)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-vision-camera/src/main/cpp" ./vision-camera)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-gesture-handler/src/main/cpp" ./gesture-handler)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+file(GLOB VISION_CAMERA_CPP_FILES "${OH_MODULES}/@react-native-oh-tpl/react-native-vision-camera/src/main/cpp/*.cpp")
 
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
+    ${VISION_CAMERA_CPP_FILES}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
@@ -36,4 +40,6 @@ target_link_libraries(rnoh_app PUBLIC rnoh_bugly)
 target_link_libraries(rnoh_app PUBLIC rnoh_search_bar)
 target_link_libraries(rnoh_app PUBLIC rnoh_safe_area)
 target_link_libraries(rnoh_app PUBLIC rnoh_picker)
+target_link_libraries(rnoh_app PUBLIC rnoh_vision_camera)
+target_link_libraries(rnoh_app PUBLIC rnoh_gesture_handler)
 # RNOH_END: link_packages

@@ -140,6 +140,7 @@ const RNTesterApp = () => {
       <View
         style={StyleSheet.compose(styles.container, {
           backgroundColor: theme.GroupedBackgroundColor,
+          marginTop: title==='react-native-theme-control'? 50:0
         })}>
         {activeModule != null ? (
           <RNTesterModuleContainer

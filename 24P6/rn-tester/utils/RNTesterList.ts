@@ -41,6 +41,26 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Basic',
     module: require('../examples/react-native-picker-picker/App'),
   },
+  {
+    key: 'BarcodeMaskExample',
+    category: 'UI',
+    module: require('../examples/react-native-barcode-mask/BarcodeMaskDemo'),
+  },
+  {
+    key: 'react-native-text-shadow',
+    category: 'UI',
+    module: require('../examples/react-native-text-shadow/App'),
+  },
+  {
+    key: 'react-native-swiper-flatlist',
+    category: 'Navigation',
+    module: require('../examples/react-native-swiper-flatlist/MainApp').default,
+  },
+  {
+	key: 'react-native-appearance',
+    category: 'UI',
+    module: require('../examples/react-native-appearance/AppearanceExample'),
+  }
 ];
 
 const APIs: Array<RNTesterModuleInfo> = [

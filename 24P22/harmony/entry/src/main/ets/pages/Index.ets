@@ -12,6 +12,8 @@ import {
 } from '@rnoh/react-native-openharmony';
 import font from '@ohos.font';
 import { createRNPackages } from '../RNPackagesFactory';
+import { saveResource } from './SaveResource';
+import { common } from '@kit.AbilityKit';
 
 const arkTsComponentNames: Array<string> = [
   "SampleView",
@@ -62,6 +64,8 @@ struct Index {
 
     this.shouldShow = true
     stopTracing()
+    const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+    saveResource(context)
   }
 
   onBackPress(): boolean | undefined {

@@ -1,5 +1,5 @@
-import {useRef, useState} from 'react';
-import React, {StyleSheet, View, Text} from 'react-native';
+import {useRef, useState,useEffect} from 'react';
+import {StyleSheet, View, Text} from 'react-native';
 import {CameraApi, CameraType, Camera} from 'react-native-camera-kit';
 import {TestSuite, TestCase, Tester} from '@rnoh/testerino';
 
@@ -7,8 +7,17 @@ export const ScanOnErrorTest = () => {
   const cameraRef = useRef<CameraApi>(null);
   const [errorStr, setErrorStr] = useState<string>('');
   const onError = (e: any) => {
-    setErrorStr(e.nativeEvent.errorMessage);
+    console.error("Camera error:", e.nativeEvent.errorMessage);
+    setErrorStr(JSON.stringify(e.nativeEvent.errorMessage));
   };
+
+    useEffect(() => {
+      console.log('ScanOnReadCodeTest mounted');
+      cameraRef.current?.mockOnError();
+      return () => {
+        console.log('ScanOnReadCodeTest unmounted');
+      };
+    }, []);
 
   return (
     <Tester>
@@ -46,6 +55,6 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 20,
     textAlign: 'center',
-    color: '#000',
+    color: '#fff',
   },
 });

@@ -23,7 +23,6 @@ export const AutoHeightWebViewwDemo = () => {
         <style>
             body {
               width:3000px;
-              height:210px;
               padding-right:170px;
               padding-left:170px;
               font-size: 60px;
@@ -70,8 +69,6 @@ export const AutoHeightWebViewwDemo = () => {
                       </p>`
 
                     )
-                    setIsshow(false)
-                    setTimeout(() => { setIsshow(true) }, 0)
                     setState(true)
                   }}></Button>
                 </View>
@@ -94,8 +91,6 @@ export const AutoHeightWebViewwDemo = () => {
                   {isShow && <AutoHeightWebView source={{ html: html }} scalesPageToFit={scalesPageToFit} />}
                   <Button title={"start"} onPress={() => {
                     setScalesPageToFit(!scalesPageToFit)
-                    setIsshow(false)
-                    setTimeout(() => { setIsshow(true) }, 0)
                     setState(true)
                   }}></Button>
                 </View>
@@ -118,8 +113,6 @@ export const AutoHeightWebViewwDemo = () => {
                   {isShow && <AutoHeightWebView source={{ html: html }} style={{ height: styleValue }} />}
                   <Button title={"start"} onPress={() => {
                     setStyleVlue(500)
-                    setIsshow(false)
-                    setTimeout(() => { setIsshow(true) }, 1000)
                     setState(true)
                   }}></Button>
                 </View>
@@ -138,12 +131,12 @@ export const AutoHeightWebViewwDemo = () => {
             arrange={({ setState }) => {
               const [isShow, setIsshow] = useState(true)
               return (
-                <View style={{ height: 120}}>
-                  {isShow && <AutoHeightWebView  source={{ html: horizontalHtml }} showsHorizontalScrollIndicator={showsHorizontalScrollIndicator} />}
+               <View style={{ marginVertical: 10 }}>
+                  {isShow && <AutoHeightWebView  source={{ html: horizontalHtml }} showsHorizontalScrollIndicator={showsHorizontalScrollIndicator} style={{ 
+      height: 150, 
+    }}/>}
                   <Button title={"start"} onPress={() => {
                     setShowsHorizontalScrollIndicator(true)
-                    setIsshow(false)
-                    setTimeout(() => { setIsshow(true) }, 0)
                     setState(true)
                   }}></Button>
                 </View>
@@ -172,8 +165,6 @@ export const AutoHeightWebViewwDemo = () => {
                   }} showsVerticalScrollIndicator={showsVerticalScrollIndicator} style={{ width: Dimensions.get('window').width - 50, marginTop: 35, height: 200 }} />}
                   <Button title={"start"} onPress={() => {
                     setShowsVerticalScrollIndicator(false)
-                    setIsshow(false)
-                    setTimeout(() => { setIsshow(true) }, 0)
                     setState(true)
                   }}></Button>
                 </View>
@@ -209,10 +200,6 @@ export const AutoHeightWebViewwDemo = () => {
                    color:red;
                  }
                    `)
-                    setIsshow(false)
-                    setTimeout(() => {
-                      setIsshow(true)
-                    }, 1000)
                     setState(true)
                   }}></Button>
                 </View>
@@ -233,6 +220,8 @@ export const AutoHeightWebViewwDemo = () => {
                 <View style={{ flex: 1 }}>
                   <AutoHeightWebView source={{ html: html }} onSizeUpdated={(size) => {
                     setSize(size.height)
+                    console.log('size.height：',size.height)
+                    console.log('size.width：',size.width)
                   }} />
                   <Button title={"start"} onPress={() => {
                     if (size) {
@@ -260,8 +249,6 @@ export const AutoHeightWebViewwDemo = () => {
                   {isShow && <AutoHeightWebView source={{ html: html }} viewportContent={viewportContent} />}
                   <Button title={"start"} onPress={() => {
                     setViewportContent('width=device-width, user-scalable=no')
-                    setIsshow(false)
-                    setTimeout(() => { setIsshow(true) }, 0)
                     setState(true)
                   }}></Button>
                 </View>
@@ -285,8 +272,6 @@ export const AutoHeightWebViewwDemo = () => {
                   {isShow && <AutoHeightWebView source={{ html: html }} customScript={customScript} />}
                   <Button title={"start"} onPress={() => {
                     setCustomScript(`document.body.style.background = 'lightyellow'; `)
-                    setIsshow(false)
-                    setTimeout(() => { setIsshow(true) }, 0)
                     setState(true)
 
                   }}></Button>
@@ -316,14 +301,12 @@ export const AutoHeightWebViewwDemo = () => {
                       files
                     } />}
                   <Button title={"start"} onPress={() => {
-                    setIsshow(false)
                     setFlies([{
                       href: "resource://rawfile/index.css",
                       type: 'text/css',
                       rel: 'stylesheet'
                     }])
 
-                    setTimeout(() => { setIsshow(true) }, 100)
                     setState(true)
 
                   }}></Button>
