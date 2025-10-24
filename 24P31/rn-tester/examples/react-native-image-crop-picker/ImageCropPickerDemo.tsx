@@ -3,7 +3,12 @@ import { View, Text, Image, Button, StyleSheet, ScrollView } from "react-native"
 import { Tester, TestSuite, TestCase } from '@rnoh/testerino';
 import ImagePicker from 'react-native-image-crop-picker';
 import Video from 'react-native-video';
-
+function removePrefix(str, prefix) {
+  if (str.startsWith(prefix)) {
+    return str.slice(prefix.length);
+  }
+  return str;
+}
 
 export function ImageCropPickerDemo() {
   const [image, setImage] = useState(null);
@@ -1316,7 +1321,7 @@ export function ImageCropPickerDemo() {
                       title="cleanSingle"
                       onPress={() => {
                         if (!image?.path) return
-                        ImagePicker.cleanSingle(image.path).then(() => {
+                        ImagePicker.cleanSingle(removePrefix(image.path,'file://')).then(() => {
                           setImage(null)
                           setState(true)
                         }).catch(e => {
