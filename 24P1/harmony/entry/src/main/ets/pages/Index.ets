@@ -13,7 +13,11 @@ import {
 import font from '@ohos.font';
 import { RNCVideo, RNC_VIDEO_TYPE } from "@react-native-oh-tpl/react-native-video";
 import { createRNPackages } from '../RNPackagesFactory';
-import { LottieAnimationView, LOTTIE_TYPE } from "@react-native-oh-tpl/lottie-react-native"
+import { LottieAnimationView, LOTTIE_TYPE } from "@react-native-oh-tpl/lottie-react-native";
+import { abilityAccessCtrl, common, PermissionRequestResult, Permissions } from '@kit.AbilityKit';
+import { AMapPrivacyAgreeStatus, AMapPrivacyInfoStatus, AMapPrivacyShowStatus } from '@amap/amap_lbs_common';
+import { AMapLocationManagerImpl } from '@amap/amap_lbs_location';
+import { BusinessError } from '@kit.BasicServicesKit';
 import {
   A_MAP_CIRCLE_VIEW_TYPE,
   A_MAP_MARKER_TYPE,
@@ -171,7 +175,7 @@ struct Index {
   @StorageLink('RNOHCoreContext') private rnohCoreContext: RNOHCoreContext | undefined = undefined
   @State shouldShow: boolean = false
   private logger!: RNOHLogger
-
+  private context = this.getUIContext().getHostContext() as common.UIAbilityContext;
   aboutToAppear() {
     this.logger = this.rnohCoreContext!.logger.clone("Index")
     const stopTracing = this.logger.clone("aboutToAppear").startTracing()
@@ -182,7 +186,34 @@ struct Index {
     this.shouldShow = true
     stopTracing()
   }
+ onPageShow(){
+    AMapLocationManagerImpl.setApiKey("95f48c7d673601e3c28fa6ccf95818a4");
+    AMapLocationManagerImpl.updatePrivacyShow(AMapPrivacyShowStatus.DidShow, AMapPrivacyInfoStatus.DidContain, this.context)
+    AMapLocationManagerImpl.updatePrivacyAgree(AMapPrivacyAgreeStatus.DidAgree,this.context)
+    this.reqPermissionsFromUser([
+      'ohos.permission.APPROXIMATELY_LOCATION',
+      'ohos.permission.LOCATION',
+    ]);
+  }
 
+  reqPermissionsFromUser(permissions: Array<Permissions>): void {
+    let atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
+    atManager.requestPermissionsFromUser(this.context, permissions).then((data: PermissionRequestResult) => {
+      let grantStatus: Array<number> = data.authResults;
+      let length: number = grantStatus.length;
+      for (let i = 0; i < length; i++) {
+        if (grantStatus[i] === 0) {
+          // 用户授权
+        } else {
+          // 用户拒绝授权
+          return;
+        }
+      }
+      // 授权成功
+    }).catch((err: BusinessError) => {
+      console.error(`Failed to request permissions from user. Code is ${err.code}, message is ${err.message}`);
+    })
+  }
   onBackPress(): boolean | undefined {
     // NOTE: this is required since `Ability`'s `onBackPressed` function always
     // terminates or puts the app in the background, but we want Ark to ignore it completely

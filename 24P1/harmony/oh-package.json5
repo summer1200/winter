@@ -8,7 +8,9 @@
   "description": "example description",
   "version": "1.0.0",
   "dependencies": {
-    "@rnoh/react-native-openharmony": "file:./react_native_openharmony/react_native_openharmony.har"
+    "@rnoh/react-native-openharmony": "file:./react_native_openharmony/react_native_openharmony.har",
+    "@amap/amap_lbs_common": "^1.2.1",
+    "@amap/amap_lbs_location": "^1.2.2",
   },
   "overrides": {
     "@rnoh/react-native-openharmony": "file:./react_native_openharmony/react_native_openharmony.har"
