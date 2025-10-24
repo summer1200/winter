@@ -20,6 +20,7 @@ export default function PdfExample() {
   const fitPolicy = 1;
   const [pageCount, setPageCount] = useState(0);
   const [pageNum, setPageNum] = useState('1');
+  const [currentPage, setCurrentPage] = useState(1);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
   const [showInvalidHint, setShowInvalidHint] = useState(false);
   const pdfRef = useRef(null);
@@ -67,15 +68,14 @@ export default function PdfExample() {
               let num = Number(text);
               if (isNaN(num)) {
                 setShowInvalidHint(true);
-              } else {
-                (pdfRef.current as any).setPage(num);
-                if (num < 1) {
-                  setPageNum('1');
-                } else if (num > pageCount) {
-                  setPageNum(pageCount.toString());
-                }
-                showInvalidHint && setShowInvalidHint(false);
+                return;
               }
+              (pdfRef.current as any).setPage(num);
+              if (num < 1 || num > pageCount) {
+                setPageNum(currentPage.toString());
+                return;
+              }
+              showInvalidHint && setShowInvalidHint(false);
             }
           }}
         />
@@ -110,6 +110,7 @@ export default function PdfExample() {
           console.log(`onPageChanged parameter of page: ${page}`);
           console.log(`onPageChanged parameter of numberOfPages: ${numberOfPages}`);
           setPageNum(page.toString());
+          setCurrentPage(page);
         }}
         onScaleChanged={(scale) => {
           console.log(`onScaleChanged parameter of scale: ${scale}`);
