@@ -146,4 +146,19 @@ const styles = StyleSheet.create({
   },
 });
 
-export default MainApp;
+export default {
+  displayName: "react-native-swiper-flatlist",
+  framework: "React",
+  category: "UI",
+  title: "react-native-swiper-flatlist",
+  documentationURL: "https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-swiper-flatlist.md",
+  description: "react-native-swiper-flatlist",
+  examples: [
+    {
+      title: "react-native-swiper-flatlist",
+      render: function (): any {
+        return <MainApp />;
+      },
+    },
+  ],
+};
