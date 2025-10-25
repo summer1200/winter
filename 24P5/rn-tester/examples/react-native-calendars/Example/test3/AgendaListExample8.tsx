@@ -88,6 +88,100 @@ const ExpandableCalendarScreen2 = () => {
                     </TestCase>
                 </TestSuite>
             </Tester>
+
+            <Tester>
+                <TestSuite name='infiniteListProps'>
+                    <TestCase itShould="测试infiniteListProps属性 - 自定义itemHeight为60">
+                        <View style={{ flex: 1, width: '100%', height: 500 }}>
+                            <View style={styles.header}>
+                                <Text style={styles.headerText}>My Agenda - 自定义高度</Text>
+                            </View>
+
+                            <CalendarProvider date={agendaItems[0].title} showTodayButton>
+                                <ExpandableCalendar
+                                    firstDay={1}
+                                    markedDates={markedDates}
+                                />
+                                <AgendaList
+                                    sections={agendaItems}
+                                    renderItem={({ item }) => (
+                                        <View style={[styles.itemContainer, { height: 60 }]}>
+                                            <Text style={{ fontSize: 14 }}>{item.name}</Text>
+                                            <Text style={{ fontSize: 12, color: '#666' }}>高度: 60</Text>
+                                        </View>
+                                    )}
+                                    infiniteListProps={{
+                                        itemHeight: 60, // 设置固定的项目高度
+                                        titleHeight: 30, // 设置标题高度
+                                        visibleIndicesChangedDebounce: 50 // 增加防抖时间
+                                    }}
+                                    scrollToNextEvent={true}
+                                    sectionStyle={styles.section}
+                                />
+                            </CalendarProvider>
+                        </View>
+                    </TestCase>
+
+                    <TestCase itShould="测试infiniteListProps属性 - 自定义itemHeight为100">
+                        <View style={{ flex: 1, width: '100%', height: 500 }}>
+                            <View style={styles.header}>
+                                <Text style={styles.headerText}>My Agenda - 更大高度</Text>
+                            </View>
+
+                            <CalendarProvider date={agendaItems[0].title} showTodayButton>
+                                <ExpandableCalendar
+                                    firstDay={1}
+                                    markedDates={markedDates}
+                                />
+                                <AgendaList
+                                    sections={agendaItems}
+                                    renderItem={({ item }) => (
+                                        <View style={[styles.itemContainer, { height: 100 }]}>
+                                            <Text style={{ fontSize: 16, fontWeight: 'bold' }}>{item.name}</Text>
+                                            <Text style={{ fontSize: 12, color: '#666' }}>自定义高度: 100</Text>
+                                            <Text style={{ fontSize: 10, color: '#999' }}>更详细的日程内容展示</Text>
+                                        </View>
+                                    )}
+                                    infiniteListProps={{
+                                        itemHeight: 100, // 设置更大的固定项目高度
+                                        titleHeight: 40, // 设置更大的标题高度
+                                        visibleIndicesChangedDebounce: 100 // 更长的防抖时间
+                                    }}
+                                    scrollToNextEvent={true}
+                                    sectionStyle={[styles.section, { height: 40 }]}
+                                />
+                            </CalendarProvider>
+                        </View>
+                    </TestCase>
+
+                    <TestCase itShould="测试infiniteListProps属性 - 对比默认效果">
+                        <View style={{ flex: 1, width: '100%', height: 500 }}>
+                            <View style={styles.header}>
+                                <Text style={styles.headerText}>My Agenda - 默认效果对比</Text>
+                            </View>
+
+                            <CalendarProvider date={agendaItems[0].title} showTodayButton>
+                                <ExpandableCalendar
+                                    firstDay={1}
+                                    markedDates={markedDates}
+                                />
+                                <AgendaList
+                                    sections={agendaItems}
+                                    renderItem={({ item }) => (
+                                        <View style={[styles.itemContainer, { height: 80 }]}>
+                                            <Text>{item.name}</Text>
+                                            <Text style={{ fontSize: 10, color: '#666' }}>默认渲染方式</Text>
+                                        </View>
+                                    )}
+                                    // 不设置 infiniteListProps，使用默认行为
+                                    scrollToNextEvent={true}
+                                    sectionStyle={styles.section}
+                                />
+                            </CalendarProvider>
+                        </View>
+                    </TestCase>
+                </TestSuite>
+            </Tester>
         </ScrollView>
     );
 };

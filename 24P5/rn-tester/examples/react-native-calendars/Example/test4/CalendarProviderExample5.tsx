@@ -75,6 +75,47 @@ export function CalendarProviderExample5() {
         </Tester>
 
 
+        <Tester>
+            <TestSuite name='disableAutoDaySelection'>
+                <TestCase itShould="自动选择日期功能禁用场景:AGENDA_SCROLL,MONTH_SCROLL,WEEK_SCROLL">
+                    <CalendarProvider
+                        date={INITIAL_DATE_ONE}
+                        disableAutoDaySelection={[CalendarNavigationTypes.AGENDA_SCROLL, CalendarNavigationTypes.MONTH_SCROLL,CalendarNavigationTypes.WEEK_SCROLL]}
+                        onDateChanged={(date) => {
+                            console.log('日期改变为:', date, '但不会自动选择');
+                        }}
+                    >
+                        <View style={{ height: 400 }}>
+                            <ExpandableCalendar 
+                                markedDates={marked}
+                                onDayPress={(day) => {
+                                    console.log('手动选择的日期:', day.dateString);
+                                }}
+                            />
+                        </View>
+                    </CalendarProvider>
+                </TestCase>
+
+                <TestCase itShould="自动选择日期功能禁用场景:MONTH_ARROWS,WEEK_ARROWS,TODAY_PRESS">
+                    <CalendarProvider
+                        date={INITIAL_DATE_TWO}
+                        disableAutoDaySelection={[CalendarNavigationTypes.MONTH_ARROWS, CalendarNavigationTypes.WEEK_ARROWS,CalendarNavigationTypes.TODAY_PRESS]}
+                        onDateChanged={(date) => {
+                            console.log('日期改变为:', date, '并且自动选择了第一天');
+                        }}
+                    >
+                        <View style={{ height: 400 }}>
+                            <ExpandableCalendar 
+                                markedDates={marked}
+                                onDayPress={(day) => {
+                                    console.log('选择的日期:', day.dateString);
+                                }}
+                            />
+                        </View>
+                    </CalendarProvider>
+                </TestCase>
+            </TestSuite>
+        </Tester>
 
     </ScrollView >
 }
@@ -115,5 +156,33 @@ const styless = StyleSheet.create({
         backgroundColor: Colors.lightThemeColor,
         color: 'grey',
         textTransform: 'capitalize'
+    }
+});
+
+
+
+const stylesss = StyleSheet.create({
+    container: {
+        width: '100%',
+        height: '100%',
+    },
+    item: {
+        width: '30%',
+        borderColor: 'blue',
+        borderWidth: 1,
+    },
+    itemText: {
+        color: 'white',
+        fontSize: 12,
+    },
+    calendar: {
+        borderWidth: 1,
+        borderColor: '#b6c1cd'
+    },
+    compareTitle: {
+        textAlign: 'center',
+        fontWeight: 'bold',
+        marginVertical: 8,
+        fontSize: 12
     }
 });
