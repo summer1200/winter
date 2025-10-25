@@ -10,7 +10,7 @@ import WebViewTestOnMessage from './webviewTest/OnMessage';
 import WebViewTestJavaScriptEnabled from './webviewTest/JavaScriptEnabled';
 import WebViewTestTextZoom from './webviewTest/TextZoom';
 import WebViewTestScalesPageToFit from './webviewTest/ScalesPageToFit';
-import WebViewTestInjectJavaScript from './webviewTest/InjectJavaScript';
+import WebViewTestInjectedJavaScript from './webviewTest/InjectedJavaScript';
 import WebViewTestUserAgent from './webviewTest/UserAgent';
 import WebViewTestApplicationNameForUserAgent from './webviewTest/ApplicationNameForUserAgent';
 import WebViewTestIgnoreSilentHardwareSwitch from './webviewTest/IgnoreSilentHardwareSwitch';
@@ -37,6 +37,20 @@ import WebViewTestMinimumFontSize from "./webviewTest/MinimumFontSize"
 import WebViewTestOnLoadStart from "./webviewTest/OnLoadStart"
 import WebViewTestOnBody from "./webviewTest/Body"
 import LoadEndAfterOnprogressChange from "./webviewTest/LoadEndAfterOnprogressChange"
+
+
+
+import WebViewTestStyle from './webviewTest/style';
+import WebViewTestShowsHorizontalScrollIndicator from './webviewTest/showsHorizontalScrollIndicator';
+import WebViewTestStartInLoadingState from './webviewTest/startInLoadingState';
+import WebViewTestCacheMode from './webviewTest/cacheMode';
+import WebViewTestShowsVerticalScrollIndicator from './webviewTest/showsVerticalScrollIndicator';
+import WebViewTestMediaPlaybackRequiresUserAction from './webviewTest/mediaPlaybackRequiresUserAction';
+import WebViewTestOnShouldStartLoadWithRequest from './webviewTest/onShouldStartLoadWithRequest';
+import WebViewTestInjectedJavaScriptBeforeContentLoaded from './webviewTest/injectedJavaScriptBeforeContentLoaded';
+import WebViewTestOnNavigationStateChange from './webviewTest/onNavigationStateChange';
+import WebViewTestInjectJavaScript from './webviewTest/injectJavaScript';
+import WebViewTestOriginWhitelist from './webviewTest/originWhitelist';
 
 
 function TestPage() {
@@ -67,8 +81,8 @@ function TestPage() {
             <Page name="EXAMPLE: WebViewTestScalesPageToFit">
               <WebViewTestScalesPageToFit />
             </Page>
-            <Page name="EXAMPLE: WebViewTestInjectJavaScript">
-              <WebViewTestInjectJavaScript />
+            <Page name="EXAMPLE: WebViewTestInjectedJavaScript">
+              <WebViewTestInjectedJavaScript />
             </Page>
             <Page name="EXAMPLE: WebViewTestUserAgent">
               <WebViewTestUserAgent />
@@ -163,6 +177,41 @@ function TestPage() {
             <Page name="EXAMPLE: LoadEndAfterOnprogressChange">
               <LoadEndAfterOnprogressChange />
             </Page> 
+
+
+             <Page name="EXAMPLE: WebViewTestStyle">
+                          <WebViewTestStyle />
+                        </Page> 
+                        <Page name="EXAMPLE: WebViewTestShowsHorizontalScrollIndicator">
+                          <WebViewTestShowsHorizontalScrollIndicator />
+                        </Page> 
+                        <Page name="EXAMPLE: WebViewTestStartInLoadingState">
+                          <WebViewTestStartInLoadingState />
+                        </Page> 
+                        <Page name="EXAMPLE: WebViewTestShowsVerticalScrollIndicator">
+                          <WebViewTestShowsVerticalScrollIndicator />
+                        </Page> 
+                        <Page name="EXAMPLE: WebViewTestCacheMode">
+                          <WebViewTestCacheMode />
+                        </Page> 
+                        <Page name="EXAMPLE: WebViewTestMediaPlaybackRequiresUserAction">
+                          <WebViewTestMediaPlaybackRequiresUserAction />
+                        </Page> 
+                        <Page name="EXAMPLE: WebViewTestInjectedJavaScriptBeforeContentLoaded">
+                          <WebViewTestInjectedJavaScriptBeforeContentLoaded />
+                        </Page> 
+                        <Page name="EXAMPLE: WebViewTestOnShouldStartLoadWithRequest">
+                          <WebViewTestOnShouldStartLoadWithRequest />
+                        </Page> 
+                        <Page name="EXAMPLE: WebViewTestOnNavigationStateChange">
+                          <WebViewTestOnNavigationStateChange />
+                        </Page> 
+                        <Page name="EXAMPLE: WebViewTestInjectJavaScript">
+                          <WebViewTestInjectJavaScript />
+                        </Page> 
+                        <Page name="EXAMPLE: WebViewTestOriginWhitelist">
+                          <WebViewTestOriginWhitelist />
+                        </Page> 
             
           </View>
         </PortalProvider>
