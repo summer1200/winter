@@ -362,7 +362,7 @@ const Components: Array<RNTesterModuleInfo> = [
   {
     key: 'react-native-screens',
     category: 'basic',
-    module: require('../examples/react-native-screens/test/ScreensTest'),
+    module: require('../examples/react-native-screens/index'),
   },
   {
     key: 'react-native-drax',

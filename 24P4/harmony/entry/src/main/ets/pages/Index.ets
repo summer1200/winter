@@ -54,6 +54,7 @@ import {
   AIR_MAP_CLUSTER_TYPE,
   AIRMapCluster,
 } from '@react-native-oh-tpl/react-native-maps';
+import { componentBuilder } from "@react-native-oh-tpl/react-native-screens"
 
 const arkTsComponentNames: Array<string> = [
   "SampleView",
@@ -81,6 +82,16 @@ const arkTsComponentNames: Array<string> = [
   AIR_WMSTILE_TYPE,
   AIR_OVERLAY_TYPE,
   AIR_MAP_CLUSTER_TYPE,
+  "RNSScreen",
+  "RNSFullWindowOverlay",
+  "RNSModalScreen",
+  "RNSScreenContainer",
+  "RNSScreenNavigationContainer",
+  "RNSScreenStack",
+  "RNSScreenStackHeaderSubview",
+  "RNSSearchBar",
+  "RNSScreenStackHeaderConfig",
+  "RNSScreenStackHeaderSubview",
 ];
 
 const permissions: Array<Permissions> = [
@@ -140,6 +151,7 @@ async function checkAccessToken(permission: Permissions): Promise<abilityAccessC
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
   Stack() {
+    componentBuilder(ctx)
     if (ctx.componentName === RNDatePicker.NAME) {
       RNDatePicker({
         ctx: ctx.rnComponentContext,

@@ -27,6 +27,7 @@ import { GestureHandlerPackage } from '@react-native-oh-tpl/react-native-gesture
 import { RNDatePickerPackage } from '@react-native-oh-tpl/react-native-date-picker/ts';
 import { RNCCheckBoxPackage } from '@react-native-ohos/checkbox/ts';
 import {MapsPackage} from '@react-native-oh-tpl/react-native-maps/ts';
+import RnohReactNativeHarmonyScreensPackage from '@react-native-oh-tpl/react-native-screens';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [new SvgPackage(ctx),
@@ -57,5 +58,6 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
     new RNDatePickerPackage(ctx),
     new RNCCheckBoxPackage(ctx),
     new MapsPackage(ctx),
+    new RnohReactNativeHarmonyScreensPackage(ctx),
   ];
 }
