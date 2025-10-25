@@ -45,7 +45,7 @@ const CalendarListScreen = (props: Props) => {
   return (
     <Tester>
      <TestSuite name='calendarList '>
-     <TestCase itShould="test properties: pastScrollRange,futureScrollRange,calendarStyle,calendarHeight:650,calendarWidth:350,staticHeader:true,showScrollIndicator:true">
+     <TestCase itShould="test properties: pastScrollRange,futureScrollRange,calendarStyle,calendarHeight:650,calendarWidth:350,staticHeader:true,showScrollIndicator:true,animateScroll:true">
     <CalendarList
       testID={testIDs.calendarList.CONTAINER}
       current={initialDate}
@@ -61,6 +61,7 @@ const CalendarListScreen = (props: Props) => {
       pagingEnabled={horizontalView}
       staticHeader={true}
       showScrollIndicator={true}
+      animateScroll={true} 
     />
      </TestCase>
     </TestSuite>

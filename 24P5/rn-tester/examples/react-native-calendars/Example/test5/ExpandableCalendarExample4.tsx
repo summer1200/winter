@@ -47,6 +47,34 @@ export function ExpandableCalendarExample4() {
                 />
             </CalendarProvider>
         </View>
+
+
+      
+        <View style={styles.testVertical}>
+            <Text style={styles.testSuiteHeader}>closeOnDayPress</Text>
+            <View style={styles.viewContainer}>
+                <Text style={styles.textDetails}>test ExpandableCalendar closeOnDayPress property with the vlaue true</Text>
+                <Text style={styles.testCaseStatus}>Example</Text>
+            </View>
+            <CalendarProvider date={'2012-5-8'}>
+                <ExpandableCalendar
+                    closeOnDayPress={true}
+                />
+            </CalendarProvider>
+        </View>
+
+        <View style={styles.testVertical}>
+            <Text style={styles.testSuiteHeader}>closeOnDayPress</Text>
+            <View style={styles.viewContainer}>
+                <Text style={styles.textDetails}>test ExpandableCalendar closeOnDayPress property with the vlaue false</Text>
+                <Text style={styles.testCaseStatus}>Example</Text>
+            </View>
+            <CalendarProvider date={'2012-5-8'}>
+                <ExpandableCalendar
+                    closeOnDayPress={false}
+                />
+            </CalendarProvider>
+        </View>
     </ScrollView >
 }
 
