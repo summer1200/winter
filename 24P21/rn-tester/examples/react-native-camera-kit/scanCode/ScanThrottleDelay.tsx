@@ -16,6 +16,7 @@ export const ScanScanThrottleDelayTest = () => {
             style={styles.cameraPreview}
             scanBarcode
             scanThrottleDelay={scanThrottleDelay}
+            key={scanThrottleDelay}
           />
           <View style={styles.actionBtn}>
             <Button
@@ -25,9 +26,9 @@ export const ScanScanThrottleDelayTest = () => {
               }}
             />
             <Button
-              title="设置3s"
+              title="设置5s"
               onPress={() => {
-                setScanThrottleDelay(3000);
+                setScanThrottleDelay(5000);
               }}
             />
           </View>
