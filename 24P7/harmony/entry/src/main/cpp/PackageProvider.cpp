@@ -18,6 +18,7 @@
 #include "PullToRefreshPackage.h"
 #include "RNPhotoManipulatorPackage.h"
 #include "SmartAssetsPackage.h"
+#include "ReanimatedPackage.h"
 
 using namespace rnoh;
 
@@ -43,5 +44,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 	std::make_shared<PullToRefreshPackage>(ctx),
 	std::make_shared<RNPhotoManipulatorPackage>(ctx),
 	std::make_shared<SmartAssetsPackage>(ctx),
+    std::make_shared<ReanimatedPackage>(ctx),
   };
 } 

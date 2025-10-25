@@ -60,6 +60,11 @@ const Components: Array<RNTesterModuleInfo> = [
     key: 'colorpicker',
     category: 'UI',
     module: require('../examples/react-native-color-picker/App').default,
+  },
+  {
+    key: 'react-native-draggable-flatlist',
+    category: 'UI',
+    module: require('../examples/react-native-draggable-flatlist/App').default,
   }
 ];
 

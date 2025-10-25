@@ -23,6 +23,8 @@
     "@react-native-oh-tpl/react-native-sound-player": "file:../../node_modules/@react-native-oh-tpl/react-native-sound-player/harmony/rn_sound_player.har",
 	"@react-native-ohos/pull_to_refresh": "file:../../node_modules/@react-native-ohos/pull-to-refresh/harmony/pull_to_refresh.har",
 	"@react-native-ohos/react-native-photo-manipulator": "file:../../node_modules/@react-native-ohos/react-native-photo-manipulator/harmony/photo_manipulator.har"
-  "@react-native-oh-tpl/react-native-smartassets": "file:../../node_modules/@react-native-oh-tpl/react-native-smartassets/harmony/smartassets.har",
+	"@react-native-oh-tpl/react-native-smartassets": "file:../../node_modules/@react-native-oh-tpl/react-native-smartassets/harmony/smartassets.har",
+	"@react-native-oh-tpl/react-native-reanimated": "file:../../node_modules/@react-native-oh-tpl/react-native-reanimated/harmony/reanimated.har"
+
 	}
 }
