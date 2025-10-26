@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableWithoutFeedback, Button } from 'react-native';
 import { BottomSheetModal, BottomSheetModalProvider, BottomSheetView } from '@gorhom/bottom-sheet';
-import { GestureHandlerRootView } from '@react-native-ohos/react-native-gesture-handler'
+import { GestureHandlerRootView } from '@react-native-oh-tpl/react-native-gesture-handler'
 import { TestCase, TestSuite, Tester } from '@rnoh/testerino';
 const App = () => {
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
