@@ -39,11 +39,36 @@ export class ExampleVertical extends React.Component {
 
     const pickerProps = {};
     if (this.state.isControlled) {
+      pickerProps.defaultColor = 'green';
       pickerProps.color = this.state.color;
       pickerProps.onColorChange = this.onColorChange;
     } else {
       pickerProps.defaultColor = 'red';
     }
+	
+    const customPickerStyle = {
+      height: 400,
+      marginTop: 20,
+      marginBottom: 20,
+
+      backgroundColor: '#2c2c2e',
+      borderRadius: 20,
+      borderWidth: 1,
+      borderColor: '#555',
+      
+      padding: 15,
+      ...Platform.select({
+        ios: {
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: 5 },
+          shadowOpacity: 0.3,
+          shadowRadius: 10,
+        },
+        android: {
+          elevation: 10,
+        },
+      }),
+    };	
 
     return (
       <View style={styles.container}>
@@ -94,7 +119,7 @@ export class ExampleVertical extends React.Component {
           onOldColorSelected={color => Alert.alert('Old color selected:', color)}
           hideSliders={this.state.hideSliders}
           sliderComponent={this.state.hideSliders ? undefined : ColorPickerSlider}
-          style={{flex: 1}}
+          style={customPickerStyle}
         />
         
       </View>
