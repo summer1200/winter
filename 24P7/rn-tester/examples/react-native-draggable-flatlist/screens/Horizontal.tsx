@@ -7,6 +7,7 @@ import DraggableFlatList, {
     RenderItemParams,
 } from "react-native-draggable-flatlist";
 import { mapIndexToData, Item } from "../utils"
+import { Tester, Filter, TestCase, TestSuite } from '@rnoh/testerino';
 
 const NUM_ITEMS = 10;
 
@@ -50,19 +51,21 @@ export default function Horizontal() {
     }, []);
 
     return (
-        <View style={{ flex: 1 }}>
-            <DraggableFlatList
-                horizontal
-               
-                data={data}
-                onDragEnd={({ data }) => setData(data)}
-                keyExtractor={(item) => {
-                    return item.key
-                }}
-                renderItem={renderItem}
-                renderPlaceholder={() => <View style={{ flex: 1, backgroundColor: 'tomato' }} />}
-            />
-        </View>
+        <Tester style={{ flex: 1, marginTop: 30 }}>
+            <View style={{ flex: 1 }}>
+                <DraggableFlatList
+                    horizontal
+                
+                    data={data}
+                    onDragEnd={({ data }) => setData(data)}
+                    keyExtractor={(item) => {
+                        return item.key
+                    }}
+                    renderItem={renderItem}
+                    renderPlaceholder={() => <View style={{ flex: 1, backgroundColor: 'tomato' }} />}
+                />
+            </View>
+        </Tester>
     );
 }
 

@@ -14,6 +14,7 @@ import DraggableFlatList, {
     ScaleDecorator,
 } from 'react-native-draggable-flatlist';
 import { mapIndexToData, Item } from '../utils';
+import { Tester, Filter, TestCase, TestSuite } from '@rnoh/testerino';
 
 const OVERSWIPE_DIST = 20;
 const NUM_ITEMS = 20;
@@ -41,15 +42,17 @@ function App() {
     }, []);
 
     return (
-        <View style={styles.container}>
-            <DraggableFlatList
-                keyExtractor={(item) => item.key}
-                data={data}
-                renderItem={renderItem}
-                onDragEnd={({ data }) => setData(data)}
-                activationDistance={20} //激活距离
-            />
-        </View>
+        <Tester style={{ flex: 1, marginTop: 30 }}>
+            <View style={styles.container}>
+                <DraggableFlatList
+                    keyExtractor={(item) => item.key}
+                    data={data}
+                    renderItem={renderItem}
+                    onDragEnd={({ data }) => setData(data)}
+                    activationDistance={20} //激活距离
+                />
+            </View>
+        </Tester>
     );
 }
 

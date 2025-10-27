@@ -10,6 +10,7 @@ import {
 } from 'react-native-draggable-flatlist';
 
 import { mapIndexToData, Item } from '../utils';
+import { Tester, Filter, TestCase, TestSuite } from '@rnoh/testerino';
 
 const NUM_ITEMS = 5;
 const NUM_ITEMS2 = 6;
@@ -60,33 +61,35 @@ export default function Basic() {
     const keyExtractor = (item: Item) => item.key;
 
     return (
-        <NestableScrollContainer style={{ backgroundColor: 'seashell' }}>
-            <Header text={'List 1'} />
-            <NestableDraggableFlatList
-                data={data1}
-                onDragEnd={({ data }) => setData1(data)}
-                keyExtractor={keyExtractor}
-                renderItem={renderItem}
-                dragItemOverflow = {true}
-            />
-            <Header text={'List 2'} />
-            <NestableDraggableFlatList
-                data={data2}
-                onDragEnd={({ data }) => setData2(data)}
-                keyExtractor={keyExtractor}
-                renderItem={renderItem}
-                debug = {true}
-            />
-            <Header text={'List 3'} />
-            <NestableDraggableFlatList
-                data={data3}
-                onDragEnd={({ data }) => setData3(data)}
-                keyExtractor={keyExtractor}
-                renderItem={renderItem}
-                debug = {false}
-                dragHitSlop = {{ top: 100, left: 150, bottom: 100, right: 150 }}
-            />
-        </NestableScrollContainer>
+        <Tester style={{ flex: 1, marginTop: 30 }}>
+            <NestableScrollContainer style={{ backgroundColor: 'seashell' }}>
+                <Header text={'List 1'} />
+                <NestableDraggableFlatList
+                    data={data1}
+                    onDragEnd={({ data }) => setData1(data)}
+                    keyExtractor={keyExtractor}
+                    renderItem={renderItem}
+                    dragItemOverflow = {true}
+                />
+                <Header text={'List 2'} />
+                <NestableDraggableFlatList
+                    data={data2}
+                    onDragEnd={({ data }) => setData2(data)}
+                    keyExtractor={keyExtractor}
+                    renderItem={renderItem}
+                    debug = {true}
+                />
+                <Header text={'List 3'} />
+                <NestableDraggableFlatList
+                    data={data3}
+                    onDragEnd={({ data }) => setData3(data)}
+                    keyExtractor={keyExtractor}
+                    renderItem={renderItem}
+                    debug = {false}
+                    dragHitSlop = {{ top: 100, left: 150, bottom: 100, right: 150 }}
+                />
+            </NestableScrollContainer>
+        </Tester>
     );
 }
 

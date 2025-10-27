@@ -7,6 +7,7 @@ import DraggableFlatList, {
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { runOnJS } from "react-native-reanimated";
 import { mapIndexToData, Item } from "../utils";
+import { Tester, Filter, TestCase, TestSuite } from '@rnoh/testerino';
 
 const NUM_ITEMS = 10;
 const initialData: Item[] = [...Array(NUM_ITEMS)].map(mapIndexToData);
@@ -60,48 +61,49 @@ export default function Basic() {
 
   
     return (
-        <View style={{ flex: 1 }}>
-            {/* 控制按钮 */}
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-                <Button title="滚动到顶部" onPress={scrollToTop} />
+        <Tester style={{ flex: 1, marginTop: 30 }}>
+            <View style={{ flex: 1 }}>
+                {/* 控制按钮 */}
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+                    <Button title="滚动到顶部" onPress={scrollToTop} />
+                </View>
+                <DraggableFlatList
+                    data = {data}
+                    ref = {draggableListRef}
+                    onDragBegin = {(index) => {
+                        console.log("onDragBegin", { index });
+                    }}
+                    onPlaceholderIndexChange ={(index) => {
+                        console.log("onPlaceholderIndexChange", { index });
+                    }}
+                    onDragEnd = {({ data, from, to }) => {
+                        console.log("onDragEnd", { from, to });
+                        setData(data);
+                    }}
+                    keyExtractor = {(item) => item.key}
+                    renderItem = {renderItem}
+                    onScrollOffsetChange = {(offset) => {
+                        console.log('onScrollOffsetChange:', offset);
+                    }}
+                    onRelease = {(index) => {
+                        console.log(' onRelease:', index);
+                    }}
+                    containerStyle = {styles.listContainer}
+                    activationDistance = {20}
+                    animationConfig = {{
+                        damping: 10, 
+                        mass: 0.5,
+                        stiffness: 300, 
+                        overshootClamping: false,
+                    }}
+                    
+                    dragHitSlop = {{ top: 100, left: 150, bottom: 100, right: 150 }}
+                    renderPlaceholder = {renderPlaceholderFunction}
+                    autoscrollThreshold = {20}
+                    autoscrollSpeed = {200}
+                />
             </View>
-            <DraggableFlatList
-                data = {data}
-                ref = {draggableListRef}
-                onDragBegin = {(index) => {
-                    console.log("onDragBegin", { index });
-                }}
-                onPlaceholderIndexChange ={(index) => {
-                    console.log("onPlaceholderIndexChange", { index });
-                }}
-                onDragEnd = {({ data, from, to }) => {
-                    console.log("onDragEnd", { from, to });
-                    setData(data);
-                }}
-                keyExtractor = {(item) => item.key}
-                renderItem = {renderItem}
-                onScrollOffsetChange = {(offset) => {
-                    console.log('onScrollOffsetChange:', offset);
-                }}
-                onRelease = {(index) => {
-                    console.log(' onRelease:', index);
-                }}
-                containerStyle = {styles.listContainer}
-                activationDistance = {20}
-                animationConfig = {{
-                    damping: 10, 
-                    mass: 0.5,
-                    stiffness: 300, 
-                    overshootClamping: false,
-                }}
-                
-                dragHitSlop = {{ top: 100, left: 150, bottom: 100, right: 150 }}
-                renderPlaceholder = {renderPlaceholderFunction}
-                autoscrollThreshold = {20}
-                autoscrollSpeed = {200}
-            />
-        </View>
-        
+        </Tester>
     );
 }
 
