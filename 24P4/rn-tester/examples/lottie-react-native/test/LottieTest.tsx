@@ -407,23 +407,24 @@ export default function LottieTest() {
                             tags={['C_API']}
                             arrange={({ setState, state }) => {
                                 const animationRef = useRef<LottieView>(null);
+                                const [animationSource, setAnimationSource] = useState(require("../assets/data_base64s.json"));
                                 return (
                                     <View style={{ flex: 1 }}>
                                         <LottieView
                                             ref={animationRef}
                                             style={{ width: 300, height: 300 }}
-                                            source={require("../assets/data_base64s.json")}
+                                            source={animationSource}
                                             loop 
                                             autoPlay
                                             onAnimationFailure={()=>{
                                                 setState(true)
                                             }}
                                         />
-                                        {/* <Button
+                                        <Button
                                             onPress={() => {
-                                                animationRef.current?.play();
+                                                setAnimationSource(require("../assets/bad_animation.json"));
                                             }}
-                                            title='play'></Button> */}
+                                            title='useBadfile'></Button>
                                     </View>
                                 )
                             }}
