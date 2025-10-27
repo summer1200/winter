@@ -25,7 +25,7 @@ import { RNC_VIDEO_TYPE, RNCVideo } from '@react-native-oh-tpl/react-native-vide
 import { PDF_VIEW_TYPE, RTNPdfView } from '@react-native-oh-tpl/react-native-pdf';
 import { PROGRESS_VIEW_TYPE, RNCProgressView } from '@react-native-oh-tpl/progress-view';
 import { DATETIME_PICKER_VIEW_TYPE, RNDateTimePicker } from '@react-native-oh-tpl/datetimepicker';
-import { LOTTIE_TYPE, LottieAnimationView } from '@react-native-oh-tpl/lottie-react-native';
+import { LOTTIE_TYPE, LottieAnimationView } from '@react-native-ohos/lottie-react-native';
 import { RNDatePicker } from '@react-native-oh-tpl/react-native-date-picker';
 import { RNCCheckbox, CHECKBOX_TYPE } from "@react-native-ohos/checkbox"
 import {
