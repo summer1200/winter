@@ -130,13 +130,15 @@ export const AutoHeightWebViewwDemo = () => {
 
             arrange={({ setState }) => {
               const [isShow, setIsshow] = useState(true)
+              const [forceUpdate, setForceUpdate] = useState(0)
               return (
                <View style={{ marginVertical: 10 }}>
-                  {isShow && <AutoHeightWebView  source={{ html: horizontalHtml }} showsHorizontalScrollIndicator={showsHorizontalScrollIndicator} style={{ 
+                  {isShow && <AutoHeightWebView key={forceUpdate} source={{ html: horizontalHtml }} showsHorizontalScrollIndicator={showsHorizontalScrollIndicator} style={{ 
       height: 150, 
     }}/>}
                   <Button title={"start"} onPress={() => {
                     setShowsHorizontalScrollIndicator(true)
+                    setForceUpdate(prev => prev + 1)
                     setState(true)
                   }}></Button>
                 </View>
