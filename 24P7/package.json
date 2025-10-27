@@ -34,7 +34,6 @@
     "@react-native-oh-tpl/lottie-react-native": "6.4.1-0.1.17-rc.3",
     "@react-native-oh-tpl/react-native-pager-view": "6.2.3-0.2.8",
     "@react-native-oh-tpl/react-native-svg": "15.0.0-0.7.1",
-	"@react-native-ohos/react-native-draggable-flatlist": "4.0.4-rc.1",
     "@sdcx/keyboard-insets": "*",
     "react-native-tab-view": "4.1.0",
     "@shopify/flash-list": "^1.4.3",
