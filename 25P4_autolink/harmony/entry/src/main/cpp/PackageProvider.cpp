@@ -8,14 +8,12 @@
 #include "RNOH/PackageProvider.h"
 #include "RNOHPackagesFactory.h"
 #include "generated/RNOHGeneratedPackage.h"
-#include "SVGPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     // 手动link的package
     const std::vector<std::shared_ptr<Package>> ManualLinkingPackages = {
-        std::make_shared<SVGPackage>(ctx),
     };
     auto packages = createRNOHPackages(ctx);
     packages.push_back(std::make_shared<RNOHGeneratedPackage>(ctx)); // autolink

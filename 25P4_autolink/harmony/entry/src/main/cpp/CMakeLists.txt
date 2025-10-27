@@ -12,7 +12,6 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 set(OH_MODULES_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../oh_modules")
 include("${CMAKE_CURRENT_SOURCE_DIR}/autolinking.cmake")
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/svg/src/main/cpp" ./svg)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -26,5 +25,4 @@ add_library(rnoh_app SHARED
 target_link_libraries(rnoh_app PUBLIC rnoh)
 autolink_libraries(rnoh_app)
 # RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_svg)
 # RNOH_END: link_packages
