@@ -6,6 +6,7 @@ import { Pagination } from 'react-native-swiper-flatlist';
 import { CustomPagination } from './CustomPagination'
 
 const { width, height } = Dimensions.get('window');
+let widthLayout = 0;
 
 // 轮播数据
 const swiperData = [
@@ -17,6 +18,7 @@ const swiperData = [
 ];
 
 export default () => {
+  const lastChangeTimeRef = React.useRef<number>(0);
   const scrollRef = React.useRef<SwiperFlatList>(null);
   const scrollRef2 = React.useRef<SwiperFlatList>(null);
   const scrollRef3 = React.useRef<SwiperFlatList>(null);
@@ -39,7 +41,7 @@ export default () => {
     const prevIndex = scrollRef.current?.getPrevIndex();
     Alert.alert(`the previous index is ${prevIndex}`);
   };
-  
+
   const [currentIndex2, setCurrentIndex2] = React.useState(0);
   const [currentIndex3, setCurrentIndex3] = React.useState(0);
   const [currentIndex4, setCurrentIndex4] = React.useState(0);
@@ -62,13 +64,6 @@ export default () => {
 
   // 处理可视项变化
   const handleViewableItemsChanged = React.useCallback(({ viewableItems }) => {
-    if (viewableItems.length > 0) {
-      console.log('可视项:', viewableItems[0].index);
-      showToastMessage(`可视项:${viewableItems[0].index}`)
-    }
-  }, []);
-
-  const handleViewableItemsChanged2 = React.useCallback(({ viewableItems }) => {
     if (viewableItems.length > 0) {
       console.log('可视项:', viewableItems[0].index);
       showToastMessage(`可视项:${viewableItems[0].index}`)
@@ -342,6 +337,7 @@ export default () => {
                 autoplayInvertDirection={true}
                 autoplayDelay={2}
                 showPagination
+                autoplayLoop={true}
                 getItemLayout={(data, index) => ({
                   length: styles.swiperContainer.width,  // 每个项目的固定宽度
                   offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
@@ -430,7 +426,7 @@ export default () => {
               )}
             </View>
           </TestCase>
-          
+
           {/* 分页器测试 */}
           <TestCase itShould="自定义分页器样式 paginationActiveColor + paginationDefaultColor">
             <View style={styles.swiperContainer}>
@@ -724,18 +720,30 @@ export default () => {
           </TestCase>
 
           <TestCase itShould="索引变化回调 (onChangeIndex)">
-            <View style={styles.swiperContainer}>
+            <View style={styles.swiperContainer}
+              onLayout={(event) => {
+                widthLayout = event.nativeEvent.layout.width;
+              }}>
               <SwiperFlatList
                 data={swiperData.slice(0, 3)}
                 renderItem={renderSwiperItem}
                 showPagination
                 onChangeIndex={({ index, prevIndex }) => {
-                  console.log(`Index changed from ${prevIndex} to ${index}`);
-                  showToastMessage(`页面从 ${prevIndex} 切换到 ${index}`);
+                  const now = Date.now();
+                  if (
+                    prevIndex !== undefined &&
+                    index !== undefined &&
+                    prevIndex !== index &&
+                    now - lastChangeTimeRef.current > 100 // 100ms 内只触发一次
+                  ) {
+                    console.log(`Index changed from ${prevIndex} to ${index}`);
+                    showToastMessage(`页面从 ${prevIndex} 切换到 ${index}`);
+                    lastChangeTimeRef.current = now;
+                  }
                 }}
                 getItemLayout={(data, index) => ({
-                  length: styles.swiperContainer.width,  // 每个项目的固定宽度
-                  offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
+                  length: widthLayout,  // 每个项目的固定宽度
+                  offset: widthLayout * index,  // 累计偏移量 = 宽度 × 索引
                   index: index,
                 })}
               />
@@ -762,7 +770,7 @@ export default () => {
           </TestCase>
 
           {/* Ref 控制测试 */}
-          <TestCase itShould="程序化控制 (使用Ref)">
+          <TestCase itShould="程序化控制 (使用Ref) + paginationTapDisabled={false}">
             <View style={styles.swiperContainer}>
               <SwiperFlatList
                 showPagination
@@ -822,7 +830,6 @@ export default () => {
 };
 
 const styles = StyleSheet.create({
-
   swiperContainer: {
     width: width * 0.7,
     height: height * 0.3,

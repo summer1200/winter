@@ -7,6 +7,7 @@ import { CustomPagination } from './CustomPagination'
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 const { width, height } = Dimensions.get('window');
+let widthLayout = 0;
 // 轮播数据
 const swiperData = [
   { id: '1', title: 'Screen 1', backgroundColor: 'tomato' },
@@ -337,6 +338,7 @@ export default () => {
                   autoplayInvertDirection={true}
                   autoplayDelay={2}
                   showPagination
+                  autoplayLoop={true}
                   getItemLayout={(data, index) => ({
                     length: styles.swiperContainer.width,  // 每个项目的固定宽度
                     offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
@@ -718,18 +720,23 @@ export default () => {
             </TestCase>
 
             <TestCase itShould="索引变化回调 (onChangeIndex)">
-              <View style={styles.swiperContainer}>
+            <View style={styles.swiperContainer}
+              onLayout={(event) => {
+                widthLayout = event.nativeEvent.layout.width;
+              }}>
                 <SwiperFlatListWithGestureHandler
                   data={swiperData.slice(0, 3)}
                   renderItem={renderSwiperItem}
                   showPagination
                   onChangeIndex={({ index, prevIndex }) => {
-                    console.log(`Index changed from ${prevIndex} to ${index}`);
-                    showToastMessage(`页面从 ${prevIndex} 切换到 ${index}`);
+                    if (prevIndex !== undefined && index !== undefined && prevIndex !== index) {
+                      console.log(`Index changed from ${prevIndex} to ${index}`);
+                      showToastMessage(`页面从 ${prevIndex} 切换到 ${index}`);
+                    }
                   }}
                   getItemLayout={(data, index) => ({
-                    length: styles.swiperContainer.width,  // 每个项目的固定宽度
-                    offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
+                    length: widthLayout,  // 每个项目的固定宽度
+                    offset: widthLayout * index,  // 累计偏移量 = 宽度 × 索引
                     index: index,
                   })}
                 />
@@ -756,7 +763,7 @@ export default () => {
             </TestCase>
 
             {/* Ref 控制测试 */}
-            <TestCase itShould="程序化控制 (使用Ref)">
+            <TestCase itShould="程序化控制 (使用Ref) + paginationTapDisabled={false}">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
                   showPagination
