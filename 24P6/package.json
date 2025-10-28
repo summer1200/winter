@@ -38,7 +38,7 @@
 	"text-shadow-component": "1.0.7",
 	"@react-native-oh-tpl/react-native-gesture-handler": "2.14.17-rc.2",
 	"react-native-swiper-flatlist":"3.2.5",
-	"@react-native-oh-tpl/react-native-appearance":"0.3.5-rc.1"
+	"@react-native-oh-tpl/react-native-appearance":"0.3.5-rc.2"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
