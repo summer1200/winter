@@ -1,47 +1,54 @@
-import React from 'react'
-import { View, Text, Button, Switch, StyleSheet, Alert } from 'react-native'
-import { TriangleColorPicker, toHsv, fromHsv } from 'react-native-color-picker'
+import React from 'react';
+import { View, Text, Button, Switch, StyleSheet, Alert } from 'react-native';
+import { TriangleColorPicker, toHsv, fromHsv } from 'react-native-color-picker';
 
 export class ExampleTriangle extends React.Component {
-
   constructor(...args) {
-    super(...args)
+    super(...args);
     this.state = {
       color: toHsv('green'),
       oldColor: 'purple',
       hideControls: false,
       isControlled: true,
-    }
-    this.onColorChange = this.onColorChange.bind(this)
+      uncontrolledDefaultColor: 'red',
+    };
+    this.onColorChange = this.onColorChange.bind(this);
   }
 
   onColorChange(color) {
     if (this.state.isControlled) {
-      this.setState({ color })
+      this.setState({ color });
     }
   }
 
   toggleOldColor = () => {
     this.setState(prevState => ({
-      oldColor: prevState.oldColor === 'purple' ? '#FFD700' : 'purple'
+      oldColor: prevState.oldColor === 'purple' ? '#FFD700' : 'purple',
     }));
-  }
+  };
+
+  toggleUncontrolledDefaultColor = () => {
+    this.setState(prevState => ({
+      uncontrolledDefaultColor:
+        prevState.uncontrolledDefaultColor === 'red' ? 'blue' : 'red',
+    }));
+  };
 
   render() {
     const hexColor = fromHsv(this.state.color);
 
     const pickerProps = {};
     if (this.state.isControlled) {
-      pickerProps.defaultColor = 'green'		
+      pickerProps.defaultColor = 'green';
       pickerProps.color = this.state.color;
       pickerProps.onColorChange = this.onColorChange;
     } else {
-      pickerProps.defaultColor = 'red';
+      pickerProps.defaultColor = this.state.uncontrolledDefaultColor;
     }
-	
+
     const customPickerStyle = {
       height: 400,
-      marginTop: 20,
+      marginTop: 5,
       marginBottom: 20,
 
       backgroundColor: '#2c2c2e',
@@ -50,41 +57,45 @@ export class ExampleTriangle extends React.Component {
       borderColor: '#555',
       
       padding: 15,
-      ...Platform.select({
-        ios: {
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 5 },
-          shadowOpacity: 0.3,
-          shadowRadius: 10,
-        },
-        android: {
-          elevation: 10,
-        },
-      }),
-    };	
-	
+    };
+
     return (
       <View style={styles.container}>
         <Text style={styles.title}>React Native Color Picker - Modified</Text>
-        
+
         <View style={styles.controls}>
           <View style={styles.controlRow}>
             <Text style={styles.controlText}>fromHsv Result:</Text>
-            <Text style={[styles.colorPreviewText, { color: this.state.isControlled ? hexColor : 'red' }]}>
+            <Text style={[styles.colorPreviewText, { color: this.state.isControlled ? hexColor : this.state.uncontrolledDefaultColor }]}>
               {this.state.isControlled ? hexColor : '(uncontrolled)'}
             </Text>
           </View>
 
           <View style={styles.controlRow}>
             <Text style={styles.controlText}>
-              Mode: {this.state.isControlled ? 'Controlled' : "Uncontrolled (defaultColor='red')"}
+              Mode: {this.state.isControlled ? 'Controlled' : `Uncontrolled (default='${this.state.uncontrolledDefaultColor}')`}
             </Text>
             <Switch
               value={this.state.isControlled}
-              onValueChange={isControlled => this.setState({ isControlled })}
+              onValueChange={isControlled => this.setState({ isControlled, color: toHsv('green') })}
             />
           </View>
-          
+
+          <View style={styles.controlRow}>
+            <Text style={styles.controlText}>
+              Toggle Uncontrolled Default (
+              <Text style={{ color: this.state.uncontrolledDefaultColor, fontWeight: 'bold' }}>
+                {this.state.uncontrolledDefaultColor}
+              </Text>
+              )
+            </Text>
+            <Switch
+              value={this.state.uncontrolledDefaultColor === 'blue'}
+              onValueChange={this.toggleUncontrolledDefaultColor}
+              disabled={this.state.isControlled}
+            />
+          </View>
+
           <View style={styles.controlRow}>
             <Text style={styles.controlText}>Toggle `hideControls`</Text>
             <Switch
@@ -100,7 +111,7 @@ export class ExampleTriangle extends React.Component {
         </View>
 
         <TriangleColorPicker
-          key={this.state.isControlled ? 'controlled' : 'uncontrolled'}
+          key={this.state.isControlled ? 'controlled' : `uncontrolled-${this.state.uncontrolledDefaultColor}`}
           {...pickerProps}
           oldColor={this.state.oldColor}
           hideControls={this.state.hideControls}
@@ -109,7 +120,7 @@ export class ExampleTriangle extends React.Component {
           style={customPickerStyle}
         />
       </View>
-    )
+    );
   }
 }
 
@@ -126,7 +137,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   controls: {
-    marginBottom: 20,
+    marginBottom: 5,
     padding: 10,
     backgroundColor: '#333',
     borderRadius: 8,

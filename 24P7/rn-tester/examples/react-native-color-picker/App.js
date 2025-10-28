@@ -4,7 +4,7 @@ import { Tester } from '@rnoh/testerino';
 import { ExampleVertical } from './src/Vertical';
 import { ExampleTriangle } from './src/Triangle';
 
-const TESTER_HEADER_HEIGHT = 160; 
+const TESTER_HEADER_HEIGHT = 140; 
 
 const examples = [
   { Component: ExampleVertical, title: 'vertical picker' },

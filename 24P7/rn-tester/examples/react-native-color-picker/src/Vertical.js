@@ -4,7 +4,6 @@ import { ColorPicker, toHsv, fromHsv } from 'react-native-color-picker';
 import { ColorPickerSlider } from './ColorPickerSlider';
 
 export class ExampleVertical extends React.Component {
-
   constructor(...args) {
     super(...args);
     this.state = {
@@ -12,6 +11,7 @@ export class ExampleVertical extends React.Component {
       oldColor: 'purple',
       isControlled: true,
       hideSliders: false,
+      uncontrolledDefaultColor: 'red',
     };
     this.onColorChange = this.onColorChange.bind(this);
   }
@@ -24,15 +24,16 @@ export class ExampleVertical extends React.Component {
 
   toggleOldColor = () => {
     this.setState(prevState => ({
-      oldColor: prevState.oldColor === 'purple' ? '#FFD700' : 'purple'
+      oldColor: prevState.oldColor === 'purple' ? '#FFD700' : 'purple',
     }));
-  }
+  };
 
-  toggleSliders = () => {
+  toggleUncontrolledDefaultColor = () => {
     this.setState(prevState => ({
-      hideSliders: !prevState.hideSliders
+      uncontrolledDefaultColor:
+        prevState.uncontrolledDefaultColor === 'red' ? 'blue' : 'red',
     }));
-  }
+  };
 
   render() {
     const hexColor = fromHsv(this.state.color);
@@ -43,52 +44,54 @@ export class ExampleVertical extends React.Component {
       pickerProps.color = this.state.color;
       pickerProps.onColorChange = this.onColorChange;
     } else {
-      pickerProps.defaultColor = 'red';
+      pickerProps.defaultColor = this.state.uncontrolledDefaultColor;
     }
-	
+
     const customPickerStyle = {
       height: 400,
-      marginTop: 20,
+      marginTop: 0,
       marginBottom: 20,
-
       backgroundColor: '#2c2c2e',
       borderRadius: 20,
       borderWidth: 1,
       borderColor: '#555',
-      
       padding: 15,
-      ...Platform.select({
-        ios: {
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 5 },
-          shadowOpacity: 0.3,
-          shadowRadius: 10,
-        },
-        android: {
-          elevation: 10,
-        },
-      }),
-    };	
+    };
 
     return (
       <View style={styles.container}>
         <Text style={styles.title}>React Native Color Picker - Modified</Text>
-        
+
         <View style={styles.controls}>
           <View style={styles.controlRow}>
             <Text style={styles.controlText}>fromHsv Result:</Text>
-            <Text style={[styles.colorPreviewText, { color: this.state.isControlled ? hexColor : 'red' }]}>
+            <Text style={[ styles.colorPreviewText, { color: this.state.isControlled ? hexColor : this.state.uncontrolledDefaultColor }, ]} >
               {this.state.isControlled ? hexColor : '(uncontrolled)'}
             </Text>
           </View>
 
           <View style={styles.controlRow}>
             <Text style={styles.controlText}>
-              Mode: {this.state.isControlled ? 'Controlled' : "Uncontrolled (defaultColor='red')"}
+              Mode: {this.state.isControlled ? 'Controlled' : `Uncontrolled (default='${this.state.uncontrolledDefaultColor}')`}
             </Text>
             <Switch
               value={this.state.isControlled}
-              onValueChange={isControlled => this.setState({ isControlled, color: toHsv('green') })}
+              onValueChange={isControlled => this.setState({ isControlled, color: toHsv('green') }) }
+            />
+          </View>
+
+          <View style={styles.controlRow}>
+            <Text style={styles.controlText}>
+              Uncontrolled Default (
+              <Text style={{ color: this.state.uncontrolledDefaultColor, fontWeight: 'bold' }}>
+                {this.state.uncontrolledDefaultColor}
+              </Text>
+              )
+            </Text>
+            <Switch
+              value={this.state.uncontrolledDefaultColor === 'blue'}
+              onValueChange={this.toggleUncontrolledDefaultColor}
+              disabled={this.state.isControlled}
             />
           </View>
 
@@ -98,12 +101,12 @@ export class ExampleVertical extends React.Component {
             </Text>
             <Switch
               value={!this.state.hideSliders}
-              onValueChange={showSliders => this.setState({ hideSliders: !showSliders })}
+              onValueChange={showSliders => this.setState({ hideSliders: !showSliders }) }
               trackColor={{ false: '#767577', true: '#81b0ff' }}
               thumbColor={this.state.hideSliders ? '#f5dd4b' : '#f4f3f4'}
             />
           </View>
-          
+
           <Button
             title={`Toggle 'oldColor' (Current: ${this.state.oldColor})`}
             onPress={this.toggleOldColor}
@@ -112,7 +115,7 @@ export class ExampleVertical extends React.Component {
         </View>
 
         <ColorPicker
-          key={`${this.state.isControlled ? 'controlled' : 'uncontrolled'}-${this.state.hideSliders}`}
+          key={`${ this.state.isControlled ? 'controlled' : `uncontrolled-${this.state.uncontrolledDefaultColor}` }-${this.state.hideSliders}`}
           {...pickerProps}
           oldColor={this.state.oldColor}
           onColorSelected={color => Alert.alert('Color selected:', color)}
@@ -121,7 +124,6 @@ export class ExampleVertical extends React.Component {
           sliderComponent={this.state.hideSliders ? undefined : ColorPickerSlider}
           style={customPickerStyle}
         />
-        
       </View>
     );
   }
@@ -131,7 +133,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    backgroundColor: '#212021'
+    backgroundColor: '#212021',
   },
   title: {
     color: 'white',
@@ -140,7 +142,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   controls: {
-    marginBottom: 20,
+    marginBottom: 10,
     padding: 10,
     backgroundColor: '#333',
     borderRadius: 8,
@@ -152,7 +154,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   controlText: {
-    color: 'white'
+    color: 'white',
   },
   colorPreviewText: {
     color: 'white',
@@ -172,5 +174,5 @@ const styles = StyleSheet.create({
     color: '#ccc',
     fontSize: 12,
     marginBottom: 5,
-  }
+  },
 });
