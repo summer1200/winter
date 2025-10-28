@@ -37,8 +37,7 @@ export function AgendaExample3() {
     }, []);
 
 
-    return
-    <ScrollView style={styles.container}
+    return <ScrollView style={styles.container}
         scrollEnabled={false}
     >
 
