@@ -99,7 +99,7 @@ export default () => {
                 vertical={false}
                 getItemLayout={(data, index) => ({
                   length: styles.swiperContainer.width,  // 每个项目的固定宽度
-                  offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
+                  offset: styles.swiperContainer.width * index + 2,  // 累计偏移量 = 宽度 × 索引
                   index: index,
                 })}
               />
@@ -833,9 +833,7 @@ const styles = StyleSheet.create({
   swiperContainer: {
     width: width * 0.7,
     height: height * 0.3,
-    marginVertical: 20,
     alignSelf: 'center',
-    borderWidth: 1,
     borderColor: '#ddd',
     borderRadius: 10,
   },
