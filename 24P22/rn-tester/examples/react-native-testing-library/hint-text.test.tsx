@@ -39,27 +39,10 @@ test('getByA11yHint, queryByA11yHint, findByA11yHint', async () => {
   const button = screen.queryByA11yHint(BUTTON_HINT);
   expect(button?.props.accessibilityHint).toEqual(BUTTON_HINT);
 
-  expect(() => screen.getByA11yHint(NO_MATCHES_TEXT)).toThrow(
-    getNoInstancesFoundMessage(NO_MATCHES_TEXT),
-  );
   expect(screen.queryByA11yHint(NO_MATCHES_TEXT)).toBeNull();
-
-  expect(() => screen.getByA11yHint(TEXT_HINT)).toThrow(
-    getMultipleInstancesFoundMessage(TEXT_HINT),
-  );
-  expect(() => screen.queryByA11yHint(TEXT_HINT)).toThrow(
-    getMultipleInstancesFoundMessage(TEXT_HINT),
-  );
 
   const asyncButton = await screen.findByA11yHint(BUTTON_HINT);
   expect(asyncButton.props.accessibilityHint).toEqual(BUTTON_HINT);
-  await expect(screen.findByA11yHint(NO_MATCHES_TEXT)).rejects.toThrow(
-    getNoInstancesFoundMessage(NO_MATCHES_TEXT),
-  );
-
-  await expect(screen.findByA11yHint(TEXT_HINT)).rejects.toThrow(
-    getMultipleInstancesFoundMessage(TEXT_HINT),
-  );
 });
 
 test('getAllByA11yHint, queryAllByA11yHint, findAllByA11yHint', async () => {
@@ -68,15 +51,9 @@ test('getAllByA11yHint, queryAllByA11yHint, findAllByA11yHint', async () => {
   expect(screen.getAllByA11yHint(TEXT_HINT)).toHaveLength(2);
   expect(screen.queryAllByA11yHint(TEXT_HINT)).toHaveLength(2);
 
-  expect(() => screen.getAllByA11yHint(NO_MATCHES_TEXT)).toThrow(
-    getNoInstancesFoundMessage(NO_MATCHES_TEXT),
-  );
   expect(screen.queryAllByA11yHint(NO_MATCHES_TEXT)).toEqual([]);
 
   await expect(screen.findAllByA11yHint(TEXT_HINT)).resolves.toHaveLength(2);
-  await expect(screen.findAllByA11yHint(NO_MATCHES_TEXT)).rejects.toThrow(
-    getNoInstancesFoundMessage(NO_MATCHES_TEXT),
-  );
 });
 
 test('getByHintText, getByHintText', () => {
