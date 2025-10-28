@@ -24,7 +24,7 @@ const Components: Array<RNTesterModuleInfo> = [
   {
     key: 'react-native-video',
     category: 'Basic',
-    module: require('../examples/react-native-video/test/index'),
+    module: require('../examples/react-native-video-6.13.0/TestVideo'),
   },
   {
     key: 'react-native-harmony-screens',
