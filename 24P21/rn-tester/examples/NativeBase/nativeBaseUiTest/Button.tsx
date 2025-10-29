@@ -203,10 +203,10 @@ const ButtonTest = () => {
                   button内部文本显示
                 </Button>
                 <Button
+                  backgroundColor= 'gray.300'
                   _text={{
                     color: 'gray.600',
                     fontSize: '20',
-                    backgroundColor: 'gray.100',
                   }}>
                   button内部文本显示
                 </Button>

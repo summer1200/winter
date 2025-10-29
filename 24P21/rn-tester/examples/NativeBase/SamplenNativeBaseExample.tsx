@@ -55,12 +55,12 @@ import FlatListt from './nativeBaseUiTest/FlatList';
 import HiddenColorMode from './nativeBaseUiTest/HiddenColorMode';
 import {NavigationContainer, Page} from './nativeBaseUiTest/Navigation';
 import {PortalProvider} from '@gorhom/portal';
-import {NativeBaseProvider} from 'native-base';
+// import {NativeBaseProvider} from 'native-base';
 
 const SampleNativeBaseExample = () => {
   return (
-    <NativeBaseProvider>
-      <SafeAreaView>
+    // <NativeBaseProvider>
+      <SafeAreaView style={{flex: 1}}>
         <NavigationContainer>
           <PortalProvider>
             <Page name="HiddenColorMode">
@@ -227,7 +227,7 @@ const SampleNativeBaseExample = () => {
           </PortalProvider>
         </NavigationContainer>
       </SafeAreaView>
-    </NativeBaseProvider>
+    // </NativeBaseProvider>
   );
 };
 
