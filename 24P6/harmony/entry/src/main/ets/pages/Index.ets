@@ -15,6 +15,7 @@ import { createRNPackages } from '../RNPackagesFactory';
 import { RNCPicker, PICKER_TYPE } from "@react-native-oh-tpl/picker"
 import { RNCSearchBar } from "@react-native-oh-tpl/react-native-search-bar"
 import { VisionCameraView } from "@react-native-oh-tpl/react-native-vision-camera";
+import { LOTTIE_TYPE, LottieAnimationView } from '@react-native-oh-tpl/lottie-react-native';
 
 
 const arkTsComponentNames: Array<string> = [
@@ -23,7 +24,8 @@ const arkTsComponentNames: Array<string> = [
   "PropsDisplayer",
   VisionCameraView.NAME,
   PICKER_TYPE,
-  RNCSearchBar.NAME
+  RNCSearchBar.NAME,
+  LOTTIE_TYPE,
 ];
 
 @Builder
@@ -44,6 +46,12 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
     }
     if (ctx.componentName === PICKER_TYPE) {
       RNCPicker({
+        ctx: ctx.rnComponentContext,
+        tag: ctx.tag
+      })
+    }
+    if (ctx.componentName === LOTTIE_TYPE) {
+      LottieAnimationView({
         ctx: ctx.rnComponentContext,
         tag: ctx.tag
       })

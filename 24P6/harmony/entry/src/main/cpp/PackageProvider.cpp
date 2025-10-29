@@ -7,6 +7,7 @@
 #include "PickerPackage.h"
 #include "VisionCameraPackage.h"
 #include "GestureHandlerPackage.h"
+#include "LottieAnimationViewPackage.h"
 
 using namespace rnoh;
 
@@ -21,5 +22,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 	std::make_shared<PickerPackage>(ctx),
     std::make_shared<VisionCameraPackage>(ctx),
     std::make_shared<GestureHandlerPackage>(ctx),
+    std::make_shared<LottieAnimationViewPackage>(ctx),
   };
 } 
