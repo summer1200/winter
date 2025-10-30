@@ -36,7 +36,9 @@ export class ExampleTriangle extends React.Component {
 
   render() {
     const hexColor = fromHsv(this.state.color);
-
+    const reConvertedHsv = toHsv(hexColor);
+	const originalHsvString = `h: ${this.state.color.h.toFixed(0)}, s: ${this.state.color.s.toFixed(2)}, v: ${this.state.color.v.toFixed(2)}`;
+    const reConvertedHsvString = `h: ${reConvertedHsv.h.toFixed(0)}, s: ${reConvertedHsv.s.toFixed(2)}, v: ${reConvertedHsv.v.toFixed(2)}`;
     const pickerProps = {};
     if (this.state.isControlled) {
       pickerProps.defaultColor = 'green';
@@ -61,8 +63,6 @@ export class ExampleTriangle extends React.Component {
 
     return (
       <View style={styles.container}>
-        <Text style={styles.title}>React Native Color Picker - Modified</Text>
-
         <View style={styles.controls}>
           <View style={styles.controlRow}>
             <Text style={styles.controlText}>fromHsv Result:</Text>
@@ -79,6 +79,12 @@ export class ExampleTriangle extends React.Component {
               value={this.state.isControlled}
               onValueChange={isControlled => this.setState({ isControlled, color: toHsv('green') })}
             />
+          </View>
+
+          <View style={styles.controlRow}>
+            <Text style={styles.colorPreviewText}>
+              {this.state.isControlled ? reConvertedHsvString : '(uncontrolled)'}
+            </Text>
           </View>
 
           <View style={styles.controlRow}>
