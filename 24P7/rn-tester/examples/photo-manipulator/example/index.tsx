@@ -90,13 +90,13 @@ const EXAMPLES: Example[] = [
 
   {
     id: 'originalBmpJpegImage',
-    title: 'Source Image Jpeg & bmp',
+    title: 'Source Image Jpeg',
     description: 'Original Source Image size 1120 * 800',
     render: () => <Image {...ImageResultProps} source={{ uri: IMAGEBMPANDJPEG }} />,
   },
   {
     id: 'overlayBmpJpegImage',
-    title: 'Overlay Image Jpeg & bmp',
+    title: 'Overlay Image Jpeg',
     description: 'Overlay Image size 200 * 141',
     render: () => (
       <Image
@@ -108,43 +108,43 @@ const EXAMPLES: Example[] = [
   },
   {
     id: 'exampleBmpJpegFlip',
-    title: 'flipImage() Jpeg & bmp',
+    title: 'flipImage() Jpeg',
     description: 'Flip image horizontally of vertically',
     render: () => <ExampleBmpJpegFlip />,
   },
   {
     id: 'exampleBmpJpegRotate',
-    title: 'rotateImage() Jpeg & bmp',
+    title: 'rotateImage() Jpeg',
     description: 'Rotate image 90°, 180° or 270°',
     render: () => <ExampleBmpJpegRotate />,
   },
   {
     id: 'exampleBmpJpegOverlayImage',
-    title: 'overlayImage() Jpeg & bmp',
+    title: 'overlayImage() Jpeg',
     description: 'Overlay image to background image at 30, 65',
     render: () => <ExampleBmpJpegOverlayImage />,
   },
   {
     id: 'exampleBmpJpegPrintText',
-    title: 'printText() Jpeg & bmp',
+    title: 'printText() Jpeg',
     description: 'Print text into image',
     render: () => <ExampleBmpJpegPrintText />,
   },
   {
     id: 'exampleBmpJpegCrop',
-    title: 'crop() Jpeg & bmp',
+    title: 'crop() Jpeg',
     description: 'Crop Image & Resize if specified targetSize',
     render: () => <ExampleBmpJpegCrop />,
   },
   {
     id: 'exampleBmpJpegOptimize',
-    title: 'optimize() Jpeg & bmp',
+    title: 'optimize() Jpeg',
     description: 'Reduce image quality',
     render: () => <ExampleBmpJpegOptimize />,
   },
   {
     id: 'exampleBmpJpegBatch',
-    title: 'batch() Jpeg & bmp',
+    title: 'batch() Jpeg',
     description: 'Do everything in one operation',
     render: () => <ExampleBmpJpegBatch />,
   },
