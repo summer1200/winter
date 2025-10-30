@@ -149,7 +149,6 @@ export default function() {
                 </TestCase>
                 </TestSuite>
                 <TestSuite name="ForeiginObject_Test">
-
                 <TestCase
                     itShould="case 4: test ForeignObject prop x change width : 30, height: 10">
                         <Svg width={200} height={150}>
@@ -420,6 +419,225 @@ export default function() {
 
                     </View>
                 </TestCase>  
+                </TestSuite>
+                
+                <TestSuite name="ForeiginObject_Test">
+                <TestCase
+                    itShould="case 10: test ForeignObject string vaule :x = 0%; y= %0,width = 100%,height = 100%">
+                <Svg width={200} height={150}>
+                <Defs>
+                        <LinearGradient
+                            id="Gradient"
+                            gradientUnits="userSpaceOnUse"
+                            x1="0"
+                            y1="0"
+                            x2="800"
+                            y2="0">
+                            <Stop offset="0" stopColor="white" stopOpacity="0.2" />
+                            <Stop offset="1" stopColor="white" stopOpacity="1" />
+                            </LinearGradient>
+
+                       <Mask
+                            id="MyMask"
+                            x="0"
+                            y="0"
+                            width="800"
+                            height="300">
+                            <Rect
+                                x="0"
+                                y="0"
+                                width="800"
+                                height="300"
+                                fill="red"
+                            />
+                            </Mask>    
+                </Defs>
+                <G mask="url(#MyMask)">
+                    <Circle cx={50} cy={70} r={65} fill={'#bbb'} />
+                    <ForeignObject x={"0%"} y={"0%"} width={"100%"} height={"100%"}>
+                            <View style={{ width: 100, height: 100, transform: [] ,flexDirection:'column'}}>
+                                <Text style={{ color: 'blue' }}>Testing</Text>
+                                <Text style={{ color: 'green' }}>Testing2</Text>
+                            </View>
+                            </ForeignObject>
+                </G>
+                </Svg>
+                </TestCase>
+                </TestSuite>
+
+                <TestSuite name="ForeiginObject_Test">
+                <TestCase
+                    itShould="case 11: test ForeignObject string vaule prop x change x : 10%">
+                        <Svg width={200} height={150}>
+                        <Defs>
+                            <LinearGradient
+                                id="Gradient"
+                                gradientUnits="userSpaceOnUse"
+                                x1="0"
+                                y1="0"
+                                x2="800"
+                                y2="0">
+                                <Stop offset="0" stopColor="white" stopOpacity="0.2" />
+                                <Stop offset="1" stopColor="white" stopOpacity="1" />
+                                </LinearGradient>
+
+                            <Mask
+                                id="MyMask"
+                                x="0"
+                                y="0"
+                                width="800"
+                                height="300">
+                                <Rect
+                                    x="0"
+                                    y="0"
+                                    width="800"
+                                    height="300"
+                                    fill="red"
+                                />
+                            </Mask>    
+                        </Defs>
+                <G mask="url(#MyMask)">
+                    <Circle cx={50} cy={70} r={65} fill={'#bbb'} />
+                    <ForeignObject x={"10%"} y={0} width={100} height={100}>
+                            <View style={{ width: 100, height: 100, transform: [] ,flexDirection:'column'}}>
+                                <Text style={{ color: 'blue' }}>Testing</Text>
+                                <Text style={{ color: 'green' }}>Testing2</Text>
+                            </View>
+                            </ForeignObject>
+                </G>
+                        </Svg>
+                </TestCase>
+                </TestSuite>
+                <TestSuite name="ForeiginObject_Test">
+                <TestCase
+                    itShould="case 12: test ForeignObject string vaule prop y change y : 20%">
+                        <Svg width={200} height={150}>
+                        <Defs>
+                            <LinearGradient
+                                id="Gradient"
+                                gradientUnits="userSpaceOnUse"
+                                x1="0"
+                                y1="0"
+                                x2="800"
+                                y2="0">
+                                <Stop offset="0" stopColor="white" stopOpacity="0.2" />
+                                <Stop offset="1" stopColor="white" stopOpacity="1" />
+                                </LinearGradient>
+
+                            <Mask
+                                id="MyMask"
+                                x="0"
+                                y="0"
+                                width="800"
+                                height="300">
+                                <Rect
+                                    x="0"
+                                    y="0"
+                                    width="800"
+                                    height="300"
+                                    fill="red"
+                                />
+                            </Mask>    
+                        </Defs>
+                <G mask="url(#MyMask)">
+                    <Circle cx={50} cy={70} r={65} fill={'#bbb'} />
+                    <ForeignObject x={"10%"} y={"20%"} width={100} height={100}>
+                            <View style={{ width: 100, height: 100, transform: [] ,flexDirection:'column'}}>
+                                <Text style={{ color: 'blue' }}>Testing</Text>
+                                <Text style={{ color: 'green' }}>Testing2</Text>
+                            </View>
+                            </ForeignObject>
+                </G>
+                        </Svg>
+                </TestCase>
+                </TestSuite>
+
+                <TestSuite name="ForeiginObject_Test">
+                <TestCase
+                    itShould="case 13: test ForeignObject string vaule x = 0%; y= %0,width = 10%,height = 100%">
+                <Svg width={200} height={150}>
+                <Defs>
+                        <LinearGradient
+                            id="Gradient"
+                            gradientUnits="userSpaceOnUse"
+                            x1="0"
+                            y1="0"
+                            x2="800"
+                            y2="0">
+                            <Stop offset="0" stopColor="white" stopOpacity="0.2" />
+                            <Stop offset="1" stopColor="white" stopOpacity="1" />
+                            </LinearGradient>
+
+                       <Mask
+                            id="MyMask"
+                            x="0"
+                            y="0"
+                            width="800"
+                            height="300">
+                            <Rect
+                                x="0"
+                                y="0"
+                                width="800"
+                                height="300"
+                                fill="red"
+                            />
+                            </Mask>    
+                </Defs>
+                <G mask="url(#MyMask)">
+                    <Circle cx={50} cy={70} r={65} fill={'#bbb'} />
+                    <ForeignObject x={"0%"} y={"0%"} width={"10%"} height={"100%"}>
+                            <View style={{ width: 100, height: 100, transform: [] ,flexDirection:'column'}}>
+                                <Text style={{ color: 'blue' }}>Testing</Text>
+                                <Text style={{ color: 'green' }}>Testing2</Text>
+                            </View>
+                            </ForeignObject>
+                </G>
+                </Svg>
+                </TestCase>
+                </TestSuite>
+
+                <TestSuite name="ForeiginObject_Test">
+                <TestCase
+                    itShould="case 13: test ForeignObject string vaule x = 0%; y= %0,width = 10%,height = 20%">
+                <Svg width={200} height={150}>
+                <Defs>
+                        <LinearGradient
+                            id="Gradient"
+                            gradientUnits="userSpaceOnUse"
+                            x1="0"
+                            y1="0"
+                            x2="800"
+                            y2="0">
+                            <Stop offset="0" stopColor="white" stopOpacity="0.2" />
+                            <Stop offset="1" stopColor="white" stopOpacity="1" />
+                            </LinearGradient>
+
+                       <Mask
+                            id="MyMask"
+                            x="0"
+                            y="0"
+                            width="800"
+                            height="300">
+                            <Rect
+                                x="0"
+                                y="0"
+                                width="800"
+                                height="300"
+                                fill="red"
+                            />
+                            </Mask>    
+                </Defs>
+                <G mask="url(#MyMask)">
+                    <Circle cx={50} cy={70} r={65} fill={'#bbb'} />
+                    <ForeignObject x={"0%"} y={"0%"} width={"10%"} height={"20%"}>
+                            <View style={{ width: 100, height: 100, transform: [] ,flexDirection:'column'}}>
+                                <Text style={{ color: 'blue' }}>Testing</Text>
+                                <Text style={{ color: 'green' }}>Testing2</Text>
+                            </View>
+                            </ForeignObject>
+                </G>
+                </Svg>
+                </TestCase>
                 </TestSuite>
             </ScrollView>
         </Tester>
