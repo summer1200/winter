@@ -13,7 +13,7 @@ const getItemData = (() => {
     return {
       id,
       text: Math.random(),
-      image_path: '',
+      image_path: require('./Saber.jpg'),
       height,
       width,
     };
@@ -114,7 +114,7 @@ const renderItem = item => {
 
   return (
     <View style={{ marginHorizontal: 5, paddingTop: 10 }}>
-      <Image source={require('./ladyGirl.png')} style={{ height: item.height ,width: `100%` }}  />
+      <Image source={item.image_path} style={{ height: item.height ,width: `100%` }}  />
       <Text>ID:{item.id}</Text>
       <Text>{item.text}</Text>
     </View>
