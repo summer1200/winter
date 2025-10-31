@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, Text, Button, PixelRatio } from "react-native";
-import {TestCase, Tester} from "@rnoh/testerino"
+import {TestCase, Tester, TestSuite} from "@rnoh/testerino"
 import { getStatusBarHeight } from 'react-native-status-bar-height';
 
 const App = (props) => {
@@ -13,6 +13,7 @@ const App = (props) => {
   
   return (
     <Tester style={{flex: 1 , marginTop: 30}}>
+      <TestSuite name='getstatusbarHeight'>
         <TestCase itShould={"getstatusbarHeight"}>
           <View style={{ margin: 50, flexDirection: "column", justifyContent: "center" }}>
             <View>
@@ -25,6 +26,7 @@ const App = (props) => {
             </View>
           </View>
         </TestCase>
+      </TestSuite>
     </Tester>
   );
 };
