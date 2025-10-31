@@ -37,7 +37,7 @@ export const PickerExample = () => {
             <LableAndValueTest />
           </TestCase>
 
-          <TestCase itShould="render a Picker to test onChange">
+          <TestCase itShould="render a Picker to test onValueChange">
             <OnChangeTest />
           </TestCase>
         </TestSuite>
