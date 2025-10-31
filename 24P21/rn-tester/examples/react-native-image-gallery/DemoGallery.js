@@ -23,7 +23,7 @@ const dataImage = [
     },
     {
         caption: 'Caption 2',
-        source: { uri: 'https://p0.ssl.qhimgs1.com/sdr/400__/t0461b1cfd7e4ef2b66.jpg' },
+        source: require('./static/images/rou.jpg'),
         dimensions: { width: 1200, height: 800 }
     },
     {
@@ -32,9 +32,32 @@ const dataImage = [
         dimensions: { width: 540, height: 720 },
         width: "100%", height: "100%",
     },
-    { caption: 'Caption 4', source: { uri: 'https://img.zcool.cn/community/01d191576ccecb0000018c1b64e382.jpg@1280w_1l_2o_100sh.jpg' } },
-    { caption: 'Caption 5', source: { uri: 'https://octodex.github.com/images/Robotocat.png' } },
-    { caption: 'Caption 6', source: { uri: 'https://res6.vmallres.com/pimages//uomcdn/CN/pms/202210/gbom/6942103100642/800_800_5F6A0ADEF3722AEE3026EE7DD5457F62mp_tds.png' } }
+    {
+        caption: 'Caption 4',
+        source: require('./static/images/canyong.jpg'),
+    },
+    {
+        caption: 'Caption 5',
+        source: require('./static/images/mao.jpg')
+    },
+    {
+        caption: 'Caption 6',
+        source: require('./static/images/diannao.jpg')
+    },
+    // {
+    //     caption: 'Caption 2',
+    //     source: { uri: 'https://p0.ssl.qhimgs1.com/sdr/400__/t0461b1cfd7e4ef2b66.jpg' },
+    //     dimensions: { width: 1200, height: 800 }
+    // },
+    // {
+    //     caption: 'Caption 3',
+    //     source: require('./static/images/placehold.jpg'),
+    //     dimensions: { width: 540, height: 720 },
+    //     width: "100%", height: "100%",
+    // },
+    // { caption: 'Caption 4', source: { uri: 'https://img.zcool.cn/community/01d191576ccecb0000018c1b64e382.jpg@1280w_1l_2o_100sh.jpg' } },
+    // { caption: 'Caption 5', source: { uri: 'https://octodex.github.com/images/Robotocat.png' } },
+    // { caption: 'Caption 6', source: { uri: 'https://res6.vmallres.com/pimages//uomcdn/CN/pms/202210/gbom/6942103100642/800_800_5F6A0ADEF3722AEE3026EE7DD5457F62mp_tds.png' } }
 ]
 
 
