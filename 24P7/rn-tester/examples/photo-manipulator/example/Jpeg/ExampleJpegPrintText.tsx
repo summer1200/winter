@@ -16,7 +16,7 @@ export default React.memo(function ExamplePrintText() {
 
   React.useEffect(() => {
     const operation = async () => {
-      setImage(await PhotoManipulator.printText(IMAGE, texts()));
+      setImage(await PhotoManipulator.printText(IMAGE, texts(), MimeType.JPEG));
       setImagePng(
         await PhotoManipulator.printText(IMAGE, texts(), MimeType.PNG)
       );
@@ -28,7 +28,7 @@ export default React.memo(function ExamplePrintText() {
   return (
     <>
       {typeof image === 'string' ? (
-        <Text style={styles.exampleDescription}>JPEG</Text>
+        <Text style={styles.exampleDescription}>JPEG & {image}</Text>
       ) : null}
       {typeof image === 'string' ? (
         <Image
@@ -38,7 +38,7 @@ export default React.memo(function ExamplePrintText() {
         />
       ) : null}
       {typeof imagePng === 'string' ? (
-        <Text style={styles.exampleDescription}>PNG</Text>
+        <Text style={styles.exampleDescription}>PNG & {image}</Text>
       ) : null}
       {typeof imagePng === 'string' ? (
         <Image

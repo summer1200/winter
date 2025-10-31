@@ -15,7 +15,7 @@ export default React.memo(function ExampleOverlayImage() {
         await PhotoManipulator.overlayImage(IMAGE, OVERLAY, {
           x: 800 - 200 - 10,
           y: 600 - 141 - 10,
-        })
+        }, MimeType.JPEG)
       );
       setImagePng(
         await PhotoManipulator.overlayImage(
@@ -34,7 +34,7 @@ export default React.memo(function ExampleOverlayImage() {
     <>
    
       {typeof image === 'string' ? (
-        <Text style={styles.exampleDescription}>JPEG</Text>
+        <Text style={styles.exampleDescription}>JPEG & {image}</Text>
         
       ) : null}
       {typeof image === 'string' ? (
@@ -46,7 +46,7 @@ export default React.memo(function ExampleOverlayImage() {
         />
       ) : null}
       {typeof imagePng === 'string' ? (
-        <Text style={styles.exampleDescription}>PNG</Text>
+        <Text style={styles.exampleDescription}>PNG & {imagePng}</Text>
       ) : null}
       {typeof imagePng === 'string' ? (
         <Image
