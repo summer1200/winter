@@ -5,38 +5,40 @@ import BottomTabs from '../src/BottomTabs';
 import BottomTabsCustom from '../src/BottomTabsCustom';
 import MaterialTopTabs from '../src/MaterialTopTabs';
 import MaterialTopCustomTabs from '../src/MaterialTopCustomTabs';
-import { Tester, TestCase } from '@rnoh/testerino';
+import { Tester, TestCase, TestSuite } from '@rnoh/testerino';
 
 export const HomeScreen = ({ navigation }) => (
   <View style={styles.home}>
     <Tester>
-      <Text style={styles.labelText}>React Navigation Tabs</Text>
-      <View style={styles.buttonMargin}></View>
-      <TestCase itShould={'createMaterialTopTabNavigator'}>
-        <Button
-          title="createMaterialTopTabNavigator"
-          onPress={() => navigation.navigate('Top')}/>
-      </TestCase>
-      <View style={styles.buttonMargin}></View>
-      <TestCase itShould={'createMaterialTopTabNavigator custom'}>
-        <Button
-          title="createMaterialTopTabNavigator custom"
-          onPress={() => navigation.navigate('TopCus')}/>
-      </TestCase>
-      <View style={styles.buttonMargin}></View>
-      <TestCase>
-        <Button
-          title="createBottomTabNavigator"
-          onPress={() => {
-            navigation.navigate('Bottom');
-          }}/>
-      </TestCase>
-      <View style={styles.buttonMargin}></View>
-      <TestCase>
-        <Button
-          title="createBottomTabNavigator custom"
-          onPress={() => navigation.navigate('BottomCus')}/>
-      </TestCase>
+      <TestSuite name="tabs">
+        <Text style={styles.labelText}>React Navigation Tabs</Text>
+        <View style={styles.buttonMargin}></View>
+        <TestCase itShould={'createMaterialTopTabNavigator'}>
+          <Button
+            title="createMaterialTopTabNavigator"
+            onPress={() => navigation.navigate('Top')}/>
+        </TestCase>
+        <View style={styles.buttonMargin}></View>
+        <TestCase itShould={'createMaterialTopTabNavigator custom'}>
+          <Button
+            title="createMaterialTopTabNavigator custom"
+            onPress={() => navigation.navigate('TopCus')}/>
+        </TestCase>
+        <View style={styles.buttonMargin}></View>
+        <TestCase itShould={'createBottomTabNavigator'}>
+          <Button
+            title="createBottomTabNavigator"
+            onPress={() => {
+              navigation.navigate('Bottom');
+            }}/>
+        </TestCase>
+        <View style={styles.buttonMargin}></View>
+        <TestCase itShould={'createBottomTabNavigator custom'}>
+          <Button
+            title="createBottomTabNavigator custom"
+            onPress={() => navigation.navigate('BottomCus')}/>
+        </TestCase>
+      </TestSuite>
     </Tester>
   </View>
 );
