@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, View,Button} from 'react-native';
-import { ToastComponent,BaseComponent } from 'react-native-pickers';
+import { ToastComponent,BaseComponent } from '@react-native-oh-tpl/react-native-pickers';
 import {Tester, TestSuite} from '@rnoh/testerino';
 import {tester_change} from './utilCompant';
 

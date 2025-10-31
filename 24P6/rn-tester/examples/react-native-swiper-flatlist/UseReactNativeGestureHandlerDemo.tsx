@@ -70,9 +70,7 @@ const styles = StyleSheet.create({
     swiperContainer: {
         width: width * 0.7,
         height: height * 0.3,
-        marginVertical: 20,
         alignSelf: 'center',
-        borderWidth: 1,
         borderColor: '#ddd',
         borderRadius: 10,
     },

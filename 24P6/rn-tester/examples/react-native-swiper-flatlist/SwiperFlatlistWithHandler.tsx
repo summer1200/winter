@@ -22,8 +22,10 @@ export default () => {
   const scrollRef2 = React.useRef<React.ComponentRef<typeof SwiperFlatListWithGestureHandler>>(null);
   const scrollRef3 = React.useRef<React.ComponentRef<typeof SwiperFlatListWithGestureHandler>>(null);
   const scrollRef4 = React.useRef<React.ComponentRef<typeof SwiperFlatListWithGestureHandler>>(null);
-
-
+  const scrollRef5 = React.useRef<React.ComponentRef<typeof SwiperFlatListWithGestureHandler>>(null);
+  const scrollRef6 = React.useRef<React.ComponentRef<typeof SwiperFlatListWithGestureHandler>>(null);
+  const scrollRef7 = React.useRef<React.ComponentRef<typeof SwiperFlatListWithGestureHandler>>(null);
+  const scrollRef8 = React.useRef<React.ComponentRef<typeof SwiperFlatListWithGestureHandler>>(null);
   const goToLastIndex = () => {
     scrollRef.current?.goToLastIndex();
   };
@@ -45,16 +47,8 @@ export default () => {
   const [currentIndex2, setCurrentIndex2] = React.useState(0);
   const [currentIndex3, setCurrentIndex3] = React.useState(0);
   const [currentIndex4, setCurrentIndex4] = React.useState(0);
-  const [toastMessage, setToastMessage] = React.useState<string>('');
-  const [showToast, setShowToast] = React.useState<boolean>(false);
-
-  const showToastMessage = (message: string) => {
-    setToastMessage(message);
-    setShowToast(true);
-    setTimeout(() => {
-      setShowToast(false);
-    }, 1500);
-  };
+  const [currentIndex5, setCurrentIndex5] = React.useState(0);
+  const [currentIndex6, setCurrentIndex6] = React.useState(0);
 
   const renderSwiperItem = ({ item }) => (
     <View style={[styles.swiperItem, { backgroundColor: item.backgroundColor }]}>
@@ -62,25 +56,24 @@ export default () => {
     </View>
   );
 
-  // 处理可视项变化
-  const handleViewableItemsChanged = React.useCallback(({ viewableItems }) => {
-    if (viewableItems.length > 0) {
-      console.log('可视项:', viewableItems[0].index);
-      showToastMessage(`可视项:${viewableItems[0].index}`)
-    }
-  }, []);
-
-  const handlePaginationPress = () => {
-    console.log('用户点击了');
-    showToastMessage(`用户点击了分页器`)
-    // 可以在这里添加额外的业务逻辑
+  const data = Array.from({ length: 50 }, (_, i) => `Page ${i + 1}`);
+  const swiperRef = React.useRef<React.ComponentRef<typeof SwiperFlatListWithGestureHandler>>(null);
+  const swiperRef2 = React.useRef<React.ComponentRef<typeof SwiperFlatListWithGestureHandler>>(null);
+  const renderItem = ({ item, index }) => {
+    return (
+      <View style={[styles.swiperItem, {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: index % 2 === 0 ? '#f0f0f0' : '#e0e0e0' // 交替背景色便于区分
+      }]}>
+        <Text style={{ fontSize: 24 }}>{item}</Text>
+        <Text style={{ fontSize: 12, color: 'red', marginTop: 10 }}>
+          索引: {index}
+        </Text>
+      </View>
+    );
   };
-
-  // 处理滚动结束
-  const handleMomentumScrollEnd = React.useCallback((event) => {
-    console.log('滚动结束事件:', event);
-    showToastMessage(`滚动结束事件`)
-  }, []);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -146,7 +139,7 @@ export default () => {
                 />
               </View>
             </TestCase>
-            <TestCase itShould="自定义起始索引 (index=2)  + showPagination = {false}">
+            <TestCase itShould="自定义起始索引 (index=2)  + showPagination = {false} + data = 5">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
                   data={swiperData}
@@ -176,13 +169,14 @@ export default () => {
                 />
               </View>
             </TestCase>
-            <TestCase itShould="预渲染所有项目 (renderAll={true})  + data = 5">
+            <TestCase itShould="预渲染所有项目 (renderAll={true})">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
-                  data={swiperData}
-                  renderItem={renderSwiperItem}
+                  ref={swiperRef}
                   renderAll={true}
+                  data={data}
                   showPagination
+                  renderItem={renderItem}
                   getItemLayout={(data, index) => ({
                     length: styles.swiperContainer.width,  // 每个项目的固定宽度
                     offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
@@ -191,12 +185,14 @@ export default () => {
                 />
               </View>
             </TestCase>
-            <TestCase itShould="不预渲染所有项目 (renderAll={false})  + data = 5">
+            <TestCase itShould="不预渲染所有项目 (renderAll={false})">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
-                  data={swiperData}
+                  ref={swiperRef2}
                   renderAll={false}
+                  data={data}
                   showPagination
+                  renderItem={renderItem}
                   getItemLayout={(data, index) => ({
                     length: styles.swiperContainer.width,  // 每个项目的固定宽度
                     offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
@@ -347,102 +343,62 @@ export default () => {
                 />
               </View>
             </TestCase>
-
-            <TestCase itShould="自定义可视项配置 (viewabilityConfig minimumViewTime: 500,waitForInteraction: false) + itemVisiblePercentThreshold: 80">
-              <View style={styles.swiperContainer}>
-                <SwiperFlatListWithGestureHandler
-                  data={swiperData}
-                  renderItem={renderSwiperItem}
-                  showPagination
-                  viewabilityConfig={{
-                    minimumViewTime: 500,
-                    waitForInteraction: false,
-                    itemVisiblePercentThreshold: 80,
-                  }}
-                  onViewableItemsChanged={handleViewableItemsChanged}
-                  getItemLayout={(data, index) => ({
-                    length: styles.swiperContainer.width,  // 每个项目的固定宽度
-                    offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
-                    index: index,
-                  })}
-                />
-                {showToast && (
-                  <View
-                    style={{
-                      position: 'absolute',
-                      bottom: 20,
-                      left: 20,
-                      right: 20,
-                      backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                      paddingHorizontal: 16,
-                      paddingVertical: 12,
-                      borderRadius: 8,
-                      zIndex: 1000,
-                    }}
-                  >
-                    <Text style={{ color: 'white', textAlign: 'center', fontSize: 14 }}>
-                      {toastMessage}
-                    </Text>
-                  </View>
-                )}
-              </View>
-            </TestCase>
-
-            <TestCase itShould="自定义可视项配置 (viewabilityConfig minimumViewTime: 500,waitForInteraction: true) + itemVisiblePercentThreshold: 30,">
-              <View style={styles.swiperContainer}>
-                <SwiperFlatListWithGestureHandler
-                  data={swiperData}
-                  renderItem={renderSwiperItem}
-                  showPagination
-                  viewabilityConfig={{
-                    minimumViewTime: 500,
-                    waitForInteraction: true,
-                    itemVisiblePercentThreshold: 30,
-                  }}
-                  onViewableItemsChanged={handleViewableItemsChanged}
-                  getItemLayout={(data, index) => ({
-                    length: styles.swiperContainer.width,  // 每个项目的固定宽度
-                    offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
-                    index: index,
-                  })}
-                />
-                {showToast && (
-                  <View
-                    style={{
-                      position: 'absolute',
-                      bottom: 20,
-                      left: 20,
-                      right: 20,
-                      backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                      paddingHorizontal: 16,
-                      paddingVertical: 12,
-                      borderRadius: 8,
-                      zIndex: 1000,
-                    }}
-                  >
-                    <Text style={{ color: 'white', textAlign: 'center', fontSize: 14 }}>
-                      {toastMessage}
-                    </Text>
-                  </View>
-                )}
-              </View>
-            </TestCase>
             {/* 分页器测试 */}
-            <TestCase itShould="自定义分页器样式 paginationActiveColor + paginationDefaultColor">
+            <TestCase itShould="自定义分页组件1 Pagination">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
+                  ref={scrollRef5}
                   data={swiperData.slice(0, 3)}
                   renderItem={renderSwiperItem}
-                  showPagination
-                  PaginationComponent={CustomPagination}
+                  // showPagination
+                  onChangeIndex={({ index }) => setCurrentIndex5(index)}
                   getItemLayout={(data, index) => ({
                     length: styles.swiperContainer.width,  // 每个项目的固定宽度
                     offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
                     index: index,
                   })}
                 />
+                <Pagination
+                  size={(swiperData.slice(0, 3)).length}
+                  scrollToIndex={({ index }) => {
+                    scrollRef5.current?.scrollToIndex({ index })
+                  }}
+                  paginationIndex={currentIndex5} // 当前激活的索引
+                  paginationStyleItemActive={{ backgroundColor: 'green' }}
+                  paginationStyleItemInactive={{ backgroundColor: 'black' }}
+                  paginationStyle={{ bottom: 5 }}
+                  paginationStyleItem={{ width: 10, height: 10, marginHorizontal: 5 }}
+                />
               </View>
             </TestCase>
+            <TestCase itShould="自定义分页组件2 Pagination">
+              <View style={styles.swiperContainer}>
+                <SwiperFlatListWithGestureHandler
+                  ref={scrollRef6}
+                  data={swiperData.slice(0, 3)}
+                  renderItem={renderSwiperItem}
+                  // showPagination
+                  onChangeIndex={({ index }) => setCurrentIndex6(index)}
+                  getItemLayout={(data, index) => ({
+                    length: styles.swiperContainer.width,  // 每个项目的固定宽度
+                    offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
+                    index: index,
+                  })}
+                />
+                <Pagination
+                  size={(swiperData.slice(0, 3)).length}
+                  scrollToIndex={({ index }) => {
+                    scrollRef6.current?.scrollToIndex({ index })
+                  }}
+                  paginationIndex={currentIndex6} // 当前激活的索引
+                  paginationStyleItemActive={{ backgroundColor: 'yellow' }}
+                  paginationStyleItemInactive={{ backgroundColor: 'white' }}
+                  paginationStyle={{ bottom: 15 }}
+                  paginationStyleItem={{ width: 20, height: 20, marginHorizontal: 10 }}
+                />
+              </View>
+            </TestCase>
+
             <TestCase itShould="自定义分页器 scrollToIndex 方法">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
@@ -460,8 +416,8 @@ export default () => {
                 <Pagination
                   size={(swiperData.slice(0, 3)).length}
                   scrollToIndex={({ index }) => {
-                    showToastMessage(`scrollToIndex : ${index}`)
                     scrollRef4.current?.scrollToIndex({ index })
+                    Alert.alert(`scrollToIndex: ${index}`)
                   }}
                   paginationIndex={currentIndex4} // 当前激活的索引
                   paginationActiveColor="blue"
@@ -469,27 +425,8 @@ export default () => {
                   e2eID="swiper-flatlist-test"
                 />
               </View>
-              {showToast && (
-                <View
-                  style={{
-                    position: 'absolute',
-                    bottom: 20,
-                    left: 20,
-                    right: 20,
-                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                    paddingHorizontal: 16,
-                    paddingVertical: 12,
-                    borderRadius: 8,
-                    zIndex: 1000,
-                  }}
-                >
-                  <Text style={{ color: 'white', textAlign: 'center', fontSize: 14 }}>
-                    {toastMessage}
-                  </Text>
-                </View>
-              )}
             </TestCase>
-            <TestCase itShould="自定义分页器 Pagination + size = 3 + e2eID:swiper-flatlist-test + paginationIndex = 1">
+            <TestCase itShould="自定义分页器 Pagination + size = 3 + e2eID:swiper-flatlist-test + paginationIndex = 1 + onPaginationSelectedIndex + paginationTapDisabled = {false}">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
                   ref={scrollRef2}
@@ -507,13 +444,15 @@ export default () => {
                   size={(swiperData.slice(0, 3)).length}
                   scrollToIndex={({ index }) => { scrollRef2.current?.scrollToIndex({ index }) }}
                   paginationIndex={1} // 当前激活的索引
-                  paginationActiveColor="blue"
-                  paginationDefaultColor="gray"
+                  paginationActiveColor="green"
+                  paginationTapDisabled={false}
+                  paginationDefaultColor="pink"
+                  onPaginationSelectedIndex={() => { Alert.alert('用户点击了分页器') }}
                   e2eID="swiper-flatlist-test"
                 />
               </View>
             </TestCase>
-            <TestCase itShould="自定义分页器 Pagination + size = 2 e2eID=swiper-flatlist-test6 + paginationIndex={currentIndex2} ">
+            <TestCase itShould="自定义分页器 Pagination + size = 2 e2eID=swiper-flatlist-test6 + paginationIndex={currentIndex2} + paginationTapDisabled = {true} ">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
                   ref={scrollRef3}
@@ -531,6 +470,7 @@ export default () => {
                   size={(swiperData.slice(0, 2)).length}
                   scrollToIndex={({ index }) => { scrollRef3.current?.scrollToIndex({ index }) }}
                   paginationIndex={currentIndex2} // 当前激活的索引
+                  paginationTapDisabled={true}
                   paginationActiveColor="blue"
                   paginationDefaultColor="gray"
                   e2eID="swiper-flatlist-test6"
@@ -578,41 +518,22 @@ export default () => {
                   ref={scrollRef}
                   showPagination
                   renderItem={renderSwiperItem}
-                  onPaginationSelectedIndex={handlePaginationPress}
+                  onPaginationSelectedIndex={() => { Alert.alert('用户点击了分页器') }}
                   getItemLayout={(data, index) => ({
                     length: styles.swiperContainer.width,  // 每个项目的固定宽度
                     offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
                     index: index,
                   })}
                 />
-                {showToast && (
-                  <View
-                    style={{
-                      position: 'absolute',
-                      bottom: 20,
-                      left: 20,
-                      right: 20,
-                      backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                      paddingHorizontal: 16,
-                      paddingVertical: 12,
-                      borderRadius: 8,
-                      zIndex: 1000,
-                    }}
-                  >
-                    <Text style={{ color: 'white', textAlign: 'center', fontSize: 14 }}>
-                      {toastMessage}
-                    </Text>
-                  </View>
-                )}
               </View>
             </TestCase>
-            <TestCase itShould="禁用分页点击 (paginationTapDisabled)">
+            <TestCase itShould="禁用分页点击 (paginationTapDisabled = true)">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
                   data={swiperData.slice(0, 3)}
                   renderItem={renderSwiperItem}
                   showPagination
-                  paginationTapDisabled
+                  paginationTapDisabled={true}
                   getItemLayout={(data, index) => ({
                     length: styles.swiperContainer.width,  // 每个项目的固定宽度
                     offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
@@ -660,7 +581,21 @@ export default () => {
                 />
               </View>
             </TestCase>
-
+            <TestCase itShould="自定义分页器样式 PaginationComponent paginationActiveColor + paginationDefaultColor">
+              <View style={styles.swiperContainer}>
+                <SwiperFlatListWithGestureHandler
+                  data={swiperData.slice(0, 3)}
+                  renderItem={renderSwiperItem}
+                  showPagination
+                  PaginationComponent={CustomPagination}
+                  getItemLayout={(data, index) => ({
+                    length: styles.swiperContainer.width,  // 每个项目的固定宽度
+                    offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
+                    index: index,
+                  })}
+                />
+              </View>
+            </TestCase>
             <TestCase itShould="PaginationComponent">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
@@ -670,8 +605,34 @@ export default () => {
                   PaginationComponent={(props) => (
                     <Pagination
                       {...props}
-                      paginationDefaultColor={"blue"}
-                      paginationActiveColor={"green"}
+                      paginationStyleItemActive={{ backgroundColor: 'yellow' }}
+                      paginationStyleItemInactive={{ backgroundColor: 'white' }}
+                      paginationStyle={{ bottom: 15 }}
+                      paginationStyleItem={{ width: 20, height: 20, marginHorizontal: 10 }}
+                    />
+                  )}
+                  getItemLayout={(data, index) => ({
+                    length: styles.swiperContainer.width,  // 每个项目的固定宽度
+                    offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
+                    index: index,
+                  })}
+                />
+              </View>
+            </TestCase>
+
+            <TestCase itShould="PaginationComponent2">
+              <View style={styles.swiperContainer}>
+                <SwiperFlatListWithGestureHandler
+                  data={swiperData.slice(0, 3)}
+                  renderItem={renderSwiperItem}
+                  showPagination
+                  PaginationComponent={(props) => (
+                    <Pagination
+                      {...props}
+                      paginationStyle={{ bottom: 5 }}
+                      paginationStyleItem={{ width: 10, height: 10, marginHorizontal: 5 }}
+                      paginationStyleItemActive={{ backgroundColor: 'pink' }}
+                      paginationStyleItemInactive={{ backgroundColor: 'black' }}
                     />
                   )}
                   getItemLayout={(data, index) => ({
@@ -687,51 +648,34 @@ export default () => {
             <TestCase itShould="滚动结束回调 (onMomentumScrollEnd)">
               <View style={styles.swiperContainer}>
                 <SwiperFlatListWithGestureHandler
+                  ref={scrollRef8}
                   data={swiperData.slice(0, 3)}
                   renderItem={renderSwiperItem}
                   showPagination
-                  onMomentumScrollEnd={handleMomentumScrollEnd}
+                  onMomentumScrollEnd={() => { Alert.alert('滚动结束回调') }}
                   getItemLayout={(data, index) => ({
                     length: styles.swiperContainer.width,  // 每个项目的固定宽度
                     offset: styles.swiperContainer.width * index,  // 累计偏移量 = 宽度 × 索引
                     index: index,
                   })}
                 />
-                {showToast && (
-                  <View
-                    style={{
-                      position: 'absolute',
-                      bottom: 20,
-                      left: 20,
-                      right: 20,
-                      backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                      paddingHorizontal: 16,
-                      paddingVertical: 12,
-                      borderRadius: 8,
-                      zIndex: 1000,
-                    }}
-                  >
-                    <Text style={{ color: 'white', textAlign: 'center', fontSize: 14 }}>
-                      {toastMessage}
-                    </Text>
-                  </View>
-                )}
               </View>
             </TestCase>
 
             <TestCase itShould="索引变化回调 (onChangeIndex)">
-            <View style={styles.swiperContainer}
-              onLayout={(event) => {
-                widthLayout = event.nativeEvent.layout.width;
-              }}>
+              <View style={styles.swiperContainer}
+                onLayout={(event) => {
+                  widthLayout = event.nativeEvent.layout.width;
+                }}>
                 <SwiperFlatListWithGestureHandler
+                  ref={scrollRef7}
                   data={swiperData.slice(0, 3)}
                   renderItem={renderSwiperItem}
                   showPagination
                   onChangeIndex={({ index, prevIndex }) => {
                     if (prevIndex !== undefined && index !== undefined && prevIndex !== index) {
                       console.log(`Index changed from ${prevIndex} to ${index}`);
-                      showToastMessage(`页面从 ${prevIndex} 切换到 ${index}`);
+                      Alert.alert(`页面从 ${prevIndex} 切换到 ${index}`)
                     }
                   }}
                   getItemLayout={(data, index) => ({
@@ -740,25 +684,6 @@ export default () => {
                     index: index,
                   })}
                 />
-                {showToast && (
-                  <View
-                    style={{
-                      position: 'absolute',
-                      bottom: 20,
-                      left: 20,
-                      right: 20,
-                      backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                      paddingHorizontal: 16,
-                      paddingVertical: 12,
-                      borderRadius: 8,
-                      zIndex: 1000,
-                    }}
-                  >
-                    <Text style={{ color: 'white', textAlign: 'center', fontSize: 14 }}>
-                      {toastMessage}
-                    </Text>
-                  </View>
-                )}
               </View>
             </TestCase>
 

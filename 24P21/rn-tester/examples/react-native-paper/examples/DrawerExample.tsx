@@ -310,11 +310,11 @@ export function DrawerText() {
       },
     },
     {
-      key: 'DrawerItem style:labelMaxFontSizeMultiplier={2}',
+      key: 'DrawerItem style:labelMaxFontSizeMultiplier={1.3}',
       value: {
         icon:'star',
         label:'First Item1',
-        labelMaxFontSizeMultiplier:2,
+        labelMaxFontSizeMultiplier: 1.3,
       },
     },
     {
@@ -389,10 +389,10 @@ export function DrawerText() {
       },
     },
     {
-      key: 'Drawer.Section style:titleMaxFontSizeMultiplier = 2',
+      key: 'Drawer.Section style:titleMaxFontSizeMultiplier = 1.3',
       value: {
         title:'Some title',
-        titleMaxFontSizeMultiplier:2
+        titleMaxFontSizeMultiplier: 1.3
       },
     },
     {
@@ -428,14 +428,14 @@ export function DrawerText() {
                 <Drawer.CollapsedItem {...item.value}/>
             </TestCase>
             );
-        })},
+          })}
         {DrawerItemProps.map((item) => {
             return (
               <TestCase itShould={item.key}  key={item.key}>
                 <Drawer.Item {...item.value}/>
             </TestCase>
             );
-        })},
+          })}
         {DrawerSectionProps.map((item) => {
             return (
               <TestCase itShould={item.key}  key={item.key}>
@@ -453,7 +453,7 @@ export function DrawerText() {
                </Drawer.Section>
             </TestCase>
             );
-        })},
+          })}
         </TestSuite>
       </Tester>
     </ScrollView>

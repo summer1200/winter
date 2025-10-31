@@ -449,12 +449,14 @@ function HeaderSeparaterFooterEmptylistExample() {
     const [estimatedListSize, setEstimatedListSize] = useState({height: 0, width: 0});
     const [emptyListEnabled, setEmptyListEnabled] = useState(false);
     const [loadTime, setLoadTime] = useState(-1);
+ const [key, setKey] = useState(0); // 用于强制刷新FlashList
+
     const onLoadListener = useCallback(({ elapsedTimeInMs }) => {
-        setLoadTime(elapsedTimeInMs)
+        setLoadTime(elapsedTimeInMs);
     }, []);
     return (
-      <View style={{width: 256, height: 400}}>
-        <Text style={styles.infoText}>List load time: {loadTime};  </Text>
+     <View style={{width: 300, height: 400}}>
+        <Text style={styles.infoText}>当前加载时间: {loadTime}ms | 项目数: 100</Text>
         <View
           style={styles.button}
           onTouchEnd={() =>setEmptyListEnabled(!emptyListEnabled)}
@@ -464,12 +466,11 @@ function HeaderSeparaterFooterEmptylistExample() {
         <View
           style={styles.button}
           onTouchEnd={() =>{
-            if(estimatedItemSize === 10) {
-                setEstimatedItemSize(100)
-          } else setEstimatedItemSize(10)
-        }}
+           setEstimatedItemSize(estimatedItemSize === 10 ? 100 : 10);
+            setKey(prev => prev + 1); // 强制刷新FlashList
+          }}
         >
-          <Text style={styles.buttonText}>estimatedItemSize: {estimatedItemSize}</Text>
+          <Text style={styles.buttonText}>estimatedItemSize: {estimatedItemSize}px</Text>
         </View>
         <View
           style={styles.button}
@@ -478,6 +479,7 @@ function HeaderSeparaterFooterEmptylistExample() {
           <Text style={styles.buttonText}>estimatedListSize:  height: {estimatedListSize.height}, width: {estimatedListSize.width}</Text>
         </View>
         <FlashList
+          key={key} // 每次key变化都会重新创建FlashList
             renderItem={renderItem}
             ListEmptyComponent={Empty()}
             data={emptyListEnabled ? [] : data}

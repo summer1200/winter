@@ -21,8 +21,8 @@ export default () => {
     return (
         <GestureHandlerRootView style={{ flex: 1 }}>
             <Tester>
-                <TestSuite name="SwiperFlatList测试">
-                    <TestCase itShould="基础水平轮播 SwiperFlatListWithGestureHandler vertical= {false} ">
+                <TestSuite name="SwiperFlatListWithGestureHandler">
+                    <TestCase itShould="基础水平轮播 vertical= {false} ">
                         <View style={styles.testContainer}>
                             <SwiperFlatListWithGestureHandler
                                 data={swiperData}
@@ -39,7 +39,7 @@ export default () => {
                             />
                         </View>
                     </TestCase>
-                    <TestCase itShould="基础垂直轮播 SwiperFlatListWithGestureHandler vertical={true}">
+                    <TestCase itShould="基础垂直轮播 vertical={true}">
                         <View style={styles.testContainer}>
                             <SwiperFlatListWithGestureHandler
                                 data={swiperData}
@@ -65,9 +65,7 @@ const styles = StyleSheet.create({
     testContainer: {
         width: width * 0.7,
         height: height * 0.3,
-        marginVertical: 20,
         alignSelf: 'center',
-        borderWidth: 1,
         borderColor: '#ddd',
         borderRadius: 10,
     },

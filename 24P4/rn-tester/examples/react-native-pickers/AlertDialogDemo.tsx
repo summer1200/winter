@@ -1,7 +1,7 @@
 
 import React,{useState,useRef} from 'react';
 import { View, Text, TouchableOpacity, Modal, ScrollView, Button} from 'react-native';
-import { AlertDialog,BaseComponent } from 'react-native-pickers';
+import { AlertDialog,BaseComponent } from '@react-native-oh-tpl/react-native-pickers';
 import {Tester, TestSuite, TestCase} from '@rnoh/testerino';
 import {tester_change, tester_back_string} from './utilCompant';
 

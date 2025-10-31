@@ -21,7 +21,7 @@
     "react-native-harmony": "file:rnoh_package/react-native-harmony/rnoh-react-native-harmony-0.72.58.tgz",
     "react-native-qrcode-svg": "6.2.0",
     "@react-native-ohos/react-native-wechat-lib": "3.0.6-rc.5",
-	"@react-native-ohos/react-native-photo-manipulator": "1.9.3-rc.1",
+	"@react-native-ohos/react-native-photo-manipulator": "^1.9.3-rc.2",
     "@react-native-oh-tpl/react-native-image-picker": "^7.0.3-0.1.6",
     "@react-native-oh-tpl/react-native-video": "6.13.1-rc.2",
     "@react-native-oh-tpl/react-native-gesture-handler": "^2.14.1-2.14.15",
@@ -51,6 +51,7 @@
     "@react-native-oh-tpl/picker": "^2.6.3-rc.2",
     "@react-native-ohos/pull-to-refresh": "0.27.1-rc.2",
     "@react-native-oh-tpl/react-native-smartassets": "^1.0.5-rc.1",
+	"@react-native-ohos/react-native-draggable-flatlist": "4.0.4-rc.1",
 	"react-native-swipeable-item": "^2.0.9"
   },
   "devDependencies": {

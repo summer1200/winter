@@ -13,6 +13,8 @@
     "android": "react-native run-android"
   },
   "dependencies": {
+    "@react-native-oh-tpl/lottie-react-native": "^6.4.1-0.1.14",
+    "react-native-screens": "^3.34.0",
     "@gorhom/portal": "^1.0.14",
     "@react-native-oh-tpl/picker": "^2.6.3-rc.2",
     "@react-native-oh-tpl/realm": "^12.13.1-0.0.6",
@@ -37,7 +39,7 @@
     "react-navigation": "5.0.0",
 	"text-shadow-component": "1.0.7",
 	"@react-native-oh-tpl/react-native-gesture-handler": "2.14.17-rc.2",
-	"react-native-swiper-flatlist":"3.2.5",
+	"@react-native-oh-tpl/react-native-swiper-flatlist":"3.2.6-rc.1",
 	"@react-native-oh-tpl/react-native-appearance":"0.3.5-rc.2"
   },
   "devDependencies": {

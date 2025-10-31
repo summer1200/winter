@@ -8,7 +8,7 @@ import {
     TextInput
 } from 'react-native';
 
-import { BaseDialog } from 'react-native-pickers';
+import { BaseDialog } from '@react-native-oh-tpl/react-native-pickers';
 
 class BaseDialog_ extends BaseDialog {
 

@@ -8,7 +8,9 @@ import {
     TouchableOpacity,
     RefreshControl,
     ViewToken,
-    TouchableHighlight
+    TouchableHighlight,
+      ScrollViewProps,
+    LayoutAnimation
 } from 'react-native';
 import { TestCase, TestSuite, Tester } from '@rnoh/testerino';
 import { FlashList, CellContainer } from '@shopify/flash-list';
@@ -113,9 +115,9 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     divider: {
-        width: 1,
-        height: 10,
-        backgroundColor: "#DDD"
+        width: "100%",
+        height: 1,
+        backgroundColor: "#0de631ff",
     }
 });
 
@@ -418,18 +420,102 @@ export const FlashListTest = () => {
         setState: (state: any) => void;
     }) {
         const flatlistRef = useRef<FlashList>(null);
-        const [error, setError] = useState('');
-        return (
-            <View style={{ height: 150 }}>
-                <Button
-                    label={'recordInteraction'}
-                    onPress={() => {
-                        flatlistRef.current?.scrollToEnd();
-                        flatlistRef.current?.recordInteraction()
-                        setState(true);
+         const [interactionRecorded, setInteractionRecorded] = useState(false);
+        const [scrollPosition, setScrollPosition] = useState(0);
+        const [visibleItems, setVisibleItems] = useState<number[]>([]);
+
+        // 创建一个简单的渲染函数
+        const renderItemWithInteraction = ({ item, index }: { item: ItemData, index: number }) => {
+            const backgroundColor = item.id % 2 === 0 ? "#00a1f1" : "#ffbb00";
+
+            return (
+                <View 
+                    style={{ 
+                        height: 50, 
+                        backgroundColor: backgroundColor,
+                        justifyContent: 'center',
+                        alignItems: 'center',
                     }}
+                >
+                    <Text style={{ 
+                        color: "black"
+                    }}>
+                        {item.title}
+                    </Text>
+                </View>
+            );
+        };
+        return (
+            <View style={{ 
+                height: 400,
+            }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', marginBottom: 10 }}>
+                    recordInteraction 
+                </Text>
+                <View style={{ marginBottom: 10 }}>
+                    <Button
+                        label={'滚动到列表底部'}
+                        onPress={() => {
+                            flatlistRef.current?.scrollToEnd();
+                            setScrollPosition(DATA.length - 1);
+                        }}
+                    />
+                    <View style={{ height: 10 }} />
+                    <Button
+                        label={'调用 recordInteraction'}
+                        onPress={() => {
+                            // 调用recordInteraction方法
+                            console.log('调用 recordInteraction 方法');
+                            flatlistRef.current?.recordInteraction();
+                            setInteractionRecorded(true);
+                            setState(true);
+                        }}
+                    />
+                    <View style={{ height: 10 }} />
+                    <Button
+                        label={'重置状态'}
+                        onPress={() => {
+                            setInteractionRecorded(false);
+                            setScrollPosition(0);
+                            flatlistRef.current?.scrollToIndex({ index: 0, animated: true });
+                        }}
+                    />
+                </View>
+
+                <Text style={{ fontSize: 12, color: interactionRecorded ? 'green' : 'red', marginBottom: 5 }}>
+                    recordInteraction 状态: {interactionRecorded ? '已调用' : '未调用'}
+                </Text>
+
+                <Text style={{ fontSize: 12, color: '#666', marginBottom: 5 }}>
+                    当前滚动位置: 第 {scrollPosition + 1} 项
+                </Text>
+
+                <Text style={{ fontSize: 12, color: '#666', marginBottom: 5 }}>
+                    可见项数量: {visibleItems.length}
+                </Text>                
+                <FlashList 
+                    data={DATA} 
+                    renderItem={renderItemWithInteraction} 
+                    ref={flatlistRef}
+                    estimatedItemSize={50}
+                    viewabilityConfig={{
+                        itemVisiblePercentThreshold: 50,
+                        waitForInteraction: true,
+                    }}
+                    onViewableItemsChanged={({ viewableItems, changed }) => {
+                        if (viewableItems.length > 0) {
+                            const indices = viewableItems.map(item => item.index || 0);
+                            setVisibleItems(indices);
+
+                            // 更新滚动位置为第一个可见项
+                            if (indices.length > 0) {
+                                setScrollPosition(indices[0]);
+                            }
+                        }
+                    }}
+                       keyExtractor={(item, index) => `item-${index}`}
                 />
-                <FlashList data={DATA} renderItem={renderItem} ref={flatlistRef} />
+               
             </View>
         );
     }
@@ -442,19 +528,77 @@ export const FlashListTest = () => {
         setState: (state: any) => void;
     }) {
         const flatlistRef = useRef<FlashList>(null);
+          const [animationEnabled, setAnimationEnabled] = useState(false);
+        const [data, setData] = useState(generateArray(6));
+
+        const removeItem = (item: number) => {
+            setData(
+                data.filter((dataItem) => {
+                    return dataItem !== item;
+                })
+            );
+        };
+
+        const myRenderItem = ({ item }: { item: number }) => {
+            const backgroundColor = item % 2 === 0 ? "#00a1f1" : "#ffbb00";
+            return (
+                <View style={{ height: 50, backgroundColor: backgroundColor }} >
+                    <Text>Cell Id: {item.toString()}</Text>
+                </View>
+            );
+        };
         return (
-            <View style={{ height: 150 }}>
-                <Button
-                    label={'prepareForLayoutAnimationRender'}
-                    onPress={() => {
-                        if (data.length >= 2) {
-                            removeItem(data.length - 1);
-                            flatlistRef.current?.prepareForLayoutAnimationRender();
-                            setState(true);
-                        }
-                    }}
+             <View style={{ height: 400 }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', marginBottom: 10 }}>
+                    prepareForLayoutAnimationRender 演示
+                </Text>
+                <Text style={{ fontSize: 12, color: '#666', marginBottom: 10 }}>
+                    此方法用于在布局动画前准备FlashList，确保动画流畅执行
+                </Text>
+
+                <View style={{ marginBottom: 10 }}>
+                    <Button
+                        label={'删除最后一项 (无动画准备)'}
+                        onPress={() => {
+                            if (data.length >= 2) {
+                                removeItem(data.length - 1);
+                                setAnimationEnabled(false);
+                            }
+                        }}
+                    />
+                    <View style={{ height: 10 }} />
+                    <Button
+                        label={'删除最后一项 (有动画准备)'}
+                        onPress={() => {
+                            if (data.length >= 2) {
+                                // 配置布局动画
+                                LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+                                // 准备FlashList的布局动画
+                                flatlistRef.current?.prepareForLayoutAnimationRender();
+                                // 执行删除操作
+                                removeItem(data.length - 1);
+                                setAnimationEnabled(true);
+                                setState(true);
+                            }
+                        }}
+                    />
+                </View>
+
+                <Text style={{ fontSize: 12, color: animationEnabled ? 'green' : 'red', marginBottom: 5 }}>
+                    动画准备状态: {animationEnabled ? '已启用' : '未启用'}
+                </Text>
+
+                <Text style={{ fontSize: 12, color: '#666', marginBottom: 10 }}>
+                    当前列表项数量: {data.length}
+                </Text>
+
+                <FlashList 
+                    data={data} 
+                    renderItem={myRenderItem} 
+                    ref={flatlistRef}
+                    estimatedItemSize={50}
                 />
-                <FlashList data={data} renderItem={myRenderItem} ref={flatlistRef} />
+               
             </View>
         );
     }
@@ -539,7 +683,8 @@ export const FlashListTest = () => {
     return (
         <Tester>
             <TestSuite name="FlashList">
-                <TestCase itShould="onRefresh,refreshing">
+                  <ScrollView>
+                      <TestCase itShould="onRefresh,refreshing">
                     <View style={{ height: 100 }}>
                         <FlashList
                             data={DATA}
@@ -570,7 +715,7 @@ export const FlashListTest = () => {
                         />
                     </View>
                 </TestCase>
-                <ScrollView>
+            
                     <TestCase itShould="refreshControl">
                         <View style={{ height: 120 }}>
                             <FlashList data={DATA} renderItem={renderItem} refreshControl={<RefreshControl refreshing={true} />} />
@@ -674,28 +819,79 @@ export const FlashListTest = () => {
                         }}
                     />
                     <TestCase
-                        itShould="onBlankArea"
-                        initialState={false}
-                        arrange={({ setState }) => {
+                          itShould="onBlankArea - 检测可见空白区域"
+                        initialState={{ 
+                            info: '滚动列表查看空白区域检测', 
+                            hasTriggered: false
+                        }}
+                        arrange={({ state, setState }) => {
+                            // 创建足够的数据确保可以滚动 - 生成20个item
+                            const scrollableData = Array.from({ length: 20 }, (_, index) => ({
+                                id: `item-${index}`,
+                                title: `Item ${index + 1}`
+                            }));
                             return (
-                                <View style={{ height: 100 }}>
+                                  <View style={{ height: 400, borderWidth: 1, borderColor: '#ddd', padding: 10 }}>
+                                    <Text style={{ fontSize: 14, fontWeight: 'bold', marginBottom: 8, color: '#333' }}>
+                                        onBlankArea 功能演示
+                                    </Text>
+                                    <Text style={{ fontSize: 12, marginBottom: 5, color: '#666' }}>
+                                        {state.info}
+                                    </Text>
+                                    <Text style={{ fontSize: 10, marginBottom: 10, color: '#888' }}>
+                                        FlashList计算滚动时用户可见的空白区域
+                                    </Text>
                                     <FlashList
-                                        data={DATA}
-                                        style={{ height: 40 }}
+                                         data={scrollableData}
+                                        style={{ height: 200, backgroundColor: '#f5f5f5' }} // 减小FlashList高度，创造空白区域
                                         renderItem={renderItem}
+                                        estimatedItemSize={60}
+                                        ListHeaderComponent={() => (
+                                            <View style={{ height: 50, backgroundColor: '#e0e0e0', justifyContent: 'center', alignItems: 'center' }}>
+                                                <Text style={{ fontSize: 12 }}>头部组件 - 50px</Text>
+                                            </View>
+                                        )}
+                                        ListFooterComponent={() => (
+                                            <View style={{ height: 50, backgroundColor: '#e0e0e0', justifyContent: 'center', alignItems: 'center' }}>
+                                                <Text style={{ fontSize: 12 }}>底部组件 - 50px</Text>
+                                            </View>
+                                        )}
+                                      
                                         onBlankArea={(blankAreaEvent: {
                                             offsetStart: number;
                                             offsetEnd: number;
                                             blankArea: number;
                                         }) => {
-                                            setState(true);
+                                            console.log('onBlankArea triggered:', blankAreaEvent);
+
+                                            // 根据官方文档说明显示信息
+                                            let info = '';
+
+                                            if (blankAreaEvent.offsetStart > 0) {
+                                                info += `顶部空白: ${blankAreaEvent.offsetStart.toFixed(1)}px `;
+                                            }
+                                            if (blankAreaEvent.offsetEnd > 0) {
+                                                info += `底部空白: ${blankAreaEvent.offsetEnd.toFixed(1)}px `;
+                                            }
+                                            if (blankAreaEvent.blankArea > 0) {
+                                                info += `最大空白: ${blankAreaEvent.blankArea.toFixed(1)}px`;
+                                            }
+
+                                            if (info === '') {
+                                                info = '无可见空白区域';
+                                            }
+
+                                            setState({ 
+                                                info: info, 
+                                                hasTriggered: true
+                                            });
                                         }}
                                     />
                                 </View>
                             );
                         }}
                         assert={({ state, expect }) => {
-                            expect(state).to.be.true;
+                             expect(state.hasTriggered).to.be.true;
                         }}
                     />
                     <TestCase
@@ -838,29 +1034,144 @@ export const FlashListTest = () => {
                             overrideItemLayout={overrideItemLayout}
                         />
                     </TestCase>
-                    <TestCase itShould="disableAutoLayout">
-                        <FlashList
-                            data={DATA}
-                            renderItem={renderItem}
-                            disableAutoLayout={true}
-                        />
+                    <TestCase itShould="disableAutoLayout=true">
+                        <View style={{ height: 600 }}>
+                            <View style={{backgroundColor: '#ffcccc', padding: 15, marginBottom: 10}}>
+                                <Text style={{fontSize: 18, fontWeight: 'bold', color: '#d00'}}>
+                                    disableAutoLayout={true} (禁用自动布局)
+                                </Text>
+                                <Text style={{fontSize: 14, marginTop: 5}}>
+                                    • FlashList 不会自动调整列表项位置
+                                </Text>
+                                <Text style={{fontSize: 14}}>
+                                    • 列表项保持原始布局，可能存在间隙或重叠
+                                </Text>
+                                <Text style={{fontSize: 14, color: '#d00', fontWeight: 'bold'}}>
+                                    • 注意：此属性可能未生效
+                                </Text>
+                            </View>
+                            <FlashList
+                                data={DATA}
+                                renderItem={({item}) => (
+                                    <View
+                                        style={{
+                                            backgroundColor: '#fff5f5',
+                                            padding: 20,
+                                            marginVertical: 8,
+                                            marginHorizontal: 16,
+                                            borderWidth: 1,
+                                            borderColor: '#ffcccc'
+                                        }}>
+                                        <Text style={{ fontSize: 16 }}>{item.title}</Text>
+                                        <Text style={{ fontSize: 12, color: '#666', marginTop: 5 }}>
+                                            禁用自动布局测试项
+                                        </Text>
+                                    </View>
+                                )}
+                                estimatedItemSize={90}
+                                disableAutoLayout={true}
+                            />
+                        </View>
                     </TestCase>
-                    <TestCase itShould="disableAutoLayout_false">
-                        <View  style={{ height: 200 }}>
-                          <FlashList
-                            data={DATA}
-                            renderItem={renderItem}
-                            estimatedItemSize={80}
-                            disableAutoLayout={false}
-                           />
+                    <TestCase itShould="disableAutoLayout=false">
+                        <View style={{ height: 600 }}>
+                            <View style={{backgroundColor: '#ccffcc', padding: 15, marginBottom: 10}}>
+                                <Text style={{fontSize: 18, fontWeight: 'bold', color: '#080'}}>
+                                    disableAutoLayout={false} (启用自动布局)
+                                </Text>
+                                <Text style={{fontSize: 14, marginTop: 5}}>
+                                    • FlashList 会自动调整列表项位置
+                                </Text>
+                                <Text style={{fontSize: 14}}>
+                                    • 确保列表项之间无间隙，布局整齐
+                                </Text>
+                                <Text style={{fontSize: 14, color: '#080', fontWeight: 'bold'}}>
+                                    • 这是默认行为，列表项显示正常
+                                </Text>
+                            </View>
+                            <FlashList
+                                data={DATA}
+                                renderItem={({item}) => (
+                                    <View
+                                        style={{
+                                            backgroundColor: '#eeffee',
+                                            padding: 20,
+                                            marginVertical: 8,
+                                            marginHorizontal: 16,
+                                            borderWidth: 1,
+                                            borderColor: '#99ff99'
+                                        }}>
+                                        <Text style={{ fontSize: 16 }}>{item.title}</Text>
+                                        <Text style={{ fontSize: 12, color: '#666', marginTop: 5 }}>
+                                            启用自动布局测试项
+                                        </Text>
+                                    </View>
+                                )}
+                                estimatedItemSize={90}
+                                disableAutoLayout={false}
+                            />
                         </View>
                     </TestCase>
                     <TestCase itShould="disableHorizontalListHeightMeasurement">
-                        <FlashList
-                            data={DATA}
-                            renderItem={renderItem}
-                            disableHorizontalListHeightMeasurement={true}
-                        />
+                           <View style={{padding: 10}}>
+                            <Text style={{fontSize: 14, fontWeight: 'bold', marginBottom: 5}}>
+                                  (horizontal=false):
+                            </Text>
+                            <View style={{height: 120, width: '100%', backgroundColor: '#f0f8ff', marginBottom: 10, borderWidth: 1, borderColor: '#d9d9d9'}}>
+                                <FlashList
+                                    horizontal={true}
+                                    data={DATA}
+                                    renderItem={({item}) => (
+                                        <View style={{
+                                            width: 150,
+                                            height: 80,
+                                            backgroundColor: '#e6f7ff',
+                                            padding: 10,
+                                            margin: 5,
+                                            borderWidth: 1,
+                                            borderColor: '#91d5ff',
+                                            justifyContent: 'center'
+                                        }}>
+                                            <Text style={{fontSize: 14}}>{item.title}</Text>
+
+                                        </View>
+                                    )}
+                                    disableHorizontalListHeightMeasurement={false}
+                                    estimatedItemSize={150}
+                                    keyExtractor={(item, index) => `horizontal-${index}`}
+                                    showsHorizontalScrollIndicator={true}
+                                />
+                            </View>
+
+                            <Text style={{fontSize: 14, fontWeight: 'bold', marginBottom: 5}}>
+                                 (horizontal=true):
+                            </Text>
+                            <View style={{height: 120, width: '100%', backgroundColor: '#f0f8ff', marginBottom: 10, borderWidth: 1, borderColor: '#d9d9d9'}}>
+                                <FlashList
+                                    horizontal={true}
+                                    data={DATA}
+                                    renderItem={({item}) => (
+                                        <View style={{
+                                            width: 150,
+                                            height: 80,
+                                            backgroundColor: '#e6f7ff',
+                                            padding: 10,
+                                            margin: 5,
+                                            borderWidth: 1,
+                                            borderColor: '#91d5ff',
+                                            justifyContent: 'center'
+                                        }}>
+                                            <Text style={{fontSize: 14}}>{item.title}</Text>
+
+                                        </View>
+                                    )}
+                                    disableHorizontalListHeightMeasurement={true}
+                                    estimatedItemSize={150}
+                                    keyExtractor={(item, index) => `horizontal-${index}`}
+                                    showsHorizontalScrollIndicator={true}
+                                />
+                            </View>
+                        </View>
                     </TestCase>
                     <TestCase itShould="ListEmptyComponent">
                         <FlashList
@@ -908,17 +1219,18 @@ export const FlashListTest = () => {
                             estimatedItemSize={40}
                         />
                     </TestCase>
-                    <TestCase itShould="estimatedFirstItemOffset,initialScrollIndex">
+                      <TestCase itShould="estimatedFirstItemOffset=100,initialScrollIndex=1">
                         <View style={{ height: 100 }}>
                             <FlashList
                                 renderItem={renderItem}
                                 ItemSeparatorComponent={Divider}
-                                estimatedFirstItemOffset={60}
+                                  estimatedFirstItemOffset={100}
                                 initialScrollIndex={1}
                                 data={DATA}
                                 estimatedItemSize={50}
                             />
                         </View>
+                        
                     </TestCase>
                     <TestCase itShould="prepareForLayoutAnimationRender"
                         initialState={false}
@@ -931,9 +1243,9 @@ export const FlashListTest = () => {
                     />
                     <TestCase itShould="disableHorizontalListHeightMeasurement">
                         <FlashList
-                            horizontal={false}
                             data={DATA}
                             renderItem={renderItem}
+                            horizontal={false}
                             disableHorizontalListHeightMeasurement={true}
                         />
                     </TestCase>

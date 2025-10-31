@@ -2,6 +2,11 @@ import type { RNTesterModuleInfo } from '../types/RNTesterTypes';
 
 const Components: Array<RNTesterModuleInfo> = [
   {
+    key: 'react-native-screens',
+    category: 'UI',
+    module: require('../examples/react-native-screens/App'),
+  },
+  {
     key: 'ButtonExample',
     category: 'UI',
     module: require('../examples/Button/ButtonExample'),
