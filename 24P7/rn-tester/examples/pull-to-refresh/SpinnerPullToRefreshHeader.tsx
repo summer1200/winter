@@ -9,10 +9,10 @@ import {
   PullToRefreshOffsetChangedEvent
 } from '@react-native-ohos/pull-to-refresh';
 
-function SpinnerPullToRefreshHeader(props: PullToRefreshHeaderProps) {
+function SpinnerPullToRefreshHeader(props: PullToRefreshHeaderProps & { callBack?: (offset) => void }) {
   const stateRef = useRef<number>(PullToRefreshStateIdle);
   const [animating, setAnimating] = useState(false);
-
+  const { callBack } = props;
   const onStateChanged = useCallback((event: PullToRefreshStateChangedEvent) => {
     const state = event.nativeEvent.state;
     console.log('refresh header onStateChanged state', state);
@@ -27,6 +27,9 @@ function SpinnerPullToRefreshHeader(props: PullToRefreshHeaderProps) {
   }, []);
   const onOffsetChanged = useCallback((event: PullToRefreshOffsetChangedEvent) => {
     console.log('refresh header offset', event.nativeEvent.offset);
+    if (callBack) {
+      callBack(event.nativeEvent.offset);
+    }
   }, []);
 
   return (

@@ -55,7 +55,12 @@ function CustomPullRefreshFlatList() {
           style={{height: '100%'}}
           header={<SpinnerPullToRefreshHeader refreshing={refreshing} onRefresh={
             beginRefresh
-          } />}
+          } 
+          callBack={(offset) => {
+            console.log('refresh header 触发了自定义回调 :'+offset);
+			setOffset(offset);
+			}}
+		  />}
           footer={<CustomPullToRefreshFooter refreshing={loadingMore} onRefresh={loadMore} noMoreData={noMoreData}
           callBack={(offset) => {
             console.log('refresh 触发了自定义回调 :'+offset);
