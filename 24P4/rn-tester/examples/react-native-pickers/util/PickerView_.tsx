@@ -7,7 +7,7 @@ import {
     TouchableOpacity,Button
 } from 'react-native';
 
-import { BaseDialog,PickerView } from 'react-native-pickers';
+import { BaseDialog,PickerView } from '@react-native-oh-tpl/react-native-pickers';
 
 class PickerView_ extends PickerView {
 
