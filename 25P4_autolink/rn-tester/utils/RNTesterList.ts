@@ -52,9 +52,9 @@ const Components: Array<RNTesterModuleInfo> = [
     module: require('../examples/react-native-cameraroll/test/CamerarollTest'),
   },
   {
-    key: 'react-native-storage',
-    category: 'BlueTooth',
-    module: require('../examples/react-native-storage/storagedemo').default,
+    key: 'async-storage',
+    category: 'Basic',
+    module: require('../examples/react-native-async-storage-async-storage/Index'),
   },
 ];
 
