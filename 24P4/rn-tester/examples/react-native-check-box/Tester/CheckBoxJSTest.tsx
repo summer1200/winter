@@ -3,11 +3,6 @@ import { ScrollView, View, Image, Text } from 'react-native';
 import { Tester, TestCase } from '@rnoh/testerino';
 import CheckBox from 'react-native-check-box';
 
-import React, {useState} from 'react';
-import {ScrollView, View, Image, Text} from 'react-native';
-import {Tester, TestCase, TestSuite} from '@rnoh/testerino';
-import CheckBox from 'react-native-check-box';
-
 export default function CheckBoxTest() {
         const [flag, setFlag] = useState<boolean>(false);
         const changeFlag = (data: boolean) => {
