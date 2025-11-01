@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { ScrollView, View, Image, Text } from 'react-native';
-import { Tester, TestCase } from '@rnoh/testerino';
+import React, {useState} from 'react';
+import {ScrollView, View, Image, Text} from 'react-native';
+import {Tester, TestCase, TestSuite} from '@rnoh/testerino';
 import CheckBox from 'react-native-check-box';
 
 export default function CheckBoxTest() {
