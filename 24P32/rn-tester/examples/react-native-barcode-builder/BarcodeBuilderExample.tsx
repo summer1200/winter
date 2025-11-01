@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   StyleSheet,
   View,
@@ -13,15 +13,44 @@ import { TestSuite, TestCase, Tester } from "@rnoh/testerino";
 
 export const BarcodeBuilderExample = () => {
   const [text, setText] = useState("");
-  const [value, setValue] = useState<any>("hllo world");
+  const [value, setValue] = useState<string>("hello world");
   const [format, setFormat] = useState("CODE128");
-  const [textBoot, setTextBoot] = useState("hllo world");
+  const [textBoot, setTextBoot] = useState("hello world");
   const [color, setColor] = useState("red");
   const [background, setBackground] = useState("white");
   const [lineColor, setLineColor] = useState("black");
   const [width, setWidth] = useState(2);
   const [height, setHeight] = useState(200);
-  const [aerror, setError] = useState<any>(null);
+  const [errorValue, setErrorValue] = useState<any>("hello world");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const errorTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleBarcodeError = useCallback((err: Error) => {
+    const message = err instanceof Error ? err.message : String(err);
+    if (errorTimerRef.current) {
+      clearTimeout(errorTimerRef.current);
+    }
+    errorTimerRef.current = setTimeout(() => {
+      setErrorMessage(message);
+      errorTimerRef.current = null;
+    }, 0);
+  }, []);
+
+  const clearDeferredError = useCallback(() => {
+    if (errorTimerRef.current) {
+      clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = null;
+    }
+    setErrorMessage(null);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (errorTimerRef.current) {
+        clearTimeout(errorTimerRef.current);
+      }
+    };
+  }, []);
 
   const styles = StyleSheet.create({
     scrollView: {
@@ -35,7 +64,6 @@ export const BarcodeBuilderExample = () => {
       paddingHorizontal: 24,
     },
   });
-  useEffect(() => {}, []);
 
   return (
     <ScrollView>
@@ -48,7 +76,9 @@ export const BarcodeBuilderExample = () => {
             <View style={{ padding: 15, marginBottom: 15 }}>
               <TextInput
                 style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
-                onChangeText={(text) => setText(text)}
+                onChangeText={(input) => {
+                  setText(input);
+                }}
                 value={text}
                 placeholder="输入条形码扫描结果"
               />
@@ -77,7 +107,7 @@ export const BarcodeBuilderExample = () => {
               <Text>条形码下方文字</Text>
               <TextInput
                 style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
-                onChangeText={(text) => setTextBoot(text)}
+                onChangeText={(input) => setTextBoot(input)}
                 value={textBoot}
                 placeholder="输入条形码下方文字"
               />
@@ -123,20 +153,22 @@ export const BarcodeBuilderExample = () => {
           <TestCase itShould="onError:function" tags={["C_API"]}>
             <Barcode
               onError={(e) => {
-                console.log(new Error(e).message);
-                setError(new Error(e).message);
+                const error = e instanceof Error ? e : new Error(String(e));
+                console.log(error.message);
+                handleBarcodeError(error);
               }} //条形码value值不合法
-              value={value}
+              value={errorValue}
             />
             <View style={{ padding: 15, marginBottom: 15 }}>
               <Text>Value设置不合法,点击之后需退出其他属性才能生效</Text>
               <Button
                 title="点击"
                 onPress={() => {
-                  setValue(2);
+                  clearDeferredError();
+                  setErrorValue(2);
                 }}
               />
-              <Text>{aerror}</Text>
+              <Text>{errorMessage}</Text>
             </View>
           </TestCase>
           <TestCase itShould="width:number" tags={["C_API"]}>
