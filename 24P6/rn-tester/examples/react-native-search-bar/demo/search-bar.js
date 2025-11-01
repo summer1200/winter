@@ -172,13 +172,13 @@ const App = () => {
           barStyle="default"
         />
 		
-		<Text style={styles.header}>24.editable: 输入框可以获取焦点</Text>
+		<Text style={styles.header}>24.editable: 可以与搜索框进行交互</Text>
         <SearchBar
 		  style={{marginTop:10,height: 55}}
           editable={true}
         />
 		
-		<Text style={styles.header}>25.editable: 输入框获取不到焦点</Text>
+		<Text style={styles.header}>25.editable: 不可以与搜索框进行交互</Text>
         <SearchBar
 		  style={{marginTop:10,height: 55}}
           editable={false}
