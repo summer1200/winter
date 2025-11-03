@@ -49,7 +49,7 @@ import WebViewTestMediaPlaybackRequiresUserAction from './webviewTest/mediaPlayb
 import WebViewTestOnShouldStartLoadWithRequest from './webviewTest/onShouldStartLoadWithRequest';
 import WebViewTestInjectedJavaScriptBeforeContentLoaded from './webviewTest/injectedJavaScriptBeforeContentLoaded';
 import WebViewTestOnNavigationStateChange from './webviewTest/onNavigationStateChange';
-// import WebViewTestInjectJavaScript from './webviewTest/injectJavaScript';
+import WebViewTestInjectJavaScript from './webviewTest/InjectJavaScript';
 import WebViewTestOriginWhitelist from './webviewTest/originWhitelist';
 
 
