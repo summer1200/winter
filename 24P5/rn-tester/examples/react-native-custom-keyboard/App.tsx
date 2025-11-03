@@ -7,6 +7,7 @@ import {
   ScrollView,  
   StyleSheet,  
   findNodeHandle,
+  TextInput,
 } from 'react-native';  
 import {  
   CustomTextInput,  
@@ -203,12 +204,9 @@ function App() {
         </TestCase>  
         <TestCase style={styles.demoSection} itShould='install interface demonstration'>  
           <Text style={styles.demoTitle}>install interface demonstration</Text>  
-          <CustomTextInput  
-            ref={textInputRef}
-            style={styles.textInput}  
-            customKeyboardType="insert-text-keyboard"  
-            placeholder="Tap here to see a bound custom keyboard, indicating install success"  
-          />  
+           <View>
+            <TextInput ref={textInputRef} placeholder='install keyboard'></TextInput>
+           </View>
         </TestCase>  
         <TestCase style={styles.demoSection} itShould='insertText interface demonstration'>  
           <Text style={styles.demoTitle}>insertText interface demonstration</Text>  
