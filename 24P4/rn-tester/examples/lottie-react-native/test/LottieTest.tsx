@@ -435,7 +435,7 @@ export default function LottieTest() {
                         <TestCase itShould={'LottieView cacheComposition prop is true.'}>
                             <View style={{ flex: 1 }}>
                                 <LottieView style={{ width: 300, height: 300 }}
-                                    source={require("../assets/data_base64s.json")}
+                                    source={{ uri: 'https://lottie.host/272b60dd-462d-42a3-8ed6-fec4143633d6/X4FxBascRI.json' }}
                                     duration={1000}
                                     imageAssetsFolder={"../assets"}
                                     cacheComposition={true}
@@ -445,7 +445,7 @@ export default function LottieTest() {
                         <TestCase itShould={'LottieView cacheComposition prop is false.'}>
                             <View style={{ flex: 1 }}>
                                 <LottieView style={{ width: 300, height: 300 }}
-                                    source={require("../assets/data_base64s.json")}
+                                    source={{ uri: 'https://lottie.host/272b60dd-462d-42a3-8ed6-fec4143633d6/X4FxBascRI.json' }}
                                     duration={1000}
                                     imageAssetsFolder={"../assets"}
                                     cacheComposition={false}
