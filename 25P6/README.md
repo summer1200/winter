@@ -12,7 +12,7 @@
 "@react-native-ohos/react-native-blob-util": "0.19.8-rc.2",
 "@react-native-ohos/react-native-sound": "0.11.3-rc.2",
 "@react-native-ohos/netinfo": "11.1.1-rc.2",
-"@react-native-ohos/cameraroll": "7.8.4-rc.2",
+"@react-native-ohos/camera-roll": "7.8.4-rc.2",
 "@react-native-ohos/lottie-react-native": "6.4.2-rc.2",
 "@react-native-ohos/async-storage": "1.21.1-rc.3",
 "@react-native-ohos/react-native-gesture-handler": "2.14.18-rc.1",
