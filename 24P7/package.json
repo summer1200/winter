@@ -52,7 +52,8 @@
     "@react-native-ohos/pull-to-refresh": "0.27.1-rc.2",
     "@react-native-oh-tpl/react-native-smartassets": "^1.0.5-rc.1",
 	"@react-native-ohos/react-native-draggable-flatlist": "4.0.4-rc.1",
-	"react-native-swipeable-item": "^2.0.9"
+	"react-native-swipeable-item": "^2.0.9",
+	"@react-navigation/stack": "^6.3.20"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
