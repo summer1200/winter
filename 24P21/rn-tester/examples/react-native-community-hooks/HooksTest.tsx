@@ -10,7 +10,8 @@ import {
     TextInput,
     ScrollView,
     StyleSheet,
-    RefreshControl
+    RefreshControl,
+    InteractionManager
 } from 'react-native';
 import {
     Tester,
@@ -81,29 +82,28 @@ const HooksTest = () => {
             "Shake or press menu button for dev menu",
     });
     const useMount = (func: Function) => useEffect(() => func(), []);
-
-    const useFadeIn = (duration = 3500) => {
+    const Ball = ({ onShown }: any) => {
         const [opacity] = useState(new Animated.Value(0));
-        useMount(() => {
+        const interactionReady = useInteractionManager();
+        useEffect(() => {
+            const handle = InteractionManager.createInteractionHandle();
             Animated.timing(opacity, {
                 toValue: 1,
-                duration,
+                duration: 3500,
                 useNativeDriver: true,
-            } as any).start();
-        });
+            }).start(() => {
+                InteractionManager.clearInteractionHandle(handle);
+            });
+        }, []);
 
-        return opacity;
-    };
-
-    const Ball = ({ onShown }: any) => {
-        if (!showBall) return null
-        const opacity = useFadeIn();
-        const interactionReady = useInteractionManager()
         useEffect(() => {
             if (interactionReady) {
-                onShown()
+                onShown();
             }
-        }, [interactionReady]);
+        }, [interactionReady, onShown]);
+
+        if (!showBall) return null;
+        
         return <Animated.View style={[styles.ball, { opacity }]} />;
     };
 
@@ -207,7 +207,7 @@ const HooksTest = () => {
                 <TestSuite name="InteractionManager">
                     <TestCase itShould="some-hooks" tags={['useKeyboard']}>
                         <Text>{instructions}</Text>
-                        <Ball onShown={() => Alert.alert("Animation is done")} />
+                        {showBall && <Ball onShown={() => Alert.alert("Animation is done")} />}
                         <TouchableOpacity
                             onPress={() => ballStart()}
                             style={styles.useBackHandlerBtn}>
