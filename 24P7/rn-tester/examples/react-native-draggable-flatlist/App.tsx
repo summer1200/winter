@@ -11,6 +11,7 @@ import Swipeable from "./screens/Swipeable";
 import Basic from "./screens/Basic";
 import Nested from "./screens/Nested";
 import Horizontal from "./screens/Horizontal";
+import BasicCompare from './screens/BasicCompare';
 import  HitSlop  from './screens/HitSlop';
 
 
@@ -35,6 +36,9 @@ class Home extends React.Component {
     }
     onPress4 = () => {
         this.props.navigation.navigate('Horizontal');
+    }
+    onPress5 = () => {
+        this.props.navigation.navigate('BasicCompare');
     }
     onPress8 = () => {
         this.props.navigation.navigate('HitSlop');
@@ -61,6 +65,9 @@ class Home extends React.Component {
                 <View style={{height:50,marginTop:12}}>
                     <Button title="Horizontal"  onPress={this.onPress4}></Button>
                 </View>
+                <View style={{height:50,marginTop:12}}>
+                    <Button title="BasicCompare"  onPress={this.onPress5}></Button>
+                </View>
                 
             </View>
         );
@@ -80,6 +87,8 @@ class App extends React.Component {
                             <Stack.Screen name="HitSlop" component={HitSlop} />
                             <Stack.Screen name="Nested" component={Nested} />
                             <Stack.Screen name="Horizontal" component={Horizontal} />
+                            <Stack.Screen name="BasicCompare" component={BasicCompare} />
+                            
                         </Stack.Navigator>
                     </NavigationContainer>
                 </SafeAreaProvider>

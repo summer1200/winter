@@ -97,7 +97,6 @@ export default function Basic() {
                         overshootClamping: false,
                     }}
                     
-                    dragHitSlop = {{ top: 100, left: 150, bottom: 100, right: 150 }}
                     renderPlaceholder = {renderPlaceholderFunction}
                     autoscrollThreshold = {20}
                     autoscrollSpeed = {200}
@@ -111,6 +110,10 @@ const styles = StyleSheet.create({
     listContainer: {
         flex: 1,
         backgroundColor: "#bcaaaaff",
+        width: '100%',
+        borderWidth: 10,
+        borderColor: '#db347fff',
+        borderRadius: 24,
     },
     rowItem: {
         height: 100,
