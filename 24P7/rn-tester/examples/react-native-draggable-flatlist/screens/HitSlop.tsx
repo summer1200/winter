@@ -47,7 +47,7 @@ function App() {
                 <DraggableFlatList
                     keyExtractor={(item) => item.key}
                     data={data}
-                    hitSlop={{left:-150, right: -150 }}
+                    dragHitSlop={{top:-100, bottom:-100, left:-150, right: -150 }}
                     renderItem={renderItem}
                     onDragEnd={({ data }) => setData(data)}
                     activationDistance={20} //激活距离
@@ -108,7 +108,7 @@ function RowItem({ item, itemRefs, drag, onPressDelete, getPanGestureRef }: RowI
                     <View
                         style={[
                             styles.row,
-                            { backgroundColor: item.backgroundColor, height: 100 },
+                            { backgroundColor: item.backgroundColor, height: 200 },
                         ]}>
                         <Text style={styles.text}>{`${item.text}`}</Text>
                     </View>
