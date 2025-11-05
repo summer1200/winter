@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { View, ScrollView, Button, Text, TextInput, StyleSheet } from 'react-native';
 import { Tester, TestCase, TestSuite } from '@rnoh/testerino';
-import LottieView from '@react-native-oh-tpl/lottie-react-native';
+import LottieView from 'lottie-react-native';
 
 export default function LottieTest() {
     const animateString = {
