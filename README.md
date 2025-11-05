@@ -111,11 +111,6 @@ npm install
       // 若使用 export default 导出，这里导入需要加 default
       module: require("../examples/react-native-button/index").default,
     },
-    {
-      key: "ReactNativeSVG",
-      category: "Basic",
-      module: require("../examples/react-native-svg/App").default,
-    },
   ];
   ```
 

@@ -71,7 +71,8 @@ function RenderCase({_case, basicProps, comName, renderComChildren, bindFunc, no
                             <View
                                 style={{
                                     borderWidth: 1,
-                                    width: 240,
+                                    // width: 240, // 这个宽度和自动化截图不一致了
+                                    width: 100, 
                                     height: 100
                                 }}
                             >

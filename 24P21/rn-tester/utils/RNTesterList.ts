@@ -11,11 +11,6 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Basic',
     module: require('../examples/react-native-button/index'),
   },
-  // {
-  //   key: 'ReactNativeSVG',
-  //   category: 'Basic',
-  //   module: require('../examples/react-native-svg/App'),
-  // },
   {
     key: 'ReactNativeChartsWrapper',
     category: 'Basic',

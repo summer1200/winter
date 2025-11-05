@@ -11,11 +11,6 @@ const Components: Array<RNTesterModuleInfo> = [
     category: 'Basic',
     module: require('../examples/react-native-button/index').default,
   },
-  // {
-  //   key: 'ReactNativeSVG',
-  //   category: 'Basic',
-  //   module: require('../examples/react-native-svg/App').default,
-  // },
   {
     key: 'ReactNativeGiftedChatExample',
     category: 'UI',

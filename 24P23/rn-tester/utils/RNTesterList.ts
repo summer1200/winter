@@ -12,11 +12,6 @@ const Components: Array<RNTesterModuleInfo> = [
     module: require('../examples/react-native-button/index').default,
   },
   {
-    key: 'ReactNativeSVG',
-    category: 'Basic',
-    module: require('../examples/react-native-svg/App').default,
-  },
-  {
     key: 'ReactNativeBootSplashExample',
     category: 'UI',
     module: require('../examples/react-native-bootsplash/test/BootSplashExample'),
