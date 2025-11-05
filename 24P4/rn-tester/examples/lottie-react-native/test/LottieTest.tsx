@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, ScrollView, Button, Text, TextInput, StyleSheet } from 'react-native';
+import { View, ScrollView, Button, Text, TextInput, StyleSheet , Alert} from 'react-native';
 import { Tester, TestCase, TestSuite } from '@rnoh/testerino';
 import LottieView from 'lottie-react-native';
 
@@ -416,7 +416,8 @@ export default function LottieTest() {
                                             source={animationSource}
                                             loop 
                                             autoPlay
-                                            onAnimationFailure={()=>{
+                                            onAnimationFailure={(event)=>{
+                                                Alert.alert('Animation Failure', `Error: ${JSON.stringify(event)}`);
                                                 setState(true)
                                             }}
                                         />
@@ -432,26 +433,160 @@ export default function LottieTest() {
                                 expect(state).to.be.eq(true);
                             }}
                         />
-                        <TestCase itShould={'LottieView cacheComposition prop is true.'}>
-                            <View style={{ flex: 1 }}>
-                                <LottieView style={{ width: 300, height: 300 }}
-                                    source={{ uri: 'https://lottie.host/272b60dd-462d-42a3-8ed6-fec4143633d6/X4FxBascRI.json' }}
-                                    duration={1000}
-                                    imageAssetsFolder={"../assets"}
-                                    cacheComposition={true}
-                                    autoPlay loop />
-                            </View>
-                        </TestCase>
-                        <TestCase itShould={'LottieView cacheComposition prop is false.'}>
-                            <View style={{ flex: 1 }}>
-                                <LottieView style={{ width: 300, height: 300 }}
-                                    source={{ uri: 'https://lottie.host/272b60dd-462d-42a3-8ed6-fec4143633d6/X4FxBascRI.json' }}
-                                    duration={1000}
-                                    imageAssetsFolder={"../assets"}
-                                    cacheComposition={false}
-                                    autoPlay loop />
-                            </View>
-                        </TestCase>
+                          <TestCase
+                            itShould="LottieView cacheComposition prop comparison test."
+                            initialState={{ 
+                                cachedTime: 0, 
+                                nonCachedTime: 0
+                            }}
+                            tags={['C_API']}
+                            arrange={({ setState, state }) => {
+                                const animationRef = useRef<LottieView>(null);
+                                const [useCache, setUseCache] = useState(true);
+                                const [isLoading, setIsLoading] = useState(false);
+                                const [currentTest, setCurrentTest] = useState('none');
+                                const [testSource, setTestSource] = useState(null);
+                                
+                                // 使用更复杂的动画文件来使差异更明显
+                                const complexAnimationSource = { uri: 'https://lottie.host/272b60dd-462d-42a3-8ed6-fec4143633d6/X4FxBascRI.json' };
+                                
+                                const runTest = (cacheEnabled: boolean) => {
+                                    setIsLoading(true);
+                                    setUseCache(cacheEnabled);
+                                    setCurrentTest(cacheEnabled ? 'cached' : 'non-cached');
+                                    
+                                    // 每次测试前先清除动画源，然后重新设置
+                                    setTestSource(null);
+                                    
+                                    setTimeout(() => {
+                                        const startTime = performance.now();
+                                        setState({...state, startTime});
+                                        setTestSource(complexAnimationSource);
+                                        
+                                        // 使用onAnimationLoaded回调来准确测量加载时间
+                                        setTimeout(() => {
+                                            if (animationRef.current) {
+                                                animationRef.current.reset();
+                                                animationRef.current.play();
+                                            }
+                                        }, 100);
+                                    }, 100);
+                                };
+                                
+                                const handleAnimationLoaded = () => {
+                                    if (isLoading) {
+                                        const endTime = performance.now();
+                                        const loadTime = Math.round(endTime - (state.startTime || 0));
+                                        setIsLoading(false);
+                                        
+                                        if (useCache) {
+                                            setState({
+                                                ...state,
+                                                cachedTime: loadTime
+                                            });
+                                        } else {
+                                            setState({
+                                                ...state,
+                                                nonCachedTime: loadTime
+                                            });
+                                        }
+                                    }
+                                };
+                                
+                                const clearCache = () => {
+                                    // 清除缓存并重置结果
+                                    setTestSource(null);
+                                    setUseCache(false);
+                                    setTimeout(() => {
+                                        setUseCache(true);
+                                    }, 100);
+                                    
+                                    setState({
+                                        ...state,
+                                        cachedTime: 0,
+                                        nonCachedTime: 0
+                                    });
+                                };
+                                
+                                return (
+                                    <View style={{ flex: 1 }}>
+                                        <Text style={{ marginBottom: 10, fontSize: 16, fontWeight: 'bold' }}>
+                                            CacheComposition 性能对比测试
+                                        </Text>
+                                        <Text style={{ marginBottom: 5 }}>
+                                            当前测试: {currentTest === 'none' ? '未开始' : 
+                                                        currentTest === 'cached' ? '缓存模式' : '非缓存模式'}
+                                        </Text>
+                                        {isLoading && <Text style={{ marginBottom: 10 }}>加载中...</Text>}
+                                        
+                                        <View style={{ flexDirection: 'row', marginBottom: 10, flexWrap: 'wrap' }}>
+                                            <Button
+                                                title="测试缓存模式"
+                                                onPress={() => {
+                                                    setState({...state, startTime: performance.now()});
+                                                    runTest(true);
+                                                }}
+                                                disabled={isLoading}
+                                            />
+                                            <View style={{ width: 10 }} />
+                                            <Button
+                                                title="测试非缓存模式"
+                                                onPress={() => {
+                                                    setState({...state, startTime: performance.now()});
+                                                    runTest(false);
+                                                }}
+                                                disabled={isLoading}
+                                            />
+                                        </View>
+                                        
+                                        <View style={{ flexDirection: 'row', marginBottom: 10, flexWrap: 'wrap' }}>
+                                            <Button
+                                                title="清除缓存"
+                                                onPress={clearCache}
+                                                disabled={isLoading}
+                                            />
+                                        </View>
+                                        
+                                        {(state.cachedTime > 0 || state.nonCachedTime > 0) && (
+                                            <View style={{ padding: 10, backgroundColor: '#f0f0f0', borderRadius: 5, marginBottom: 10 }}>
+                                                <Text style={{ fontWeight: 'bold' }}>测试结果:</Text>
+                                                {state.cachedTime > 0 && (
+                                                    <Text>缓存: {state.cachedTime}ms</Text>
+                                                )}
+                                                {state.nonCachedTime > 0 && (
+                                                    <Text>非缓存: {state.nonCachedTime}ms</Text>
+                                                )}
+                                                
+                                                {state.cachedTime > 0 && state.nonCachedTime > 0 && (
+                                                    <Text style={{ marginTop: 5, fontWeight: 'bold' }}>
+                                                        性能差异: {state.nonCachedTime - state.cachedTime}ms 
+                                                        ({Math.round((state.nonCachedTime - state.cachedTime) / state.nonCachedTime * 100)}%)
+                                                    </Text>
+                                                )}
+                                            </View>
+                                        )}
+                                        
+                                        {testSource && (
+                                            <LottieView
+                                                ref={animationRef}
+                                                style={{ width: 200, height: 200, alignSelf: 'center', marginTop: 20 }}
+                                                source={testSource}
+                                                cacheComposition={useCache}
+                                                loop={false}
+                                                onAnimationLoaded={handleAnimationLoaded}
+                                            />
+                                        )}
+                                        <Text style={{ marginTop: 10, fontSize: 12, color: '#666' }}>
+                                            cacheComposition属性控制是否缓存动画解析结果。
+                                            启用缓存可提高重复加载相同动画的性能。
+                                        </Text>
+                                    </View>
+                                )
+                            }}
+                            assert={async ({ expect, state }) => {
+                                expect(state.cachedTime > 0 || state.nonCachedTime > 0).to.be.true;
+                            }}
+                        />
 
                         <TestCase itShould={'LottieView resizeMode prop is cover.'}>
                             <View style={{ flex: 1, height: 350 }}>
