@@ -105,7 +105,7 @@ const BarChartTest = () => {
           placeholder='筛选图表属性'
           value={searchValue}
           onChangeText={setSearchValue}
-          onSubmitEditing={() => handleSearch(searchValue)}
+          onSubmitEditing={() => handleSearch(searchValue.replaceAll(`"`,`'`))}
         />
       </View>
       <ScrollView>
