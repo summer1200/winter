@@ -1,0 +1,302 @@
+<svg viewBox="0 0 40 123.977" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="123.976562" fill="none" customFrame="#000000">
+	<defs>
+		<g id="pixso_custom_effect_16">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_16" width="13.5" height="13.5117188" x="13.25" y="104.886719" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_16)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_17">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_17" width="13.5" height="13.5117188" x="13.25" y="24.2363281" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_17)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_18">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_18" width="13.487915" height="13.5" x="13.25" y="110.431641" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_18)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_19">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_19" width="13.5" height="13.5117188" x="13.25" y="29.78125" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_19)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_20">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_20" width="13.5" height="13.5117188" x="13.25" y="99.3417969" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_20)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_21">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_21" width="13.5" height="13.5117188" x="13.25" y="59.015625" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_21)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_22">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_22" width="13.5" height="13.5117188" x="13.25" y="18.6914062" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_22)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_23">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_23" width="13.5" height="13.5117188" x="13.25" y="93.796875" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_23)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_24">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_24" width="13.5" height="13.5117188" x="13.25" y="53.4707031" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_24)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_25">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_25" width="13.5" height="13.5117188" x="13.25" y="13.1464844" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_25)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_26">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_26" width="13.5" height="13.5117188" x="13.25" y="47.9277344" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_26)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_27">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_27" width="13.5" height="13.5117188" x="13.25" y="7.6015625" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_27)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_28">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_28" width="13.5" height="13.5117188" x="13.25" y="42.3828125" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_28)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_29">
+			<effect x="0" y="1" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+			<effect x="0" y="0" visibility="hidden" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="innerShadow" stdDeviation="1" radius="0" />
+		</g>
+		<filter id="filter_29" width="13.5" height="13.5117188" x="13.25" y="2.05664062" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_29)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="1" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<clipPath id="clipPath_2">
+			<rect width="32" height="32" x="4" y="65" fill="rgb(255,255,255)" />
+		</clipPath>
+		<g id="pixso_custom_effect_30">
+			<effect x="0" y="0" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.200000003" effectType="dropShadow" stdDeviation="3" radius="0" />
+		</g>
+		<filter id="filter_30" width="15.5214844" height="13.1445312" x="12.5444336" y="74.1054688" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_30)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="0" />
+			<feGaussianBlur stdDeviation="1" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+		<g id="pixso_custom_effect_31">
+			<effect x="0" y="0" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.501960814" effectType="dropShadow" stdDeviation="6" radius="0" />
+		</g>
+		<filter id="filter_31" width="40" height="40" x="0" y="61" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_31)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="0" />
+			<feGaussianBlur stdDeviation="2" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.501961 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+	</defs>
+	<g id="parabar/zoombar/1X 2">
+		<g id="Group">
+			<circle id="Oval" cx="20" cy="122.476562" r="1.5" fill="rgb(255,255,255)" />
+			<circle id="Oval Copy" cx="20" cy="41.8242188" r="1.5" fill="rgb(255,255,255)" />
+			<circle id="Oval Copy 2" cx="20" cy="1.5" r="1.5" fill="rgb(255,255,255)" />
+			<g filter="url(#filter_16)">
+				<ellipse id="Oval Copy 39" rx="0.75" ry="0.756097555" cx="20" cy="110.642815" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 39" rx="0.25" ry="0.256097555" cx="20" cy="110.642815" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_17)">
+				<ellipse id="Oval Copy 51" rx="0.75" ry="0.756097555" cx="20" cy="29.9924259" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 51" rx="0.25" ry="0.256097555" cx="20" cy="29.9924259" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_18)">
+				<ellipse id="Oval Copy 43" rx="0.743951619" ry="0.75" cx="19.9939518" cy="116.181641" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 43" rx="0.243951619" ry="0.25" cx="19.9939518" cy="116.181641" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_19)">
+				<ellipse id="Oval Copy 52" rx="0.75" ry="0.756097555" cx="20" cy="35.5373459" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 52" rx="0.25" ry="0.256097555" cx="20" cy="35.5373459" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_20)">
+				<ellipse id="Oval Copy 40" rx="0.75" ry="0.756097555" cx="20" cy="105.097893" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 40" rx="0.25" ry="0.256097555" cx="20" cy="105.097893" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_21)">
+				<ellipse id="Oval Copy 47" rx="0.75" ry="0.756097555" cx="20" cy="64.7717209" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 47" rx="0.25" ry="0.256097555" cx="20" cy="64.7717209" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_22)">
+				<ellipse id="Oval Copy 53" rx="0.75" ry="0.756097555" cx="20" cy="24.447504" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 53" rx="0.25" ry="0.256097555" cx="20" cy="24.447504" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_23)">
+				<ellipse id="Oval Copy 41" rx="0.75" ry="0.756097555" cx="20" cy="99.5529709" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 41" rx="0.25" ry="0.256097555" cx="20" cy="99.5529709" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_24)">
+				<ellipse id="Oval Copy 48" rx="0.75" ry="0.756097555" cx="20" cy="59.226799" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 48" rx="0.25" ry="0.256097555" cx="20" cy="59.226799" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_25)">
+				<ellipse id="Oval Copy 54" rx="0.75" ry="0.756097555" cx="20" cy="18.9025822" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 54" rx="0.25" ry="0.256097555" cx="20" cy="18.9025822" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_26)">
+				<ellipse id="Oval Copy 49" rx="0.75" ry="0.756097555" cx="20" cy="53.6838303" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 49" rx="0.25" ry="0.256097555" cx="20" cy="53.6838303" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_27)">
+				<ellipse id="Oval Copy 55" rx="0.75" ry="0.756097555" cx="20" cy="13.3576603" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 55" rx="0.25" ry="0.256097555" cx="20" cy="13.3576603" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_28)">
+				<ellipse id="Oval Copy 50" rx="0.75" ry="0.756097555" cx="20" cy="48.1389084" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 50" rx="0.25" ry="0.256097555" cx="20" cy="48.1389084" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+			<g filter="url(#filter_29)">
+				<ellipse id="Oval Copy 56" rx="0.75" ry="0.756097555" cx="20" cy="7.81273842" opacity="0.300000012" fill="rgb(255,255,255)" />
+				<ellipse id="Oval Copy 56" rx="0.25" ry="0.256097555" cx="20" cy="7.81273842" opacity="0.300000012" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+			</g>
+		</g>
+		<g id="1x" customFrame="url(#clipPath_2)">
+			<rect id="1x" width="32" height="32" x="4" y="65" />
+			<g filter="url(#filter_30)">
+				<path id="" d="M18.2739 84.25L17.3657 84.25L17.3657 78.2295L15.5444 78.8984L15.5444 78.0781L18.1323 77.1064L18.2739 77.1064L18.2739 84.25ZM22.7856 80.8955L23.9575 78.9668L25.0122 78.9668L23.2837 81.5791L25.0659 84.25L24.021 84.25L22.8003 82.2725L21.5796 84.25L20.5298 84.25L22.312 81.5791L20.5835 78.9668L21.6284 78.9668L22.7856 80.8955Z" fill="rgb(255,255,255)" fill-rule="nonzero" />
+			</g>
+			<g filter="url(#filter_31)">
+				<rect id="Circle" width="28" height="28" x="6" y="67" rx="13.25" fill="rgb(216,216,216)" fill-opacity="0" />
+				<rect id="Circle" width="26.5" height="26.5" x="6.75" y="67.75" rx="13.25" stroke="rgb(255,255,255)" stroke-linecap="square" stroke-width="1.5" />
+			</g>
+		</g>
+	</g>
+</svg>

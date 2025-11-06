@@ -1,0 +1,23 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" fill="none" customFrame="#000000" mask="url(#mask_0)">
+	<mask id="mask_0" width="21" height="17" x="1.5" y="3.5" maskUnits="userSpaceOnUse" mask-type="outline">
+		<g filter="url(#pixso_custom_mask_type_outline)">
+			<use xlink:href="#use_0" />
+		</g>
+	</mask>
+	<defs>
+		<path id="use_0" d="M3.075 3.5L20.925 3.5C21.7948 3.5 22.5 4.21338 22.5 5.09375L22.5 18.9062C22.5 19.7866 21.7948 20.5 20.925 20.5L3.075 20.5C2.20515 20.5 1.5 19.7866 1.5 18.9062L1.5 5.09375C1.5 4.21338 2.20515 3.5 3.075 3.5ZM7.8084 5L7.8084 6.6875L11.475 6.6875L11.475 5L7.8084 5ZM6.7584 6.6875L6.7584 5L3 5L3 6.6875L6.7584 6.6875ZM12.525 5L12.525 6.6875L16.1916 6.6875L16.1916 5L12.525 5ZM17.2416 5L17.2416 6.6875L21 6.6875L21 5L17.2416 5ZM3 7.75L3 16.25L21 16.25L21 7.75L3 7.75ZM7.8 17.3125L7.8 19L11.4666 19L11.4666 17.3125L7.8 17.3125ZM6.75 19L6.75 17.3125L3 17.3125L3 19L6.75 19ZM12.5166 17.3125L12.5166 19L16.1832 19L16.1832 17.3125L12.5166 17.3125ZM17.2332 17.3125L17.2332 19L21 19L21 17.3125L17.2332 17.3125Z" fill="rgb(255,255,255)" fill-rule="evenodd" />
+		<filter id="pixso_custom_mask_type_outline">
+			<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 255 0 " />
+		</filter>
+		<clipPath id="clipPath_0">
+			<rect width="24" height="24" x="0" y="0" fill="rgb(255,255,255)" />
+		</clipPath>
+	</defs>
+	<rect id="ic/camera/filter" width="24" height="24" x="0" y="0" />
+	<use xlink:href="#use_0" />
+	<g id="ic/bg/white" customFrame="url(#clipPath_0)">
+		<rect id="ic/bg/white" width="24" height="24" x="0" y="0" />
+		<rect id="Rectangle 13 Copy" width="24" height="24" x="0" y="0" fill="rgb(255,255,255)" />
+		<rect id="Rectangle 13 Copy" width="23" height="23" x="0.5" y="0.5" stroke="rgb(151,151,151)" stroke-opacity="0" stroke-width="1" />
+	</g>
+</svg>

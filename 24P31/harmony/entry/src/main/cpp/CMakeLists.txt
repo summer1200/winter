@@ -46,6 +46,9 @@ add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+    "./generated/ReactNativeOrientation.cpp"
+    "./generated/OreitationLockerNativeModule.cpp"
+    "./generated/LayoutModule.cpp"
     ${VISION_CAMERA_CPP_FILES}
     ${IMAGE_CROP_PICKER_CPP_FILES}
 )

@@ -1,0 +1,20 @@
+<svg viewBox="0 0 16.4705 13.3301" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16.470459" height="13.3300781" fill="none" customFrame="#000000">
+	<defs>
+		<g id="pixso_custom_effect_0">
+			<effect x="0" y="0" visibility="visible" fill="rgb(0,0,0)" fill-opacity="0.200000003" effectType="dropShadow" stdDeviation="3" radius="0" />
+		</g>
+		<filter id="filter_0" width="16.470459" height="13.3300781" x="0" y="0" filterUnits="userSpaceOnUse" customEffect="url(#pixso_custom_effect_0)" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix" />
+			<feColorMatrix result="hardAlpha" in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0 " />
+			<feOffset dx="0" dy="0" />
+			<feGaussianBlur stdDeviation="1" />
+			<feComposite k2="-1" k3="1" in2="hardAlpha" operator="out" />
+			<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0 " />
+			<feBlend result="effect_dropShadow_1" in2="BackgroundImageFix" mode="normal" />
+			<feBlend result="shape" in="SourceGraphic" in2="effect_dropShadow_1" mode="normal" />
+		</filter>
+	</defs>
+	<g filter="url(#filter_0)">
+		<path id="" d="M2.99995 5.65918L2.99995 4.27002L5.24116 3.00049L6.37153 3.00049L6.37153 10.3296L4.90181 10.3296L4.90181 4.59961L2.99995 5.65918ZM10.8508 6.68945L11.9518 5.15137L13.4704 5.15137L11.571 7.70996L13.4704 10.3296L11.881 10.3296L10.7922 8.7793L9.71063 10.3296L8.17011 10.3296L10.072 7.771L8.17011 5.15137L9.78144 5.15137L10.8508 6.68945Z" fill="rgb(255,255,255)" fill-rule="nonzero" />
+	</g>
+</svg>

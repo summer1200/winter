@@ -54,6 +54,10 @@ import { FsPackage } from '@react-native-oh-tpl/react-native-fs/ts';
 import { RNKeepAwakePackage } from "@react-native-oh-tpl/react-native-keep-awake/ts";
 import { ViewPagerPackage } from '@react-native-oh-tpl/react-native-pager-view/ts';
 import { DocumentPickerPackage } from '@react-native-ohos/react-native-document-picker/ts';
+import { RNOrientationLockerPackage } from '@react-native-oh-tpl/react-native-orientation-locker/ts';
+import { RNOrientationPackage } from '@react-native-oh-tpl/react-native-orientation/ts';
+import { LayoutModulePackage } from '@hadss/react_native_adaptive_layout/ts';
+
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new FastImagePackage(ctx),
@@ -110,6 +114,10 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
     new FsPackage(ctx),
     new RNKeepAwakePackage(ctx),
     new ViewPagerPackage(ctx),
-    new DocumentPickerPackage(ctx)
+    new DocumentPickerPackage(ctx),
+    new RNOrientationPackage(ctx),
+    new RNOrientationLockerPackage(ctx),
+    new LayoutModulePackage(ctx),
+
   ];
 }

@@ -1,21 +1,26 @@
-import React, {ReactElement} from 'react';
-import {PhotoTestApp} from './Photo/App';
-import {CodeScanTestApp} from './CodeScan/App';
-import {VideoTestAPP} from './Video/APP';
-import {TabNavigator} from '../components/TabNavigator';
+import React from "react";
+import { NavigationContainer,NavigationState } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import {VisionCameraExampleApp} from "./BaseTestCase";
+import Page from "./MultipleDevices/pages/index";
+import HomeDemo from "./Home";
 
-const tabs = [
-  {title: 'PhotoTestApp', content: <PhotoTestApp />},
-  {title: 'CodeScanTestApp', content: <CodeScanTestApp />},
-  {title: 'VideoTestAPP', content: <VideoTestAPP />},
-];
-
-export const VisionCameraExampleApp = (): ReactElement => {
-  return <TabNavigator tabs={tabs} />;
-};
+const Stack = createStackNavigator();
+export class App extends React.Component {
+    render() {
+        return <NavigationContainer
+         >
+            <Stack.Navigator initialRouteName="Home">
+                <Stack.Screen name="Home" component={HomeDemo} />
+                <Stack.Screen name="BaseTestCase" component={VisionCameraExampleApp} />
+                <Stack.Screen name="MultipleDevices" component={Page} />
+            </Stack.Navigator>
+        </NavigationContainer>;
+    };
+}
 
 export default {
-  displayName: 'react-native-vision-camera_test_app',
+  displayName: 'react-native-vision-camera',
   framework: 'React',
   category: 'UI',
   title: 'react-native-vision-camera',
@@ -25,7 +30,7 @@ export default {
     {
       title: 'react-native-vision-camera',
       render: function (): any {
-        return <VisionCameraExampleApp />;
+        return <App />;
       },
     },
   ],
