@@ -1,5 +1,5 @@
-import React from 'react';
-import { ScrollView, Text, View,StyleSheet, Alert } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ScrollView, Text, View,StyleSheet, Alert,Platform  } from 'react-native';
 import {MapView, Circle, Polygon, Polyline, Marker, LatLng,CameraPosition,voidEvent} from 'react-native-amap3d';
 
 import type * as ReactNative from "react-native";
@@ -46,10 +46,14 @@ const line3 = [
 ];
 
 function AMapDemo7() {
+    const flag = 1
+    const isHarmonyOS = Platform.OS !== 'ios' && Platform.OS !== 'android'
+    const [type, setMapType] = useState(isHarmonyOS ? flag : flag - 1);
+
   return (
     <View style={styles.container}>
 		<MapView 
-    mapType={1}
+    mapType={type}
     myLocationEnabled = {true}
     style={{ width:  `${100}%`, height: `${100}%` }}
     onPress={(event: ReactNative.NativeSyntheticEvent<LatLng>)=>{
@@ -64,8 +68,8 @@ function AMapDemo7() {
     > 
     <Circle
       strokeWidth={5}
-      strokeColor="rgba(0, 0, 255, 0.5)"
-      fillColor="rgba(255, 0, 0, 0.5)"
+      strokeColor="rgba(0, 255, 55, 0.5)"
+      fillColor="rgba(255, 251, 0, 0.5)"
       radius={500}
       center={{ latitude: 39.906901, longitude: 116.397972 }}
     />
@@ -75,10 +79,12 @@ function AMapDemo7() {
       fillColor="rgba(255, 0, 0, 0.5)"
       points={points}
     />
-    <Polyline width={100}  color="rgba(0, 255, 0, 0.5)" points={line1} onPress={() => { console.info("AMapViewEventType map3d polyline onPress width 200")}} />
+    <Polyline width={30}  color="rgba(255, 0, 221, 0.5)" points={line1} onPress={() => { console.info("AMapViewEventType map3d polyline onPress width 200")}} />
     <Marker
       draggable={true}
       position={{ latitude: 39.806901, longitude: 116.397972 }}
+      anchor={{ x: 0.5, y: 1 }}
+
       onPress={() => Alert.alert("onPress")}
       onDragEnd={({ nativeEvent }) =>
         Alert.alert(`onDragEnd: ${nativeEvent.latitude}, ${nativeEvent.longitude}`)}
@@ -108,7 +114,7 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
     flex: 1,
-    paddingTop: 24,
+    paddingTop: 0,
   }
 });
 export default AMapDemo7;

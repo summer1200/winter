@@ -1,5 +1,5 @@
 import React, { useState }  from 'react';
-import { ScrollView, Text, View, StyleSheet, Alert,Button} from 'react-native';
+import { ScrollView, Text, View, StyleSheet, Alert,Button,Platform} from 'react-native';
 import { MapView, Circle, Polygon, Polyline, Marker, LatLng, CameraPosition, voidEvent } from 'react-native-amap3d';
 
 import type * as ReactNative from "react-native";
@@ -8,13 +8,16 @@ function AMapDemo8() {
     const target: LatLng = { latitude: 39.806901, longitude: 116.438055 }
     const cameraPosition: CameraPosition = { target: target, zoom: 13 }
     const [myLocation, setmyLocation] = useState<boolean>(false)
+    const flag = 1
+    const isHarmonyOS = Platform.OS !== 'ios' && Platform.OS !== 'android'
+    const [type, setMapType] = useState(isHarmonyOS ? flag : flag - 1);
     return (
         <View style={styles.container}>
             <View > 
                 View
                 <MapView
                 style={{ width:  `${100}%`, height: `${90}%` }}
-                mapType={1}
+                mapType={type}
                 myLocationEnabled={myLocation}
                 initialCameraPosition={cameraPosition}
                 onPress={(event: ReactNative.NativeSyntheticEvent<LatLng>) => {
