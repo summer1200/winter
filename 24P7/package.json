@@ -53,7 +53,8 @@
     "@react-native-oh-tpl/react-native-smartassets": "^1.0.5-rc.1",
 	"@react-native-ohos/react-native-draggable-flatlist": "4.0.4-rc.2",
 	"react-native-swipeable-item": "^2.0.9",
-	"@react-navigation/stack": "^6.3.20"
+	"@react-navigation/stack": "^6.3.20",
+  "@react-native-ohos/teaset": "0.7.6-rc.2"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
