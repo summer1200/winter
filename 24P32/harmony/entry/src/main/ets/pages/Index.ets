@@ -12,11 +12,13 @@ import {
 } from '@rnoh/react-native-openharmony';
 import font from '@ohos.font';
 import { createRNPackages } from '../RNPackagesFactory';
+import { ReactCameraView } from '@react-native-ohos/react-native-camera';
 
 const arkTsComponentNames: Array<string> = [
   "SampleView",
   "GeneratedSampleView",
   "PropsDisplayer",
+  ReactCameraView.NAME,
 
 ];
 
@@ -24,7 +26,12 @@ const arkTsComponentNames: Array<string> = [
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
   // There seems to be a problem with the placement of ArkTS components in mixed mode. Nested Stack temporarily avoided.
   Stack() {
-
+    if (ctx.componentName === ReactCameraView.NAME) {
+      ReactCameraView({
+        ctx: ctx.rnComponentContext,
+        tag: ctx.tag,
+      })
+    }
   }
   .position({ x: 0, y: 0 })
 

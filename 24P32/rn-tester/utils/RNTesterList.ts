@@ -2,6 +2,11 @@ import type { RNTesterModuleInfo } from '../types/RNTesterTypes';
 
 const Components: Array<RNTesterModuleInfo> = [
   {
+    key: 'native-camera',
+    category: 'UI',
+    module: require('../examples/react-native-camera/test/App').default,
+  },
+  {
     key: 'ReactNativeGiftedCharts',
     category: 'UI',
     module: require('../examples/react-native-gifted-charts/App'),
