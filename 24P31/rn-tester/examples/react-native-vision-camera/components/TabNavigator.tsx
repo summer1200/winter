@@ -45,6 +45,7 @@ const styles = StyleSheet.create({
     zIndex:100
   },
   tab: {
+    backgroundColor: '#ffafbfff',
     padding: 10,
   },
   activeTab: {

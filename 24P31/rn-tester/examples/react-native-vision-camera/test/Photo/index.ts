@@ -35,3 +35,4 @@ export * from './getMicrophonePermissionStatusTest';
 export * from './requestCameraPermissionTest';
 export * from './requestLocationPermissionTest';
 export * from './requestMicrophonePermissionTest';
+export * from './TakePhotoOptionTest';
