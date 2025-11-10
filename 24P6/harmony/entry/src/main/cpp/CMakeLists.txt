@@ -21,6 +21,7 @@ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-safe-area-cont
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-vision-camera/src/main/cpp" ./vision-camera)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-gesture-handler/src/main/cpp" ./gesture-handler)
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/lottie-react-native/src/main/cpp" ./lottie)
+add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-reanimated/src/main/cpp" ./reanimated)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -44,4 +45,5 @@ target_link_libraries(rnoh_app PUBLIC rnoh_picker)
 target_link_libraries(rnoh_app PUBLIC rnoh_vision_camera)
 target_link_libraries(rnoh_app PUBLIC rnoh_gesture_handler)
 target_link_libraries(rnoh_app PUBLIC rnoh_lottie)
+target_link_libraries(rnoh_app PUBLIC rnoh_reanimated)
 # RNOH_END: link_packages

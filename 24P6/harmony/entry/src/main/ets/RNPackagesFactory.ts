@@ -7,7 +7,7 @@ import {SafeAreaViewPackage} from '@react-native-oh-tpl/react-native-safe-area-c
 import { RNCPickerPackage } from '@react-native-oh-tpl/picker/ts';
 import { VisionCameraModulePackage } from "@react-native-oh-tpl/react-native-vision-camera/ts";
 import { GestureHandlerPackage } from '@react-native-oh-tpl/react-native-gesture-handler/ts';
-
+import { ReanimatedPackage } from '@react-native-oh-tpl/react-native-reanimated/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -19,5 +19,6 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
     new RNCPickerPackage(ctx),
     new VisionCameraModulePackage(ctx),
 	new GestureHandlerPackage(ctx),
+	new ReanimatedPackage(ctx),
   ];
 }

@@ -65,6 +65,11 @@ const Components: Array<RNTesterModuleInfo> = [
 	key: 'react-native-appearance',
     category: 'UI',
     module: require('../examples/react-native-appearance/AppearanceExample'),
+  },
+  {
+    key: 'react-native-draggable-flatlist',
+    category: 'UI',
+    module: require('../examples/react-native-draggable-flatlist/App').default,
   }
 ];
 
