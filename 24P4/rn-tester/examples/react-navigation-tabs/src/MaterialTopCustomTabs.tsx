@@ -16,6 +16,10 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 // @ts-ignore
 import TouchableBounce from 'react-native/Libraries/Components/Touchable/TouchableBounce';
 
+
+
+let flag = true
+
 // 动态设置图标大小
 const TabBarIconSizeConfig = {
   size: 17, // 默认大小
@@ -94,7 +98,6 @@ const CustomTopTabBar = props => {
     getAccessibilityLabel,
     getTestID,
     onIndexChange,
-    onTabLongPress,
   } = props;
   const currentIndex = navigation.state.index;
   const { routes } = navigation.state;
@@ -138,13 +141,6 @@ const CustomTopTabBar = props => {
         placeholderTextColor="#999"
       />
 
-      {/* <Button
-          title="Go to Home"
-          onPress={() => {
-            navigation.navigate('Home');
-          }}
-      /> */}
-
       {/* 标签项容器 */}
       <View style={styles.tabsContainer}>
         {routes.map((route, index) => {
@@ -170,6 +166,7 @@ const CustomTopTabBar = props => {
                   'getTestID',
                   getTestID({ route: routes[index], index }),
                 );
+                console.log('onIndexChange == '+onIndexChange)
                 // onIndexChange(index); //props中没有onIndexChange方法
                 // renderScene // props中没有renderScene方法
                 // renderIcon // renderIcon方法
@@ -182,11 +179,6 @@ const CustomTopTabBar = props => {
                 size={TabBarIconSizeConfig.getSize()}
                 style={styles.tabIcon}
               />
-              {/* {renderIcon({ 
-                route: route, 
-                focused: isActive, 
-                color: isActive ? 'red' : '#666' 
-              })} */}
               <Text
                 style={{
                   color: isActive ? 'blue' : '#666',
@@ -307,44 +299,18 @@ const MaterialTopCustomTabs = createMaterialTopTabNavigator(
       iconStyle: {
         fontSize: TabBarIconSizeConfig.setSize(15), // 标签栏图标大小
       },
-      allowFontScaling: true, // 无效果
+      allowFontScaling: true, 
     },
-    // 待确认是否写法问题，当前写法不生效
-    // 导航器配置：全局默认选项
-    // defaultNavigationOptions: {
-    //   // // 标签文字样式（未选中/选中状态）
-    //   // tabBarLabelStyle: {
-    //   //   fontSize: 14,
-    //   //   fontWeight: 'bold' // 所有标签文字默认加粗
-    //   // },
-    //   // // 标签栏指示器样式（底部高亮条）
-    //   // tabBarIndicatorStyle: {
-    //   //   height: 3,
-    //   //   backgroundColor: 'red' // 所有标签共用红色指示器
-    //   // },
-    //   // 标签栏背景样式
-    //   tabBarStyle: {
-    //     backgroundColor: 'red' // 所有标签栏默认浅灰色背景
-    //   },
-    //   // // 标签文字颜色（未选中）
-    //   // tabBarInactiveTintColor: '#666',
-    //   // // 标签文字颜色（选中）
-    //   tabBarActiveTintColor: 'red'
-    // }
     tabBarPosition: 'top', // 标签栏位置（顶部）
-    keyboardDismissMode: 'on-drag', // 键盘消失模式（不消失）'on-drag': 页面滑动消失
+    // keyboardDismissMode: 'none' , // none键盘消失模式（不消失）'on-drag': 页面滑动消失
+    keyboardDismissMode: flag?'none':'on-drag', // none键盘消失模式（不消失）'on-drag': 页面滑动消失
     swipeEnabled: true, // 开启滑动切换标签功能
-    swipeDistanceThreshold: 1, // 滑动距离阈值（效果不明显，不确定是否生效）
-    swipeVelocityThreshold: 1, // 滑动速度阈值（效果不明显，不确定是否生效）
-    initialLayout: { width: '200', height: '300' }, // 无效果
+    swipeDistanceThreshold: 1, 
+    swipeVelocityThreshold: 1, 
+    initialLayout: { width: '200', height: '300' }, 
     lazy: false, // 懒加载（仅在需要时加载屏幕）
     lazyPlaceholderComponent: LazyPlaceholder, // 配置占位组件
     tabBarComponent: CustomTopTabBar, // 自定义标签栏
-    sceneContainerStyle: {
-      // 设置场景（页面内容）容器的样式，作用于包裹实际页面内容的容器（即 “场景容器”）
-      // backgroundColor: 'pink',
-      // marginTop: 20
-    },
     style: {
       // 设置组件自身的样式，作用于当前组件的根容器（组件本身的最外层视图）
       // backgroundColor: 'yellow',

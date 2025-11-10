@@ -5,7 +5,7 @@ import Albums from './Shared/Albums';
 import Article from './Shared/Article';
 import Chat from './Shared/Chat';
 import Contacts from './Shared/Contacts';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, TextInput } from 'react-native';
 
 let select = 'Albums';
 
@@ -13,6 +13,11 @@ class CustomTopTabBar extends React.Component {
   render(): React.ReactNode {
     return (
       <View style={styles.tabContainer}>
+        <TextInput
+          style={styles.searchInput}
+          placeholder="搜索内容..."
+          placeholderTextColor="#999"
+        />
         <View style={styles.tabIcon}>
           <TouchableOpacity
             style={styles.tabBox}
@@ -110,7 +115,7 @@ export default createBottomTabNavigator(
   {
     initialRouteName: 'Albums',
     tabBarComponent: CustomTopTabBar,
-    resetOnBlur: false,
+    KeyboardHidesTabBar: false, //需要键盘
   },
 );
 
@@ -119,7 +124,7 @@ const styles = {
     width: '100%',
     flexDirection: 'column',
     padding: 9,
-    height: 50,
+    height: 100,
   },
   tabBox: {
     flexDirection: 'column',

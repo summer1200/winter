@@ -15,11 +15,10 @@ const tabBarIcon =
 
 class AlbumsScreen extends React.Component {
   static navigationOptions = {
-    title: '图片',
     tabBarLabel: 'Albums',
     tabBarIcon: tabBarIcon('photo-album'),
-    // tabBarVisible: false,
-    tabBarButtonComponent: TouchableBounce
+    tabBarVisible: true,
+    tabBarButtonComponent: TouchableBounce,
   };
 
   render() {
@@ -31,8 +30,8 @@ class ArticleScreen extends React.Component {
   static navigationOptions = {
     tabBarLabel: 'Article',
     tabBarIcon: tabBarIcon('chrome-reader-mode'),
-    tabBarButtonComponent: TouchableBounce
-    // tabBarVisible: false,
+    tabBarButtonComponent: TouchableBounce,
+    tabBarVisible: true,
   };
 
   render() {
@@ -42,10 +41,9 @@ class ArticleScreen extends React.Component {
 
 class ContactsScreen extends React.Component {
   static navigationOptions = {
-    tabBarLabel: 'Contacts',
     tabBarIcon: tabBarIcon('contacts'),
-    // tabBarVisible: false,
-    tabBarButtonComponent: TouchableBounce
+    tabBarVisible: true,
+    tabBarButtonComponent: TouchableBounce,
   };
 
   render() {
@@ -57,6 +55,7 @@ class BackHome extends React.Component {
   static navigationOptions = {
     tabBarLabel: 'Back',
     tabBarIcon: tabBarIcon('home'),
+    tabBarVisible: true,
     tabBarButtonComponent: TouchableBounce,
     tabBarOnPress: ({ navigation, defaultHandler }) => {
       defaultHandler();
@@ -86,34 +85,38 @@ export default createBottomTabNavigator(
   },
   {
     initialRouteName: 'Albums',
-    backBehavior: 'none',
-    order: ['Albums', 'Contacts', 'Article', 'Back'],
+    defaultNavigationOptions: {
+      tabBarLabel: 'Tab',
+    },
+    paths: {
+      Contacts: 'page/main',
+    }, // 需要修改
+    backBehavior: 'initialRoute',
+    // detachInactiveScreens: true, // defalut
+    lazy: true,
     tabBarOptions: {
-      detachInactiveScreens: false,
-      backBehavior: 'history',
-      inactiveBackgroundColor: '#851753ff', // 无法明显看出效果
-      activeBackgroundColor: '#f7eff3ff', // 无法明显看出效果
-      allowFontScaling: false,
-      resetOnBlur: true,
-      lazy: false,
-      labelPosition: 'below-icon',
-      inactiveTintColor: '#5355a1ff',
-      activeTintColor: '#44c044ff',
-      showIcon: false,
-      adaptive: true,
-      style: {
-        height: 65,
-        ppadding: 15,
-      },
+      activeTintColor: '#178517ff',
+      inactiveTintColor: '#23178dff',
+      inactiveBackgroundColor: '#84cf91ff',
+      activeBackgroundColor: '#d1237aff',
+      // showLabel: true,  // defalut
+      // showIcon: true, // defalut
       labelStyle: {
         fontSize: 20,
+        justifyContent: 'center',
       },
-      tabStyle: {
-        backgroundColor: '#e9f0f0ff',
+      style: {
+        height: 40,
+        backgroundColor: '#4892ceff',
       },
+      labelPosition: 'beside-icon',
+      allowFontScaling: true, // defalut
+      // adaptive: true, // 仅ios
       safeAreaInset: {
-        bottom: 'always',
-        top: 'never',
+        top: 'always',
+        bottom: 'never',
+        left: '20',
+        right: '40',
       },
     },
   },

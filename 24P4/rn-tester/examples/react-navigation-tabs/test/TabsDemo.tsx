@@ -3,40 +3,83 @@ import { View, Text, Button } from 'react-native';
 import { createAppContainer, createSwitchNavigator } from 'react-navigation';
 import BottomTabs from '../src/BottomTabs';
 import BottomTabsCustom from '../src/BottomTabsCustom';
+import BottomTabsAttribute from '../src/BottomTabsAttribute';
+import BottomVisIconAndLabel from '../src/BottomVisIconAndLabel';
 import MaterialTopTabs from '../src/MaterialTopTabs';
 import MaterialTopCustomTabs from '../src/MaterialTopCustomTabs';
+import MaterialTopTabsAttribute from '../src/MaterialTopTabsAttribute';
+import MaterialTopTabsVisLabel from '../src/MaterialTopTabsVisLabel';
 import { Tester, TestCase, TestSuite } from '@rnoh/testerino';
 
 export const HomeScreen = ({ navigation }) => (
   <View style={styles.home}>
     <Tester>
-      <TestSuite name="tabs">
+      <TestSuite name="react-navigation-tabs">
         <Text style={styles.labelText}>React Navigation Tabs</Text>
         <View style={styles.buttonMargin}></View>
         <TestCase itShould={'createMaterialTopTabNavigator'}>
           <Button
-            title="createMaterialTopTabNavigator"
-            onPress={() => navigation.navigate('Top')}/>
+            title="TopTabNavigator"
+            onPress={() => navigation.navigate('Top')}
+          />
         </TestCase>
+
+        <View style={styles.buttonMargin}></View>
+        <TestCase itShould={'createMaterialTopTabNavigator attribute'}>
+          <Button
+            title="TopTabNavigator attribute"
+            onPress={() => navigation.navigate('MaterialTopTabsAttribute')}
+          />
+        </TestCase>
+
+        <View style={styles.buttonMargin}></View>
+        <TestCase itShould={'createMaterialTopTabNavigator visLabel'}>
+          <Button
+            title="TopTabNavigator visLabel"
+            onPress={() => navigation.navigate('MaterialTopTabsVisLabel')}
+          />
+        </TestCase>
+
         <View style={styles.buttonMargin}></View>
         <TestCase itShould={'createMaterialTopTabNavigator custom'}>
           <Button
-            title="createMaterialTopTabNavigator custom"
-            onPress={() => navigation.navigate('TopCus')}/>
+            title="TopTabNavigator custom"
+            onPress={() => navigation.navigate('TopCus')}
+          />
         </TestCase>
+
         <View style={styles.buttonMargin}></View>
         <TestCase itShould={'createBottomTabNavigator'}>
           <Button
-            title="createBottomTabNavigator"
+            title="BottomTabNavigator"
             onPress={() => {
               navigation.navigate('Bottom');
-            }}/>
+            }}
+          />
         </TestCase>
+
+        <View style={styles.buttonMargin}></View>
+        <TestCase itShould={'createBottomTabNavigator  attribute'}>
+          <Button
+            title="BottomTabNavigator attribute"
+            onPress={() => navigation.navigate('BottomTabsAttribute')}
+          />
+        </TestCase>
+
+        <View style={styles.buttonMargin}></View>
+        <TestCase itShould={'createBottomTabNavigator  visIconAndLabel'}>
+          <Button
+            title="BottomTabNavigator visIconAndLabel"
+            onPress={() => navigation.navigate('BottomVisIconAndLabel')}
+          />
+        </TestCase>
+
         <View style={styles.buttonMargin}></View>
         <TestCase itShould={'createBottomTabNavigator custom'}>
           <Button
-            title="createBottomTabNavigator custom"
-            onPress={() => navigation.navigate('BottomCus')}/>
+            title="BottomTabNavigator custom"
+            onPress={() => navigation.navigate('BottomCus')}
+          />
         </TestCase>
       </TestSuite>
     </Tester>
@@ -51,11 +94,23 @@ const AppNavigator = createSwitchNavigator(
     Bottom: {
       screen: BottomTabs,
     },
+    BottomTabsAttribute: {
+      screen: BottomTabsAttribute,
+    },
+    BottomVisIconAndLabel: {
+      screen: BottomVisIconAndLabel,
+    },
     BottomCus: {
       screen: BottomTabsCustom,
     },
     Top: {
       screen: MaterialTopTabs,
+    },
+    MaterialTopTabsAttribute: {
+      screen: MaterialTopTabsAttribute,
+    },
+    MaterialTopTabsVisLabel: {
+      screen: MaterialTopTabsVisLabel,
     },
     TopCus: {
       screen: MaterialTopCustomTabs,
