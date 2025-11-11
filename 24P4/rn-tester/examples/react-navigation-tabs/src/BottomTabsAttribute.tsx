@@ -95,6 +95,7 @@ export default createBottomTabNavigator(
   {
     resetOnBlur: true,
     allowFontScaling: false,
+    detachInactiveScreens: false,
     tabBarOptions: {
       activeTintColor: '#178517ff',
       inactiveTintColor: '#23178dff',

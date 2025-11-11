@@ -92,7 +92,7 @@ export default createBottomTabNavigator(
       Contacts: 'page/main',
     }, // 需要修改
     backBehavior: 'initialRoute',
-    // detachInactiveScreens: true, // defalut
+    detachInactiveScreens: true,
     lazy: true,
     tabBarOptions: {
       activeTintColor: '#178517ff',
