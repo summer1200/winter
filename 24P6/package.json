@@ -43,6 +43,7 @@
 	"@react-native-oh-tpl/react-native-swiper-flatlist":"3.2.6-rc.1",
 	"@react-native-oh-tpl/react-native-appearance":"0.3.5-rc.2",
 	"@react-native-ohos/react-native-draggable-flatlist": "4.0.4-rc.2",
+	"react-native-swipeable-item": "^2.0.9",
 	"@react-navigation/stack": "^6.3.20"
   },
   "devDependencies": {
