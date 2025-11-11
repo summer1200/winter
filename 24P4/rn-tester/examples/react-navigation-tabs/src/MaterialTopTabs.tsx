@@ -150,7 +150,6 @@ const MaterialTopTabs = createMaterialTopTabNavigator(
   {
     order: ['Albums', 'Article', 'Contacts', 'Chat', 'GoBack'],
     // initialRouteName: 'Chat',
-    // lazy: true, // 懒加载（仅在需要时加载屏幕）
     backBehavior: 'order',
     tabBarOptions: {
       style: {

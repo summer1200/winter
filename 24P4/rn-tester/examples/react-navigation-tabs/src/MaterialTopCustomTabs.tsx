@@ -16,10 +16,6 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 // @ts-ignore
 import TouchableBounce from 'react-native/Libraries/Components/Touchable/TouchableBounce';
 
-
-
-let flag = true
-
 // 动态设置图标大小
 const TabBarIconSizeConfig = {
   size: 17, // 默认大小
@@ -303,7 +299,7 @@ const MaterialTopCustomTabs = createMaterialTopTabNavigator(
     },
     tabBarPosition: 'top', // 标签栏位置（顶部）
     // keyboardDismissMode: 'none' , // none键盘消失模式（不消失）'on-drag': 页面滑动消失
-    keyboardDismissMode: flag?'none':'on-drag', // none键盘消失模式（不消失）'on-drag': 页面滑动消失
+    keyboardDismissMode: 'none', // none键盘消失模式（不消失）'on-drag': 页面滑动消失
     swipeEnabled: true, // 开启滑动切换标签功能
     swipeDistanceThreshold: 1, 
     swipeVelocityThreshold: 1, 
