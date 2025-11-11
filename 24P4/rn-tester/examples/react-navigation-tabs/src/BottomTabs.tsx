@@ -111,7 +111,7 @@ export default createBottomTabNavigator(
       },
       labelPosition: 'beside-icon',
       allowFontScaling: true, // defalut
-      // adaptive: true, // 仅ios
+      adaptive: true, // 仅ios
       safeAreaInset: {
         top: 'always',
         bottom: 'never',

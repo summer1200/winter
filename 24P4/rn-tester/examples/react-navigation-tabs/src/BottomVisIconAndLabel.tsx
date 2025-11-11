@@ -102,6 +102,7 @@ export default createBottomTabNavigator(
         justifyContent: 'center',
         alignItems: 'center',
       },
+      adaptive: false,
       safeAreaInset: {
         let: 'never',
         right: 'never',

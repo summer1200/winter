@@ -198,7 +198,7 @@ const MaterialTopTabs = createMaterialTopTabNavigator(
     swipeEnabled: true, // 开启滑动切换标签功能
     swipeDistanceThreshold: 1, 
     swipeVelocityThreshold: 1, 
-    initialLayout: { width: '150', height: '300' }, 
+    initialLayout: { width: '100%', height: '100%' }, 
     sceneContainerStyle: {
       marginTop: 20,
     },

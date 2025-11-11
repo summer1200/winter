@@ -46,7 +46,6 @@ class ContactsScreen extends React.Component {
     tabBarButtonComponent: TouchableOpacity,
     tabBarOnPress: ({ navigation, defaultHandler }) => {
       defaultHandler();
-      // JSON.stringify(navigation.state.routeName) 需要修改
     },
   };
 
