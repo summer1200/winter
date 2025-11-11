@@ -125,7 +125,9 @@ export enum BleScanMode {
 }
 
 const BleManagerModule = NativeModules.BleManager;
-const bleManagerEmitter = new NativeEventEmitter(BleManagerModule);
+const bleManagerEmitter = new NativeEventEmitter(
+  BleManagerModule && BleManagerModule.addListener ? BleManagerModule : null
+);
 
 export default function BleManagerDemos() {
   useEffect(() => {
@@ -152,7 +154,7 @@ export default function BleManagerDemos() {
   };
 
   const listeners = [
-    bleManagerEmitter.addListener(
+    bleManagerEmitter?.addListener(
       "BleManagerDiscoverPeripheral",
       handleDiscoverPeripheral
     ),
@@ -211,7 +213,7 @@ export default function BleManagerDemos() {
             onPress={() => {
               ReactNativeBleManager.scan(
                 ["00001888-0000-1000-8000-00805F9B34FB"],
-                0,
+                10,
                 true,
                 {
                   companion: true,
@@ -728,7 +730,7 @@ const styles = StyleSheet.create({
     color: "#000000",
     textAlign: "center",
     fontSize: 30,
-    border: 5,
+    borderWidth: 5,
   },
   scrollView: {
     width: "90%",
@@ -843,7 +845,7 @@ const styles = StyleSheet.create({
   },
 });
 
-export const displayName = 'BleManagerDemos';
+export const displayName = 'react-native-ble-manager';
 export const framework = 'React';
 export const category = 'UI';
 export const title = 'react-native-ble-manager';
