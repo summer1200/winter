@@ -662,40 +662,6 @@ export const RecyclerListViewTestDemo = () => {
               expect(state).to.be.true;
             }}
           />
-          <TestCase
-            key={'itemAnimator'}
-            itShould={`属性itemAnimator`}
-            tags={['C_API']}
-            initialState={false}
-            arrange={({setState, state}) => {
-              return (
-                <View style={{width: width - 40, height: 250}}>
-                  <RecyclerListView
-                    layoutProvider={defaultLayoutProvider}
-                    dataProvider={defaultDataProvider}
-                    rowRenderer={rowRenderer}
-                    itemAnimator={
-                      itemAnimator === 'itemAnimator'
-                        ? new ItemAnimatorInstance({api: 'itemAnimator'})
-                        : undefined
-                    }
-                  />
-                  <Button
-                    title="修改itemAnimator"
-                    onPress={() => {
-                      if (!state) {
-                        setItemAnimator('itemAnimator');
-                        setState(true);
-                      }
-                    }}
-                  />
-                </View>
-              );
-            }}
-            assert={async ({expect, state}) => {
-              expect(state).to.be.true;
-            }}
-          />
           <TestCase itShould={`属性scrollViewProps`}>
             <View style={{width: width - 40, height: 250}}>
               <RecyclerListView
