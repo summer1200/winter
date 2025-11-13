@@ -275,7 +275,7 @@ export default class NavigationBarExample extends NavigationPage {
           flex: 1,
           paddingLeft: 4,
           paddingRight: 4,
-          alignItems: this.type === 'ios' ? 'center' : 'flex-start',
+          alignItems: ['ios', 'harmony'].includes(this.type) ? 'center' : 'flex-start',
         };
         return (
           <View style={titleStyle}>
