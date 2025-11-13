@@ -89,6 +89,7 @@ export const ThemeControlTest = () => {
                 <AppBackground dark={"red"} light={"blue"} />
                 <Button
                   onPress={() => {
+                    setSystemBarsBackgroundColor('blue')
                     setAppBackground('blue')
                     setAppbgc('red')
                     setState("light");
