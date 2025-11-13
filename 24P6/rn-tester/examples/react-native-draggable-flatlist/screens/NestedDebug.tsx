@@ -14,28 +14,20 @@ import { Tester, Filter, TestCase, TestSuite } from '@rnoh/testerino';
 
 const NUM_ITEMS = 5;
 const NUM_ITEMS2 = 6;
-const NUM_ITEMS3 = 6;
-const NUM_ITEMS4 = 8;
-const NUM_ITEMS5 = 8;
 
 const initialData1: Item[] = [...Array(NUM_ITEMS)].map(mapIndexToData);
 const initialData2: Item[] = [...Array(NUM_ITEMS2)].map(mapIndexToData);
-const initialData3: Item[] = [...Array(NUM_ITEMS3)].map(mapIndexToData);
-const initialData4: Item[] = [...Array(NUM_ITEMS4)].map(mapIndexToData);
-const initialData5: Item[] = [...Array(NUM_ITEMS5)].map(mapIndexToData);
+
 export default function Basic() {
     const [data1, setData1] = useState(initialData1);
     const [data2, setData2] = useState(initialData2);
-    const [data3, setData3] = useState(initialData3);
-    const [data4, setData4] = useState(initialData4);
-    const [data5, setData5] = useState(initialData5);
+
 
     const renderItem = (params: RenderItemParams<Item>) => {
         const { item, drag, isActive, getPanGestureRef } = params;
 
         const panRef = getPanGestureRef?.();
         const longPress = Gesture.LongPress()
-            // 关键点：与容器 Pan 同时识别，避免手势仲裁阻断 move 更新
            .simultaneousWithExternalGesture(panRef || [])
             .onStart(() => {
                 console.log("LongPress.onStart", {
@@ -75,6 +67,8 @@ export default function Basic() {
                     keyExtractor={keyExtractor}
                     renderItem={renderItem}
                     dragItemOverflow = {true}
+                    debug = {false}
+                    activationDistance={100} //激活距离
                 />
                 <Header text={'List 2'} />
                 <NestableDraggableFlatList
@@ -83,30 +77,7 @@ export default function Basic() {
                     keyExtractor={keyExtractor}
                     renderItem={renderItem}
                     debug = {true}
-                />
-                <Header text={'List 3'} />
-                <NestableDraggableFlatList
-                    data={data3}
-                    onDragEnd={({ data }) => setData3(data)}
-                    keyExtractor={keyExtractor}
-                    renderItem={renderItem}
-                    debug = {false}
-                />
-                <Header text={'List 4'} />
-                <NestableDraggableFlatList
-                    data={data4}
-                    onDragEnd={({ data }) => setData4(data)}
-                    keyExtractor={keyExtractor}
-                    renderItem={renderItem}
-                    activationDistance={100} //激活距离
-                />
-                <Header text={'List 5'} />
-                <NestableDraggableFlatList
-                    data={data5}
-                    onDragEnd={({ data }) => setData5(data)}
-                    keyExtractor={keyExtractor}
-                    renderItem={renderItem}
-                    activationDistance={10} //激活距离
+                    activationDistance={20} //激活距离
                 />
             </NestableScrollContainer>
         </Tester>

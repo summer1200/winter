@@ -17,7 +17,7 @@ import { mapIndexToData, Item } from '../utils';
 import { Tester, Filter, TestCase, TestSuite } from '@rnoh/testerino';
 
 const OVERSWIPE_DIST = 20;
-const NUM_ITEMS = 20;
+const NUM_ITEMS = 10;
 
 const initialData: Item[] = [...Array(NUM_ITEMS)].fill(0).map(mapIndexToData);
 
@@ -97,7 +97,7 @@ function RowItem({ item, itemRefs, drag, onPressDelete, getPanGestureRef }: RowI
                 overSwipe={OVERSWIPE_DIST}
                 activationThreshold={3}
                 renderUnderlayLeft={() => (
-                    console.info('liqi renderUnderlayLeft'),
+                    console.info('renderUnderlayLeft'),
                     <UnderlayLeft drag={drag} onPressDelete={onPressDelete} />
                 )}
                 renderUnderlayRight={

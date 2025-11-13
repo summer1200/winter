@@ -98,7 +98,7 @@ function RowItem({ item, itemRefs, drag, onPressDelete, getPanGestureRef }: RowI
                 overSwipe={OVERSWIPE_DIST}
                 activationThreshold={3}
                 renderUnderlayLeft={() => (
-                    console.info('liqi renderUnderlayLeft'),
+                    console.info('renderUnderlayLeft'),
                     <UnderlayLeft drag={drag} onPressDelete={onPressDelete} />
                 )}
                 renderUnderlayRight={
