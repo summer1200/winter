@@ -5,7 +5,7 @@ import TextInputMask, {
   unmask,
   setMask,
   TextInputMaskProps,
-} from 'react-native-text-input-mask';
+} from '@react-native-oh-tpl/react-native-text-input-mask';
 import { Colors } from 'react-native/Libraries/NewAppScreen';
 import { Tester, TestSuite, TestCase } from '@rnoh/testerino';
 
@@ -49,10 +49,11 @@ const BasicTextInputMaskDemo: React.FC<
         affinityCalculationStrategy="PREFIX"
         style={styles.input}
         autoComplete="nickname"
-        customNotations={[
+        customNotations = {props.customNotations || [
           { character: 's', characterSet: '$@', isOptional: false },
         ]}
-        mask={'[ss] [9999]'}
+        autoskip={props.autoskip || false}
+        mask={props.mask || '[ss] [9999]'}
         {...props}
       />
       <Text style={styles.input}>{formatedValue}</Text>
@@ -66,6 +67,8 @@ const BasicTextInputMaskDemo: React.FC<
 const TextInputDemo = () => {
   const textInputRef = useRef<TextInput>(null);
   const [maskTest, maskValue] = useState('');
+  const [skipStrT, setSkipStrT] = useState('');
+  const [skipStrF, setSkipStrF] = useState('');
   const a = () => {
     mask('+1 ([000]) [000] [00] [00]', '13343468815', true)
       .then(res => {
@@ -75,7 +78,16 @@ const TextInputDemo = () => {
         console.log('error', err);
       });
   };
-
+  const af = () => {
+    maskValue("+");
+    mask('+1 ([000]) [000] [00] [00]', '13343468815', false)
+    .then(res => {
+      maskValue(res);
+    })
+    .catch(err => {
+      console.log('error', err);
+    });
+  };
   const [unmaskTest, unmaskValue] = useState('');
   const b = () => {
     unmask('+1 ([000]) [000] [00] [00]', '13343468815', true)
@@ -86,7 +98,15 @@ const TextInputDemo = () => {
         console.log('error', err);
       });
   };
-
+  const bf = () => {
+    unmask('+1 ([000]) [000] [00] [00]', '13343468815', false)
+      .then(res => {
+        unmaskValue(res);
+      })
+      .catch(err => {
+        console.log('error', err);
+      });
+  };
   const [setmaskTest, setmaskValue] = useState('');
   const c = () => {
     const nodeId = findNodeHandle(textInputRef.current);
@@ -205,6 +225,7 @@ const TextInputDemo = () => {
             <View style={styles.container}>
               <Text style={styles.label}>Phone Number:</Text>
               <Button title="mask" onPress={a} />
+              <Button title="mask autocomplete is false" onPress={af} />
               <Text style={styles.input}>{maskTest}</Text>
             </View>
           </TestCase>
@@ -213,6 +234,7 @@ const TextInputDemo = () => {
             <View style={styles.container}>
               <Text style={styles.label}>Phone Number:</Text>
               <Button title="unmask" onPress={b} />
+              <Button title="mask autocomplete is false" onPress={bf} />
               <Text style={styles.input}>{unmaskTest}</Text>
             </View>
           </TestCase>
@@ -335,14 +357,12 @@ const TextInputDemo = () => {
 
               <TestCase itShould="strategy EXTRACTED_VALUE_CAPACITY mask [00]-[0] affineFormats  [00]-[000] / [00]-[00000]">
                 <BasicTextInputMaskDemo
-                affineFormats={["[00]-[000_]","[00]-[00000]"]}
+                affineFormats={["[00]-[000]","[00]-[00000]"]}
                   showExtractedValue={true}
-                  mask={'[00]-[00000]'}
+                  mask={'[00]-[0]'}
                   affinityCalculationStrategy='EXTRACTED_VALUE_CAPACITY'
-                  maxLength={8}
                 ></BasicTextInputMaskDemo>
               </TestCase>
-
 
               {/* <TestCase itShould="strategy EXTRACTED_VALUE_CAPACITY">
                 <BasicTextInputMaskDemo
@@ -420,10 +440,10 @@ const styles = StyleSheet.create({
   },
 });
 
-export default  TextInputDemo;
+export default TextInputDemo;
 
 // 使用 export 导出
-export const displayName = "TextInputExample";
+export const displayName = "react-native-text-input-mask";
 export const framework = "React";
 export const category = "UI";
 export const title = "react-native-text-input-mask";
