@@ -63,6 +63,7 @@ export default function Basic() {
                     onDragEnd={({ data }) => setData1(data)}
                     keyExtractor={keyExtractor}
                     renderItem={renderItem}
+                    dragItemOverflow = {true}
                     debug = {false}
                     activationDistance={100} //激活距离
                 />
