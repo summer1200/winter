@@ -69,12 +69,9 @@ export default function List1(){
         try {
           console.log('waterflow-list1---asyncHeightForItem-------try')
           height = await (new Promise<number>((resolve, reject) => {
-          console.log('waterflow-list1---asyncHeightForItem-------await')
-            Image.getSize(item.image_path, (_, imageHeight) => {
-      
-              console.log('waterflow-list1---asyncHeightForItem-------getSize')
-              resolve(imageHeight)
-            }, reject)
+            const asset = Image.resolveAssetSource(item.image_path);
+            console.log('waterflow-list1---asyncHeightForItem-------111 asset ：' + JSON.stringify(asset))
+            resolve(asset.height);
           }))
         } catch (err) { console.log({ err });
         console.log('waterflow-list1---asyncHeightForItem-------error')		 }
