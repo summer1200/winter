@@ -924,12 +924,12 @@ export const FlashListTest = () => {
                         initialState={false}
                         arrange={({ setState }) => {
                             return (
-                                <View style={{ height: 100 }}>
+                                <View style={{ height: 150 }}>
                                     <FlashList
                                         data={DATA}
                                         style={{ height: 40 }}
                                         renderItem={renderItem}
-                                        onEndReachedThreshold={2}
+                                        onEndReachedThreshold={0.5}
                                         onEndReached={() => {
                                             setState(true);
                                         }}
