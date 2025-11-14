@@ -15,7 +15,7 @@ const config = {
   },
   resolver: {
     assetExts: [...defaultConfig.resolver.assetExts, 'pem', 'p12'],
-    unstable_enablePackageExports: true,
+    // unstable_enablePackageExports: true, // 此选项不稳定，可能导致白屏
   },
 };
 

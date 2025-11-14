@@ -4,7 +4,7 @@ import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createStackNavigator} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {HeaderButtonsProvider} from 'react-navigation-header-buttons/HeaderButtonsProvider';
+import {HeaderButtonsProvider} from 'react-navigation-header-buttons/lib/module/providers/HeaderButtonsProvider';
 import {TestSuite, TestCase, Tester} from '@rnoh/testerino';
 import {
   HeaderButtonsTester,

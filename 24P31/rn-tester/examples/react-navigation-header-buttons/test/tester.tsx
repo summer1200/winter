@@ -10,7 +10,7 @@ import {
   HeaderButton,
   HeaderButtonsComponentType,
   defaultRenderVisibleButton,
-} from 'react-navigation-header-buttons';
+} from 'react-navigation-header-buttons/lib/module';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 export const MaterialHeaderButton: HeaderButtonsComponentType = props => {
   return (

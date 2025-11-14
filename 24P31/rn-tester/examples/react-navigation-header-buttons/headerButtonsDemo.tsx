@@ -2,7 +2,7 @@ import * as React from "react";
 import { Button, View, Text, Alert } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { HeaderButtonsProvider } from "react-navigation-header-buttons/HeaderButtonsProvider";
+import { HeaderButtonsProvider } from "react-navigation-header-buttons/lib/module/providers/HeaderButtonsProvider";
 import {
   HeaderButtons,
   Item,
