@@ -661,32 +661,6 @@ export default () => {
               />
             </View>
           </TestCase>
-
-          <TestCase itShould="索引变化回调 (onChangeIndex)">
-            <View style={styles.swiperContainer}
-              onLayout={(event) => {
-                widthLayout = event.nativeEvent.layout.width;
-              }}>
-              <SwiperFlatList
-                ref={scrollRef7}
-                data={swiperData.slice(0, 3)}
-                renderItem={renderSwiperItem}
-                showPagination
-                onChangeIndex={({ index, prevIndex }) => {
-                  if (prevIndex !== undefined && index !== undefined && prevIndex !== index) {
-                    console.log(`Index changed from ${prevIndex} to ${index}`);
-                    Alert.alert(`页面从 ${prevIndex} 切换到 ${index}`)
-                  }
-                }}
-                getItemLayout={(data, index) => ({
-                  length: widthLayout,  // 每个项目的固定宽度
-                  offset: widthLayout * index,  // 累计偏移量 = 宽度 × 索引
-                  index: index,
-                })}
-              />
-            </View>
-          </TestCase>
-
           {/* Ref 控制测试 */}
           <TestCase itShould="程序化控制 (使用Ref) + paginationTapDisabled={false}">
             <View style={styles.swiperContainer}>

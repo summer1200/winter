@@ -8,7 +8,9 @@ import App3 from './App3';
 import App4 from './App4';
 import App5 from './App5';
 import App6 from './App6';
-type ScreenType = 'main' | 'app1' | 'app2' | 'app3' | 'app4' | 'app5'| 'app6';
+import App7 from './App7';
+type ScreenType = 'main' | 'app1' | 'app2' | 'app3' | 'app4' | 'app5' | 'app6' | 'app7';
+
 
 function MainApp() {
   const [currentScreen, setCurrentScreen] = useState<ScreenType>('main');
@@ -27,6 +29,8 @@ function MainApp() {
         return <App5 />;
       case 'app6':
         return <App6 />;
+      case 'app7':
+        return <App7 />;
       default:
         return (
           <View style={styles.menuContainer}>
@@ -73,6 +77,12 @@ function MainApp() {
               onPress={() => setCurrentScreen('app6')}
             >
               <Text style={styles.buttonText}>手势库支持</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.button}
+              onPress={() => setCurrentScreen('app7')}
+            >
+              <Text style={styles.buttonText}>索引变化回调 (onChangeIndex)</Text>
             </TouchableOpacity>
           </View>
         );
