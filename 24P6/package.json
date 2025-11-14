@@ -40,7 +40,7 @@
 	"text-shadow-component": "1.0.7",
 	"@react-native-oh-tpl/react-native-gesture-handler": "2.14.17-rc.2",
 	"@react-native-oh-tpl/react-native-reanimated": "^3.6.4-rc.1",
-	"@react-native-oh-tpl/react-native-swiper-flatlist":"3.2.6-rc.1",
+	"@react-native-oh-tpl/react-native-swiper-flatlist":"3.2.6-rc.2",
 	"@react-native-oh-tpl/react-native-appearance":"0.3.5-rc.2",
 	"@react-native-ohos/react-native-draggable-flatlist": "4.0.4-rc.2",
 	"react-native-swipeable-item": "^2.0.9",
