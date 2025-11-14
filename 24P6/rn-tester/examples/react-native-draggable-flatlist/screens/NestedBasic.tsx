@@ -75,7 +75,7 @@ export default function Basic() {
         );
     };
      const scrollToTop = () => {
-        console.log("liqi scrollToTop");
+        console.log("scrollToTop");
         scrollContainerRef.current?.scrollTo({ y: 0, animated: true });
         
     };
