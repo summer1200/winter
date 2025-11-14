@@ -118,7 +118,7 @@ export default function Basic() {
                         }}
                         
                         renderPlaceholder = {renderPlaceholderFunction}
-                        autoscrollThreshold = {100}
+                        autoscrollThreshold = {20}
                         autoscrollSpeed = {200}
                     />
                 </NestableScrollContainer>
