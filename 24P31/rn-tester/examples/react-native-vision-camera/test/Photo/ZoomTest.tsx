@@ -34,7 +34,7 @@ export function ZoomTest() {
   };
 
   const changeZoom = () => {
-    setZoom(getRandomNumber(0.48, 15));
+    setZoom(3);
   };
   const changeZoom1X = () => {
     setZoom(1);
@@ -63,7 +63,7 @@ export function ZoomTest() {
           />
           {/* 按钮组 */}
           <View style={style.actionBtn}>
-            <Button title="zoom" onPress={changeZoom}></Button>
+            <Button title="zoom3x" onPress={changeZoom}></Button>
             <Button title="zoom1x" onPress={changeZoom1X}></Button>
             <Button title="zoom1.4x" onPress={changeZoom14X}></Button>
             <Button title="重置" onPress={onResetProps}></Button>
