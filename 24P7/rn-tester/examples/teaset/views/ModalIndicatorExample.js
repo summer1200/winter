@@ -161,6 +161,72 @@ export default class ModalIndicatorExample extends NavigationPage {
     setTimeout(() => Overlay.hide(this.overlayKey), 3000);
   }
 
+  // 演示 color 属性 - RGB 格式
+  showRgbColor() {
+    this.overlayKey = Overlay.show(
+      <ModalIndicator.IndicatorView
+        text='RGB 指示器 (color: rgb(33, 150, 243))'
+        color='rgb(33, 150, 243)'
+      />
+    );
+    setTimeout(() => Overlay.hide(this.overlayKey), 3000);
+  }
+
+  // 演示 color 属性 - RGBA 格式
+  showRgbaColor() {
+    this.overlayKey = Overlay.show(
+      <ModalIndicator.IndicatorView
+        text='RGBA 指示器 (color: rgba(0, 150, 136, 0.85))'
+        color='rgba(0, 150, 136, 0.85)'
+      />
+    );
+    setTimeout(() => Overlay.hide(this.overlayKey), 3000);
+  }
+
+  // 演示 color 属性 - Hex 带透明度
+  showHexAlphaColor() {
+    this.overlayKey = Overlay.show(
+      <ModalIndicator.IndicatorView
+        text='Hex Alpha 指示器 (color: #ff9800cc)'
+        color='#ff9800cc'
+      />
+    );
+    setTimeout(() => Overlay.hide(this.overlayKey), 3000);
+  }
+
+  // 演示 color 属性 - 命名颜色
+  showNamedColor() {
+    this.overlayKey = Overlay.show(
+      <ModalIndicator.IndicatorView
+        text='命名颜色指示器 (color: mediumseagreen)'
+        color='mediumseagreen'
+      />
+    );
+    setTimeout(() => Overlay.hide(this.overlayKey), 3000);
+  }
+
+  // 演示 color 属性 - HSL 格式
+  showHslColor() {
+    this.overlayKey = Overlay.show(
+      <ModalIndicator.IndicatorView
+        text='HSL 指示器 (color: hsl(280, 70%, 60%))'
+        color='hsl(280, 70%, 60%)'
+      />
+    );
+    setTimeout(() => Overlay.hide(this.overlayKey), 3000);
+  }
+
+  // 演示 color 属性 - HSLA 格式
+  showHslaColor() {
+    this.overlayKey = Overlay.show(
+      <ModalIndicator.IndicatorView
+        text='HSLA 指示器 (color: hsla(45, 100%, 50%, 0.75))'
+        color='hsla(45, 100%, 50%, 0.75)'
+      />
+    );
+    setTimeout(() => Overlay.hide(this.overlayKey), 3000);
+  }
+
   renderPage() {
     return (
       <ScrollView style={{flex: 1}}>
@@ -192,11 +258,17 @@ export default class ModalIndicatorExample extends NavigationPage {
 
         <View style={{height: 20}} />
         <Text style={{marginLeft: 20, color: '#999', fontSize: 12}}>
-          color 属性演示 - 自定义指示器颜色
+          color 属性演示 - 支持 16 进制、rgb/rgba、hsl/hsla、命名颜色等 React Native 色值
         </Text>
-        <ListRow title='红色指示器' onPress={() => this.showCustomColor()} topSeparator='full' />
-        <ListRow title='蓝色指示器' onPress={() => this.showBlueColor()} />
-        <ListRow title='绿色指示器' onPress={() => this.showGreenColor()} bottomSeparator='full' />
+        <ListRow title='红色指示器 (hex)' onPress={() => this.showCustomColor()} topSeparator='full' />
+        <ListRow title='蓝色指示器 (hex)' onPress={() => this.showBlueColor()} />
+        <ListRow title='绿色指示器 (hex)' onPress={() => this.showGreenColor()} />
+        <ListRow title='Hex Alpha 指示器' onPress={() => this.showHexAlphaColor()} />
+        <ListRow title='RGB 指示器' onPress={() => this.showRgbColor()} />
+        <ListRow title='RGBA 指示器' onPress={() => this.showRgbaColor()} />
+        <ListRow title='HSL 指示器' onPress={() => this.showHslColor()} />
+        <ListRow title='HSLA 指示器' onPress={() => this.showHslaColor()} />
+        <ListRow title='命名颜色指示器' onPress={() => this.showNamedColor()} bottomSeparator='full' />
         
         <View style={{height: 20}} />
       </ScrollView>

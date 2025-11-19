@@ -279,13 +279,22 @@ export default class MenuExample extends NavigationPage {
         <Text style={{marginLeft: 20, marginRight: 20, color: '#999', fontSize: 12, lineHeight: 18}}>
           direction 属性演示 - 控制菜单从触发点的弹出方向 (down/up/left/right)
         </Text>
-        <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', marginBottom: 12}}>
-          <Button title='Down' ref={this.directionDownRef} onPress={() => this.showWithDirection(this.directionDownRef.current, 'down')} />
-          <Button title='Up' ref={this.directionUpRef} onPress={() => this.showWithDirection(this.directionUpRef.current, 'up')} />
-        </View>
-        <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'center'}}>
-          <Button title='Left' ref={this.directionLeftRef} onPress={() => this.showWithDirection(this.directionLeftRef.current, 'left')} style={{marginRight: 24}} />
-          <Button title='Right' ref={this.directionRightRef} onPress={() => this.showWithDirection(this.directionRightRef.current, 'right')} />
+        <View style={{alignItems: 'center'}}>
+          <View style={{flexDirection: 'row', justifyContent: 'center', marginBottom: 12}}>
+            <Button title='Down' ref={this.directionDownRef} onPress={() => this.showWithDirection(this.directionDownRef.current, 'down')} style={{marginRight: 24}} />
+            <Button title='Up' ref={this.directionUpRef} onPress={() => this.showWithDirection(this.directionUpRef.current, 'up')} />
+          </View>
+          <Button
+            title='Left'
+            ref={this.directionLeftRef}
+            onPress={() => this.showWithDirection(this.directionLeftRef.current, 'left')}
+            style={{marginBottom: 12}}
+          />
+          <Button
+            title='Right'
+            ref={this.directionRightRef}
+            onPress={() => this.showWithDirection(this.directionRightRef.current, 'right')}
+          />
         </View>
 
         <View style={{height: 30}} />
@@ -365,11 +374,31 @@ export default class MenuExample extends NavigationPage {
         <View style={{height: 16}} />
         <Label type='detail' size='sm' text='direction (down / up / left / right)' style={{marginLeft: 20}} />
         <View style={{height: 10}} />
-        <View style={{flexDirection: 'row', justifyContent: 'space-around'}}>
-          <Button title='down' ref={this.menuViewDirectionDownRef} onPress={() => this.showMenuViewDemo(this.menuViewDirectionDownRef, {direction: 'down', description: 'Menu.MenuView direction: down'})} />
-          <Button title='up' ref={this.menuViewDirectionUpRef} onPress={() => this.showMenuViewDemo(this.menuViewDirectionUpRef, {direction: 'up', description: 'Menu.MenuView direction: up'})} />
-          <Button title='left' ref={this.menuViewDirectionLeftRef} onPress={() => this.showMenuViewDemo(this.menuViewDirectionLeftRef, {direction: 'left', description: 'Menu.MenuView direction: left'})} />
-          <Button title='right' ref={this.menuViewDirectionRightRef} onPress={() => this.showMenuViewDemo(this.menuViewDirectionRightRef, {direction: 'right', description: 'Menu.MenuView direction: right'})} />
+        <View style={{alignItems: 'center'}}>
+          <View style={{flexDirection: 'row', justifyContent: 'center', marginBottom: 12}}>
+            <Button
+              title='down'
+              ref={this.menuViewDirectionDownRef}
+              onPress={() => this.showMenuViewDemo(this.menuViewDirectionDownRef, {direction: 'down', description: 'Menu.MenuView direction: down'})}
+              style={{marginRight: 24}}
+            />
+            <Button
+              title='up'
+              ref={this.menuViewDirectionUpRef}
+              onPress={() => this.showMenuViewDemo(this.menuViewDirectionUpRef, {direction: 'up', description: 'Menu.MenuView direction: up'})}
+            />
+          </View>
+          <Button
+            title='left'
+            ref={this.menuViewDirectionLeftRef}
+            onPress={() => this.showMenuViewDemo(this.menuViewDirectionLeftRef, {direction: 'left', description: 'Menu.MenuView direction: left'})}
+            style={{marginBottom: 12}}
+          />
+          <Button
+            title='right'
+            ref={this.menuViewDirectionRightRef}
+            onPress={() => this.showMenuViewDemo(this.menuViewDirectionRightRef, {direction: 'right', description: 'Menu.MenuView direction: right'})}
+          />
         </View>
 
         <View style={{height: 20}} />

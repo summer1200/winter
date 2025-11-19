@@ -64,6 +64,13 @@ export default class OverlayExample extends NavigationPage {
     this.pullPointerRef = null;
     this.pullAutoKeyboardRef = null;
     this.pullPointerTimer = null;
+    this.popPointerTimeout = null;
+    this.popoverPointerTimeout = null;
+    this.pullPointerKey = null;
+    this.pullNonModalRef = null;
+    this.popNonModalRef = null;
+    this.popoverNonModalRef = null;
+    this.viewNonModalRef = null;
   }
 
   componentWillUnmount() {
@@ -104,6 +111,10 @@ export default class OverlayExample extends NavigationPage {
       Overlay.hide(this.popPointerKey);
       this.popPointerKey = null;
     }
+    if (this.popPointerTimeout) {
+      clearTimeout(this.popPointerTimeout);
+      this.popPointerTimeout = null;
+    }
     if (this.popPointerRef) {
       this.popPointerRef.close();
       this.popPointerRef = null;
@@ -115,6 +126,10 @@ export default class OverlayExample extends NavigationPage {
     if (this.popoverPointerKey) {
       Overlay.hide(this.popoverPointerKey);
       this.popoverPointerKey = null;
+    }
+    if (this.popoverPointerTimeout) {
+      clearTimeout(this.popoverPointerTimeout);
+      this.popoverPointerTimeout = null;
     }
     if (this.popoverPointerRef) {
       this.popoverPointerRef.close();
@@ -152,6 +167,10 @@ export default class OverlayExample extends NavigationPage {
       this.pullPointerRef.close();
       this.pullPointerRef = null;
     }
+    if (this.pullPointerKey) {
+      Overlay.hide(this.pullPointerKey);
+      this.pullPointerKey = null;
+    }
     if (this.pullAutoKeyboardRef) {
       this.pullAutoKeyboardRef.close();
       this.pullAutoKeyboardRef = null;
@@ -159,6 +178,22 @@ export default class OverlayExample extends NavigationPage {
     if (this.pullPointerTimer) {
       clearTimeout(this.pullPointerTimer);
       this.pullPointerTimer = null;
+    }
+    if (this.pullNonModalRef) {
+      this.pullNonModalRef.close();
+      this.pullNonModalRef = null;
+    }
+    if (this.popNonModalRef) {
+      this.popNonModalRef.close();
+      this.popNonModalRef = null;
+    }
+    if (this.popoverNonModalRef) {
+      this.popoverNonModalRef.close();
+      this.popoverNonModalRef = null;
+    }
+    if (this.viewNonModalRef) {
+      this.viewNonModalRef.close();
+      this.viewNonModalRef = null;
     }
   }
 
@@ -235,6 +270,34 @@ export default class OverlayExample extends NavigationPage {
           <Label type='title' size='md' text='style: 自定义布局' />
           <View style={{ height: 8 }} />
           <Label style={{ fontSize: 12, color: '#666', lineHeight: 18 }} text='浮层根节点使用 alignItems + justifyContent + padding 定位内容' />
+        </View>
+      </Overlay.View>
+    );
+    Overlay.show(overlayView);
+  }
+
+  showViewModalFalseExample() {
+    const overlayView = (
+      <Overlay.View
+        style={{ alignItems: 'center', justifyContent: 'center' }}
+        modal={false}
+        overlayOpacity={0.2}
+        onDisappearCompleted={() => {
+          this.viewNonModalRef = null;
+        }}
+        ref={v => this.viewNonModalRef = v}
+      >
+        <View style={{ backgroundColor: '#fff', padding: 26, borderRadius: 14, width: 280, alignItems: 'center' }}>
+          <Label type='title' size='md' text='modal = false (Overlay.View)' />
+          <View style={{ height: 8 }} />
+          <Label style={{ fontSize: 12, color: '#666', lineHeight: 18, textAlign: 'center' }} text='蒙层不拦截事件，适合轻提示或不打断用户的引导。' />
+          <View style={{ height: 14 }} />
+          <Button title='关闭浮层' onPress={() => {
+            if (this.viewNonModalRef) {
+              this.viewNonModalRef.close();
+              this.viewNonModalRef = null;
+            }
+          }} />
         </View>
       </Overlay.View>
     );
@@ -378,6 +441,18 @@ export default class OverlayExample extends NavigationPage {
   }
 
   showPopPointerEvents(pointerEvents) {
+    if (this.popPointerTimeout) {
+      clearTimeout(this.popPointerTimeout);
+      this.popPointerTimeout = null;
+    }
+    if (this.popPointerKey) {
+      Overlay.hide(this.popPointerKey);
+      this.popPointerKey = null;
+    }
+    if (this.popPointerRef) {
+      this.popPointerRef.close();
+      this.popPointerRef = null;
+    }
     const overlayView = (
       <Overlay.PopView
         style={{ alignItems: 'center', justifyContent: 'center' }}
@@ -414,11 +489,12 @@ export default class OverlayExample extends NavigationPage {
     const key = Overlay.show(overlayView);
     if (pointerEvents !== 'auto') {
       this.popPointerKey = key;
-      setTimeout(() => {
+      this.popPointerTimeout = setTimeout(() => {
+        Overlay.hide(key);
         if (this.popPointerKey === key) {
-          Overlay.hide(key);
           this.popPointerKey = null;
         }
+        this.popPointerTimeout = null;
       }, 2000);
     }
   }
@@ -449,6 +525,34 @@ export default class OverlayExample extends NavigationPage {
             if (this.popAutoKeyboardRef) {
               this.popAutoKeyboardRef.close();
               this.popAutoKeyboardRef = null;
+            }
+          }} />
+        </View>
+      </Overlay.PopView>
+    );
+    Overlay.show(overlayView);
+  }
+
+  showPopModalFalseExample() {
+    const overlayView = (
+      <Overlay.PopView
+        style={{ alignItems: 'center', justifyContent: 'center' }}
+        modal={false}
+        overlayOpacity={0.25}
+        onDisappearCompleted={() => {
+          this.popNonModalRef = null;
+        }}
+        ref={v => this.popNonModalRef = v}
+      >
+        <View style={{ backgroundColor: '#fff', padding: 26, borderRadius: 14, width: 260, alignItems: 'center' }}>
+          <Label type='title' size='md' text='modal = false (PopView)' />
+          <View style={{ height: 10 }} />
+          <Label style={{ fontSize: 12, color: '#666', lineHeight: 18, textAlign: 'center' }} text='浮层不阻塞背景点击，适合提示类弹窗。' />
+          <View style={{ height: 16 }} />
+          <Button title='关闭弹窗' onPress={() => {
+            if (this.popNonModalRef) {
+              this.popNonModalRef.close();
+              this.popNonModalRef = null;
             }
           }} />
         </View>
@@ -550,6 +654,35 @@ export default class OverlayExample extends NavigationPage {
     Overlay.show(overlayView);
   }
 
+  showPullModalFalseExample() {
+    const overlayView = (
+      <Overlay.PullView
+        side='bottom'
+        modal={false}
+        overlayOpacity={0}
+        style={{ alignItems: 'center', justifyContent: 'flex-end', paddingHorizontal: 16, paddingBottom: 20 }}
+        onDisappearCompleted={() => {
+          this.pullNonModalRef = null;
+        }}
+        ref={v => this.pullNonModalRef = v}
+      >
+        <View style={{ backgroundColor: '#fff', paddingVertical: 20, paddingHorizontal: 18, borderRadius: 18, width: '100%' }}>
+          <Label type='title' size='md' text='modal = false (PullView)' />
+          <View style={{ height: 8 }} />
+          <Label style={{ fontSize: 12, color: '#666', lineHeight: 18, textAlign: 'center' }} text='遮罩透明，底部内容仍可交互，适合轻量提示。' />
+          <View style={{ height: 14 }} />
+          <Button title='关闭抽屉' onPress={() => {
+            if (this.pullNonModalRef) {
+              this.pullNonModalRef.close();
+              this.pullNonModalRef = null;
+            }
+          }} />
+        </View>
+      </Overlay.PullView>
+    );
+    Overlay.show(overlayView);
+  }
+
   showPullAnimated(animated) {
     const overlayView = (
       <Overlay.PullView side='bottom' modal={false} animated={animated} ref={v => this.pullAnimatedRef = v}>
@@ -622,6 +755,14 @@ export default class OverlayExample extends NavigationPage {
       clearTimeout(this.pullPointerTimer);
       this.pullPointerTimer = null;
     }
+    if (this.pullPointerKey) {
+      Overlay.hide(this.pullPointerKey);
+      this.pullPointerKey = null;
+    }
+    if (this.pullPointerRef) {
+      this.pullPointerRef.close();
+      this.pullPointerRef = null;
+    }
     const overlayView = (
       <Overlay.PullView
         side='bottom'
@@ -637,16 +778,23 @@ export default class OverlayExample extends NavigationPage {
           <Label style={{ fontSize: 12, color: '#666', textAlign: 'center', lineHeight: 18 }} text={description} />
           <View style={{ height: 16 }} />
           {pointerEvents === 'auto'
-            ? <Button title='关闭抽屉' onPress={() => this.pullPointerRef && this.pullPointerRef.close()} />
+            ? <Button title='关闭抽屉' onPress={() => {
+              if (this.pullPointerRef) {
+                this.pullPointerRef.close();
+                this.pullPointerRef = null;
+              }
+            }} />
             : <Label style={{ fontSize: 12, color: '#aaa' }} text='等待自动关闭…' />}
         </View>
       </Overlay.PullView>
     );
-    Overlay.show(overlayView);
+    const key = Overlay.show(overlayView);
     if (pointerEvents !== 'auto') {
+      this.pullPointerKey = key;
       this.pullPointerTimer = setTimeout(() => {
-        if (this.pullPointerRef) {
-          this.pullPointerRef.close();
+        Overlay.hide(key);
+        if (this.pullPointerKey === key) {
+          this.pullPointerKey = null;
         }
         this.pullPointerTimer = null;
       }, 2000);
@@ -877,6 +1025,7 @@ export default class OverlayExample extends NavigationPage {
           direction='up'
           align='center'
           animated={animated}
+          overlayOpacity={0.4}
         >
           <Label style={{ color: '#fff' }} text={`animated: ${animated}`} />
         </Overlay.PopoverView>
@@ -885,8 +1034,53 @@ export default class OverlayExample extends NavigationPage {
     });
   }
 
+  showPopoverModalFalseExample() {
+    this.withPopoverAnchor(fromBounds => {
+      const overlayView = (
+        <Overlay.PopoverView
+          popoverStyle={{ backgroundColor: '#263238', paddingVertical: 12, paddingHorizontal: 16, borderRadius: 10 }}
+          fromBounds={fromBounds}
+          direction='up'
+          align='center'
+          modal={false}
+          overlayOpacity={0.2}
+          onDisappearCompleted={() => {
+            this.popoverNonModalRef = null;
+          }}
+          ref={v => this.popoverNonModalRef = v}
+        >
+          <View style={{ alignItems: 'center' }}>
+            <Label style={{ color: '#fff', fontWeight: 'bold' }} text='modal = false (Popover)' />
+            <View style={{ height: 8 }} />
+            <Label style={{ color: '#cfd8dc', fontSize: 12, textAlign: 'center', lineHeight: 18 }} text='说明提示不打断当前操作，仍可点击原按钮。' />
+            <View style={{ height: 12 }} />
+            <Button title='关闭气泡' size='sm' onPress={() => {
+              if (this.popoverNonModalRef) {
+                this.popoverNonModalRef.close();
+                this.popoverNonModalRef = null;
+              }
+            }} />
+          </View>
+        </Overlay.PopoverView>
+      );
+      Overlay.show(overlayView);
+    });
+  }
+
   showPopoverPointerEvents(pointerEvents) {
     this.withPopoverAnchor(fromBounds => {
+      if (this.popoverPointerTimeout) {
+        clearTimeout(this.popoverPointerTimeout);
+        this.popoverPointerTimeout = null;
+      }
+      if (this.popoverPointerKey) {
+        Overlay.hide(this.popoverPointerKey);
+        this.popoverPointerKey = null;
+      }
+      if (this.popoverPointerRef) {
+        this.popoverPointerRef.close();
+        this.popoverPointerRef = null;
+      }
       const overlayView = (
         <Overlay.PopoverView
           popoverStyle={{ backgroundColor: '#8e24aa', paddingVertical: 10, paddingHorizontal: 14 }}
@@ -922,11 +1116,12 @@ export default class OverlayExample extends NavigationPage {
       const key = Overlay.show(overlayView);
       if (pointerEvents !== 'auto') {
         this.popoverPointerKey = key;
-        setTimeout(() => {
+        this.popoverPointerTimeout = setTimeout(() => {
+          Overlay.hide(key);
           if (this.popoverPointerKey === key) {
-            Overlay.hide(key);
             this.popoverPointerKey = null;
           }
+          this.popoverPointerTimeout = null;
         }, 2000);
       }
     });
@@ -1177,9 +1372,10 @@ export default class OverlayExample extends NavigationPage {
           onPress={() => this.showStyledOverlay()}
           topSeparator='full'
         />
-        <ListRow title='modal: true (阻止点击透传)' onPress={() => this.showDefault(false, true, 'modal = true')} />
-        <ListRow title='animated: false (默认)' onPress={() => this.showAnimatedOverlay(false)} />
-        <ListRow title='animated: true (带动画)' onPress={() => this.showAnimatedOverlay(true)} />
+        <ListRow title='modal: true' onPress={() => this.showDefault(false, true, 'modal = true')} />
+        <ListRow title='modal: false' onPress={() => this.showViewModalFalseExample()} />
+        <ListRow title='animated: false' onPress={() => this.showAnimatedOverlay(false)} />
+        <ListRow title='animated: true' onPress={() => this.showAnimatedOverlay(true)} />
         <ListRow title='overlayOpacity: 0 (完全透明)' onPress={() => this.showOpacityOverlay(0)} />
         <ListRow title='overlayOpacity: 0.6 (半透明蒙版)' onPress={() => this.showOpacityOverlay(0.6)} />
         <ListRow title='overlayPointerEvents: auto' onPress={() => this.showPointerEvents('auto')} />
@@ -1201,25 +1397,26 @@ export default class OverlayExample extends NavigationPage {
 
         <View style={{ height: 16 }} />
         {this.renderSectionTitle('<Overlay.PullView /> Props')}
-    <ListRow title='side: bottom' onPress={() => this.showPull('bottom', false, 'side: bottom')} topSeparator='full' />
+        <ListRow title='side: bottom' onPress={() => this.showPull('bottom', false, 'side: bottom')} topSeparator='full' />
         <ListRow title='side: top' onPress={() => this.showPull('top', false, 'side: top')} />
         <ListRow title='side: left' onPress={() => this.showPull('left', false, 'side: left')} />
         <ListRow title='side: right' onPress={() => this.showPull('right', false, 'side: right')} />
         <ListRow title='modal: true' onPress={() => this.showPull('bottom', true, 'modal: true')} />
+        <ListRow title='modal: false' onPress={() => this.showPullModalFalseExample()} />
         <ListRow title='containerStyle: 自定义 padding/圆角' detail='点击查看效果' onPress={() => this.showPullWithContainerStyle()} />
-    <ListRow title='style: 对齐底部 + padding' detail='根节点布局示例' onPress={() => this.showPullWithStyle()} />
-    <ListRow title='overlayOpacity: 0 (PullView)' onPress={() => this.showPullWithOverlayOpacity(0)} />
-    <ListRow title='overlayOpacity: 0.5 (PullView)' onPress={() => this.showPullWithOverlayOpacity(0.5)} />
-    <ListRow title='overlayPointerEvents: auto (PullView)' onPress={() => this.showPullPointerEvents('auto')} />
-    <ListRow title='overlayPointerEvents: none (PullView)' onPress={() => this.showPullPointerEvents('none')} />
-    <ListRow title='autoKeyboardInsets: false (PullView)' onPress={() => this.showPullAutoKeyboard(false)} />
-    <ListRow title='autoKeyboardInsets: true (PullView)' onPress={() => this.showPullAutoKeyboard(true)} />
-    <ListRow title='rootTransform: none (默认)' onPress={() => this.showPull('bottom', false, 'rootTransform: none')} />
+        <ListRow title='style: 对齐底部 + padding' detail='根节点布局示例' onPress={() => this.showPullWithStyle()} />
+        <ListRow title='overlayOpacity: 0 (PullView)' onPress={() => this.showPullWithOverlayOpacity(0)} />
+        <ListRow title='overlayOpacity: 0.5 (PullView)' onPress={() => this.showPullWithOverlayOpacity(0.5)} />
+        <ListRow title='overlayPointerEvents: auto (PullView)' onPress={() => this.showPullPointerEvents('auto')} />
+        <ListRow title='overlayPointerEvents: none (PullView)' onPress={() => this.showPullPointerEvents('none')} />
+        <ListRow title='autoKeyboardInsets: false (PullView)' onPress={() => this.showPullAutoKeyboard(false)} />
+        <ListRow title='autoKeyboardInsets: true (PullView)' onPress={() => this.showPullAutoKeyboard(true)} />
+        <ListRow title='rootTransform: none (默认)' onPress={() => this.showPull('bottom', false, 'rootTransform: none')} />
         <ListRow title='rootTransform: scale' onPress={() => this.showPull('bottom', false, 'rootTransform: scale', 'scale')} />
         <ListRow title='rootTransform: translate' onPress={() => this.showPull('left', false, 'rootTransform: translate', 'translate')} />
         <ListRow title='animated: false' onPress={() => this.showPullAnimated(false)} />
         <ListRow title='animated: true' onPress={() => this.showPullAnimated(true)} bottomSeparator='full' />
-    <ListRow title='PullView 事件示例' detail='onAppear/onDisappear/onCloseRequest' onPress={() => this.showPullAdvanced()} topSeparator='full' bottomSeparator='full' />
+        <ListRow title='PullView 事件示例' detail='onAppear/onDisappear/onCloseRequest' onPress={() => this.showPullAdvanced()} topSeparator='full' bottomSeparator='full' />
 
         <View style={{ height: 16 }} />
         {this.renderSectionTitle('<Overlay.PopView /> Props')}
@@ -1237,6 +1434,7 @@ export default class OverlayExample extends NavigationPage {
         />
         <ListRow title='style: padding + 对齐示例' onPress={() => this.showPopStyleExample()} />
         <ListRow title='modal: true (继承 Overlay.View)' onPress={() => this.showPop('zoomOut', true, 'modal: true (PopView)')} />
+        <ListRow title='modal: false' onPress={() => this.showPopModalFalseExample()} />
         <ListRow title='overlayPointerEvents: auto' onPress={() => this.showPopPointerEvents('auto')} />
         <ListRow title='overlayPointerEvents: none' onPress={() => this.showPopPointerEvents('none')} />
         <ListRow title='onCloseRequest 事件' detail='查看日志' onPress={() => this.showPopCloseRequest()} />
@@ -1263,8 +1461,8 @@ export default class OverlayExample extends NavigationPage {
         <ListRow title='autoKeyboardInsets: true (PopView)' onPress={() => this.showPopAutoKeyboard(true)} />
         <ListRow title='customBounds (animated=true)' detail='触发上方图片按钮' onPress={() => this.showPopCustom(img, this.imgView, true)} />
         <ListRow title='customBounds (animated=false)' detail='无动画' onPress={() => this.showPopCustom(img, this.imgView, false)} />
-        <ListRow title='animated: false (普通 PopView)' onPress={() => this.showPopAnimated(false)} bottomSeparator='full' />
-        <ListRow title='animated: true (普通 PopView)' onPress={() => this.showPopAnimated(true)} topSeparator='full' bottomSeparator='full' />
+        <ListRow title='animated: false' onPress={() => this.showPopAnimated(false)} bottomSeparator='full' />
+        <ListRow title='animated: true' onPress={() => this.showPopAnimated(true)} topSeparator='full' bottomSeparator='full' />
 
         <View style={{ height: 16 }} />
         {this.renderSectionTitle('<Overlay.PopoverView /> Props')}
@@ -1275,12 +1473,13 @@ export default class OverlayExample extends NavigationPage {
         </View>
         <ListRow title='style: 根布局对齐示例' onPress={() => this.showPopoverStyleExample()} topSeparator='full' />
         <ListRow title='modal: true (继承 Overlay.View)' onPress={() => this.showPopoverModalExample()} />
+        <ListRow title='modal: false' onPress={() => this.showPopoverModalFalseExample()} />
         <ListRow title='animated: false (关闭动画)' onPress={() => this.showPopoverAnimatedExample(false)} />
         <ListRow title='animated: true (默认动画)' onPress={() => this.showPopoverAnimatedExample(true)} />
         <ListRow title='overlayPointerEvents: auto' onPress={() => this.showPopoverPointerEvents('auto')} />
         <ListRow title='overlayPointerEvents: none' onPress={() => this.showPopoverPointerEvents('none')} />
-  <ListRow title='autoKeyboardInsets: false (PopoverView)' onPress={() => this.showPopoverAutoKeyboard(false)} />
-  <ListRow title='autoKeyboardInsets: true (PopoverView)' onPress={() => this.showPopoverAutoKeyboard(true)} />
+        <ListRow title='autoKeyboardInsets: false (PopoverView)' onPress={() => this.showPopoverAutoKeyboard(false)} />
+        <ListRow title='autoKeyboardInsets: true (PopoverView)' onPress={() => this.showPopoverAutoKeyboard(true)} />
         <ListRow title='事件: onAppear / onCloseRequest /onDisappearCompleted' detail='查看日志' onPress={() => this.showPopoverCallbacksExample()} bottomSeparator='full' />
         <View style={{ marginHorizontal: 12, paddingVertical: 8, flexDirection: 'row', justifyContent: 'space-between' }}>
           <Checkbox title='Black 样式' checked={black} onChange={value => this.setState({ black: value })} />
