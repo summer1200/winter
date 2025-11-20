@@ -42,6 +42,7 @@ export function onErrorTest() {
     setVideoPath('');
     setVideoFile('');
     seteStartStatus('start');
+    setErrorText('');
     await camera.current?.startRecording({
       fileType: 'mp4',
       flash: flash,
@@ -65,7 +66,7 @@ export function onErrorTest() {
   const onStartByErrorType = async () => {
     setVideoPath('');
     setVideoFile('');
-    // seteStartStatus('start');
+    setErrorText('');
     await camera.current?.startRecording({
       fileType: 'mp3',
       flash: flash,
@@ -78,9 +79,6 @@ export function onErrorTest() {
         );
       },
       onRecordingFinished: video => {
-        seteStartStatus('end');
-        video && setVideoFile(JSON.stringify(video));
-        video?.path && setVideoPath(video.path);
       },
       videoBitRate: 'extra-low',
       videoCodec: videoCodec,
