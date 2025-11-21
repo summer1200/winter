@@ -89,6 +89,7 @@ export default class SegmentedBarExample extends NavigationPage {
     this.justifyItemItems = ['fixed', 'scrollable'];
     this.indicatorTypeItems = ['none', 'boxWidth', 'itemWidth', 'customWidth'];
     this.indicatorPositionItems = ['top', 'bottom'];
+    this.indicatorLineWidthOptions = [null, 1, 2, 4];
 
     this.titleTypeItems = ['String', 'Number', 'Element(View)'];
     this.titleStyleOptions = [
@@ -120,6 +121,7 @@ export default class SegmentedBarExample extends NavigationPage {
       custom: false,
       indicatorWidth: null,
       indicatorLineColor: null,
+      indicatorLineWidth: null,
       indicatorPositionPadding: null,
       titleType: 'String',
       titleStyleKey: this.titleStyleOptions[0].key,
@@ -242,7 +244,7 @@ export default class SegmentedBarExample extends NavigationPage {
     const unchangedSuffix = changed ? '' : ' (unchanged)';
     console.log(`[SegmentedBar] ${source} -> activeIndex ${index} (${label})${unchangedSuffix}`);
     if (changed && !suppressToast) {
-      Toast.message(`Active: ${label}`, {position: 'top', duration: 1000});
+      Toast.message(`Active: ${label}`,1000, 'bottom');
     }
   }
 
@@ -286,7 +288,7 @@ export default class SegmentedBarExample extends NavigationPage {
   }
 
   renderPage() {
-    let {justifyItem, indicatorType, indicatorPosition, animated, autoScroll, custom, activeIndex, indicatorWidth, indicatorLineColor, indicatorPositionPadding, titleType, titleStyleKey, activeTitleStyleKey, badgeKey} = this.state;
+    let {justifyItem, indicatorType, indicatorPosition, animated, autoScroll, custom, activeIndex, indicatorWidth, indicatorLineColor, indicatorLineWidth, indicatorPositionPadding, titleType, titleStyleKey, activeTitleStyleKey, badgeKey} = this.state;
     const barItems = this.getCurrentBarItems();
     const applyTitleStyles = this.shouldApplyTitleStyles();
     const titleStyleOption = this.getTitleStyleOption();
@@ -299,7 +301,7 @@ export default class SegmentedBarExample extends NavigationPage {
           indicatorType={indicatorType}
           indicatorPosition={indicatorPosition}
           indicatorLineColor={indicatorLineColor || (custom ? '#5cb85c' : undefined)}
-          indicatorLineWidth={custom ? 1 : undefined}
+          indicatorLineWidth={indicatorLineWidth !== null ? indicatorLineWidth : (custom ? 1 : undefined)}
           indicatorWidth={indicatorWidth}
           indicatorPositionPadding={indicatorPositionPadding !== null ? indicatorPositionPadding : (custom ? 3 : undefined)}
           animated={animated}
@@ -380,6 +382,16 @@ export default class SegmentedBarExample extends NavigationPage {
             const currentIndex = colors.indexOf(indicatorLineColor);
             const nextIndex = (currentIndex + 1) % colors.length;
             this.setState({indicatorLineColor: colors[nextIndex]});
+          }}
+          />
+        <ListRow
+          title='indicatorLineWidth'
+          detail={indicatorLineWidth !== null ? `${indicatorLineWidth}px` : 'Theme default'}
+          onPress={() => {
+            const options = this.indicatorLineWidthOptions;
+            const currentIndex = options.indexOf(indicatorLineWidth);
+            const nextIndex = (currentIndex + 1) % options.length;
+            this.setState({indicatorLineWidth: options[nextIndex]});
           }}
           />
         <ListRow

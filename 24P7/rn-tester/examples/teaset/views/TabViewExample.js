@@ -377,7 +377,7 @@ export default class TabViewExample extends BasePage {
     return () => {
       const message = `点击标签：${label}`;
       console.log(`[TabViewExample] ${message}`);
-      Toast.message(message);
+      Toast.message(message,1000,'bottom');
     };
   }
 
@@ -386,7 +386,7 @@ export default class TabViewExample extends BasePage {
     const message = `点击标签：${label}`;
     console.log(`[TabViewExample] ${message}`);
     console.log('[TabViewExample] TabView.Button 为动作按钮，点击后不会保持激活状态');
-    Toast.message(`${message}（按钮不会保持激活状态）`);
+    Toast.message(`${message}（按钮不会保持激活状态）`, 1000, 'bottom');
   }
 
   renderPage() {
@@ -465,7 +465,7 @@ export default class TabViewExample extends BasePage {
             onChangeActiveTitleStyle={value => this.setState({ useActiveTitleStyle: value })}
             onChangeActiveIndex={value => {
               console.log(`[TabViewExample] 手动设置活动标签：${value}`);
-              this.setState({ activeIndex: value }, () => Toast.message(`手动设置标签：${value}`));
+              this.setState({ activeIndex: value }, () => Toast.message(`手动设置标签：${value}`), 1000, 'bottom');
             }}
             onChangeBarStyleKey={value => this.setState({ barStyleKey: value })}
             onChangeHomeTitleKey={value => this.setState({ homeTitleKey: value })}

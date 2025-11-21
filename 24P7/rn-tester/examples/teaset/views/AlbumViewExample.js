@@ -93,9 +93,6 @@ export default class AlbumViewExample extends NavigationPage {
     return items.find(item => item.key === key) || items[0];
   }
 
-  showToast(message, duration = 1500) {
-    this.toastKey = Toast.message(message, {position: 'top', duration});
-  }
 
   appendEventLog(eventName, detail = '', extraState = {}) {
     const now = new Date();
@@ -157,7 +154,6 @@ export default class AlbumViewExample extends NavigationPage {
               console.log('onWillChange', currentIndex, newIndex);
               const info = `即将从图片${currentIndex + 1}切换到图片${newIndex + 1}`;
               this.appendEventLog('onWillChange', info, {loadInfo: info});
-              this.showToast(info);
             }}
             onChange={(currentIndex, oldIndex) => {
               console.log('onChange', currentIndex, oldIndex);
@@ -167,37 +163,31 @@ export default class AlbumViewExample extends NavigationPage {
                 extraState.controlledIndex = currentIndex;
               }
               this.appendEventLog('onChange', info, extraState);
-              this.showToast(info, 1800);
             }}
             onPress={(currentIndex) => {
               const info = `轻触关闭：图片${currentIndex + 1}`;
               this.appendEventLog('onPress', info);
-              this.showToast(info, 1200);
               setTimeout(() => this.fullImageView && this.fullImageView.close(), 300);
             }}
             onLongPress={(currentIndex, event) => {
               const info = `长按图片 ${currentIndex + 1}`;
               this.appendEventLog('onLongPress', info);
-              this.showToast(info, 1800);
             }}
             onWillLoadImage={(currentIndex) => {
               console.log('onWillLoadImage', currentIndex);
               const info = `正在加载图片 ${currentIndex + 1}...`;
               this.appendEventLog('onWillLoadImage', info, {loadInfo: info});
-              this.showToast(info, 1200);
             }}
             onLoadImageSuccess={(currentIndex, width, height) => {
               console.log('onLoadImageSuccess', currentIndex, width, height);
               const info = `图片${currentIndex + 1}加载成功 (${width}x${height})`;
               this.appendEventLog('onLoadImageSuccess', info, {loadInfo: info});
-              this.showToast(info, 2000);
             }}
             onLoadImageFailure={(currentIndex, error) => {
               console.error('onLoadImageFailure', currentIndex, error);
               const errorMessage = error && error.message ? error.message : 'Unknown error';
               const info = `图片${currentIndex + 1}加载失败 (${errorMessage})`;
               this.appendEventLog('onLoadImageFailure', info, {loadInfo: info});
-              this.showToast(info, 2500);
             }}
             />
           <StatusBar animated={false} hidden={true} />

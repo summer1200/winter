@@ -31,8 +31,8 @@ export default class TransformViewExample extends NavigationPage {
     });
   }
 
-  showToast(message, duration = 1500) {
-    Toast.message(message, {position: 'top', duration});
+  showToast(message, duration = 1000) {
+    Toast.message(message, duration, 'bottom');
   }
 
   appendEventLog(eventName, detail = '') {

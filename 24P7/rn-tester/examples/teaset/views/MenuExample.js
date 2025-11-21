@@ -235,7 +235,7 @@ export default class MenuExample extends NavigationPage {
         />
       );
       if (description) {
-        Toast.message(description, {position: 'top', duration: 1600});
+        Toast.message(description, 1000, 'bottom');
       }
       if (this.overlayKey) {
         Overlay.hide(this.overlayKey);

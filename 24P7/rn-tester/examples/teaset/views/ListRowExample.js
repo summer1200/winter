@@ -285,6 +285,7 @@ export default class ListRowExample extends NavigationPage {
     const title = this.state.titlePlaceKey === 'none' ? null : this.resolveTitle();
     return (
       <ListRow
+        style={styles.previewRow}
         title={title}
         detail={this.resolveDetail()}
         titleStyle={this.resolveTitleStyle()}
@@ -500,12 +501,16 @@ const styles = StyleSheet.create({
     color: '#888',
   },
   previewContainer: {
-    marginHorizontal: 16,
+    width: '100%',
+    alignSelf: 'stretch',
     marginBottom: 24,
-    borderRadius: 8,
+    borderRadius: 0,
     backgroundColor: '#fff',
     overflow: 'hidden',
     elevation: 1,
+  },
+  previewRow: {
+    width: '100%',
   },
   sectionLabel: {
     marginTop: 12,

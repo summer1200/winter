@@ -178,7 +178,7 @@ export default class DrawerExample extends NavigationPage {
       return { eventLog: [entry, ...history] };
     });
     const message = detail ? `${event}: ${detail}` : event;
-    Toast.message(message, { position: 'top', duration: 1600 });
+    Toast.message(message, 1000, 'bottom');
   }
 
   renderDrawerDemoContent(drawerProps, onClose, additionalNotes = [], keyboardDemo = false) {
@@ -305,7 +305,7 @@ export default class DrawerExample extends NavigationPage {
             }
           }
           if (drawerProps.modal) {
-            Toast.message('modal = true，点击遮罩不会关闭，请使用内容按钮关闭。', { position: 'top', duration: 1600 });
+            Toast.message('modal = true，点击遮罩不会关闭，请使用内容按钮关闭。', 1000 , 'bottom');
             return false;
           }
           closeDrawer();
@@ -335,7 +335,7 @@ export default class DrawerExample extends NavigationPage {
     };
 
     if (description) {
-      Toast.message(description, { position: 'top', duration: 1600 });
+      Toast.message(description, 1000, 'bottom');
     }
 
     this.clearDrawerDemoTimeout();

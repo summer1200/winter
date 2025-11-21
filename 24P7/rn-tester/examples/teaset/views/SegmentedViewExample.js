@@ -269,7 +269,7 @@ export default class SegmentedViewExample extends NavigationPage {
     const suffix = changed ? '' : ' (unchanged)';
     console.log(`[SegmentedView] ${source} -> activeIndex ${index} (${label})${suffix}`);
     if (changed && !suppressToast) {
-      Toast.message(`Segment: ${label}`, {position: 'top', duration: 1000});
+      Toast.message(`Segment: ${label}`, 1000, 'bottom');
     }
   }
 

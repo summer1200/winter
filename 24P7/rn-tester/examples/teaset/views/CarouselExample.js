@@ -106,7 +106,7 @@ export default class CarouselExample extends NavigationPage {
         });
         this.scrollEventCount = 0;
         console.log('[Carousel] scrollEventThrottle changed to:', item, 'ms');
-        Toast.message(`Throttle: ${item}ms - Try scrolling manually to see the difference`, {position: 'top', duration: 2000});
+        Toast.message(`Throttle: ${item}ms - Try scrolling manually to see the difference`, 1000, 'bottom');
       }
     );
   }
@@ -120,7 +120,7 @@ export default class CarouselExample extends NavigationPage {
         this.pickerKey = null;
         this.setState({interval: item});
         console.log('[Carousel] interval changed to:', item, 'ms');
-        Toast.message(`Interval set to ${item}ms`, {position: 'top', duration: 1500});
+        Toast.message(`Interval set to ${item}ms`, 1000, 'bottom');
       }
     );
   }
@@ -137,7 +137,7 @@ export default class CarouselExample extends NavigationPage {
           this.carouselRef?.scrollToPage(item, true);
         });
         console.log('[Carousel] startIndex changed to:', item);
-        Toast.message(`Start at page ${item + 1}`, {position: 'top', duration: 1500});
+        Toast.message(`Start at page ${item + 1}`, 1000, 'bottom');
       }
     );
   }
@@ -171,7 +171,7 @@ export default class CarouselExample extends NavigationPage {
       scrollEventRate: 0,
     });
     console.log('[Carousel] Scroll event counter reset');
-    Toast.message('Counter reset - Now scroll manually', {position: 'top', duration: 1500});
+    Toast.message('Counter reset - Now scroll manually', 1000, 'bottom');
   }
 
   handleCarouselChange(index, total) {
@@ -191,7 +191,7 @@ export default class CarouselExample extends NavigationPage {
     }
     this.setState({currentIndex: index, totalPages: total, renderStartIndex: index});
     console.log(`[Carousel] onChange callback - Current page: ${index + 1}/${total}`);
-    Toast.message(`Page ${index + 1} of ${total}`, {position: 'top', duration: 1000});
+    Toast.message(`Page ${index + 1} of ${total}`, 1000, 'bottom');
   }
 
   scrollToSpecificPage() {
@@ -219,7 +219,7 @@ export default class CarouselExample extends NavigationPage {
   scrollToNext() {
     this.carouselRef?.scrollToNextPage(true);
     console.log('[Carousel] scrollToNextPage(true) called');
-    Toast.message('Scrolling to next page', {position: 'top', duration: 1000});
+    Toast.message('Scrolling to next page', 1000, 'bottom');
   }
 
   scheduleSuppressionRelease() {

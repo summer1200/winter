@@ -186,7 +186,7 @@ export default class SelectExample extends NavigationPage {
           } />
         <View style={{height: 20}} />
         <ListRow
-          title='Readonly(editable={fasle})'
+          title='editable(false)'
           detail={
             <Select
               style={{width: 200}}
@@ -338,7 +338,7 @@ export default class SelectExample extends NavigationPage {
               />
           } />
         <ListRow
-          title='Icon element(View-Text)'
+          title='Icon element(View)'
           detail={
             <Select
               style={{width: 200}}

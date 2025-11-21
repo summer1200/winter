@@ -18,7 +18,7 @@ import { componentBuilder } from "@react-native-oh-tpl/react-native-screens"
 import { RNCPicker, PICKER_TYPE } from "@react-native-oh-tpl/picker"
 import { WebView, WEB_VIEW } from "@react-native-oh-tpl/react-native-webview"
 import { LottieAnimationView, LOTTIE_TYPE } from "@react-native-oh-tpl/lottie-react-native"
-
+import { KeyboardAvoidMode } from '@kit.ArkUI';
 const arkTsComponentNames: Array<string> = [
   "SampleView",
   "GeneratedSampleView",
@@ -111,6 +111,7 @@ struct Index {
   // ========================== ffmpegkit test end =================================
 
   aboutToAppear() {
+    // this.getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.NONE);
     this.logger = this.rnohCoreContext!.logger.clone("Index")
     const stopTracing = this.logger.clone("aboutToAppear").startTracing()
     for (const customFont of fonts) {

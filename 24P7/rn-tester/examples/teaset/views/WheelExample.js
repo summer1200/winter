@@ -126,7 +126,7 @@ export default class WheelExample extends NavigationPage {
               defaultIndex={useDefaultIndex ? this.years.indexOf(year) : undefined}
               onChange={index => {
                 this.onDateChange(this.years[index], month, day);
-                Toast.message(`年份切换：${this.years[index]}年`);
+                Toast.message(`年份切换：${this.years[index]}年`, 1000, 'bottom');
               }}
               />
             <Wheel
@@ -141,7 +141,7 @@ export default class WheelExample extends NavigationPage {
               onChange={index => {
                 const selectedMonth = this.months[index] - 1;
                 this.onDateChange(year, selectedMonth, day);
-                Toast.message(`月份切换：${selectedMonth + 1}月`);
+                Toast.message(`月份切换：${selectedMonth + 1}月`, 1000, 'bottom');
               }}
               />
             <Wheel
@@ -156,7 +156,7 @@ export default class WheelExample extends NavigationPage {
               onChange={index => {
                 const selectedDay = days[index];
                 this.onDateChange(year, month, selectedDay);
-                Toast.message(`日期切换：${selectedDay}日`);
+                Toast.message(`日期切换：${selectedDay}日`, 1000, 'bottom');
               }}
               />
           </View>

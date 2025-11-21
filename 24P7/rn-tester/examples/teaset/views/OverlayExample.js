@@ -71,6 +71,7 @@ export default class OverlayExample extends NavigationPage {
     this.popNonModalRef = null;
     this.popoverNonModalRef = null;
     this.viewNonModalRef = null;
+    this.overlayEventToastKey = null;
   }
 
   componentWillUnmount() {
@@ -195,6 +196,10 @@ export default class OverlayExample extends NavigationPage {
       this.viewNonModalRef.close();
       this.viewNonModalRef = null;
     }
+    if (this.overlayEventToastKey) {
+      Toast.hide(this.overlayEventToastKey);
+      this.overlayEventToastKey = null;
+    }
   }
 
   formatEventTimestamp(date) {
@@ -214,7 +219,11 @@ export default class OverlayExample extends NavigationPage {
         eventLog: [{ event, detail, timestamp }, ...history],
       };
     });
-    Toast.message(message, { position: 'top', duration });
+    if (this.overlayEventToastKey) {
+      Toast.hide(this.overlayEventToastKey);
+      this.overlayEventToastKey = null;
+    }
+    this.overlayEventToastKey = Toast.show({ text: message, duration, position: 'bottom' });
   }
 
   renderSectionTitle(text) {
@@ -876,7 +885,7 @@ export default class OverlayExample extends NavigationPage {
   withPopoverAnchor(run) {
     const anchor = this.downcenterRef && this.downcenterRef.current;
     if (!anchor) {
-      Toast.message('锚点按钮尚未渲染完成', { position: 'top', duration: 1200 });
+      Toast.message('锚点按钮尚未渲染完成', 1000, 'bottom');
       return;
     }
     anchor.measure((x, y, width, height, pageX, pageY) => {
@@ -1174,7 +1183,7 @@ export default class OverlayExample extends NavigationPage {
           fromBounds={fromBounds}
           direction='up'
           align='center'
-          overlayOpacity={0.35}
+          overlayOpacity={0}
           onAppearCompleted={() => this.logOverlayEvent('PopoverView onAppearCompleted', '浮层展示完成')}
           onDisappearCompleted={() => {
             this.logOverlayEvent('PopoverView onDisappearCompleted', '浮层隐藏完成');
@@ -1191,7 +1200,7 @@ export default class OverlayExample extends NavigationPage {
           <View style={{ alignItems: 'center' }}>
             <Label type='title' size='sm' text='事件回调示例' />
             <View style={{ height: 8 }} />
-            <Label style={{ fontSize: 12, color: '#fff', textAlign: 'center', lineHeight: 18 }} text='请点击半透明背景或按钮，观察控制台及提示消息。' />
+            <Label style={{ fontSize: 12, color: '#fff', textAlign: 'center', lineHeight: 18 }} text='请点击背景或按钮，观察控制台及提示消息。' />
             <View style={{ height: 12 }} />
             <Button title='手动关闭' size='sm' onPress={() => {
               this.logOverlayEvent('PopoverView 手动关闭', '点击按钮触发');
