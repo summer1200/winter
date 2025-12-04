@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { View, Button, StyleSheet, Text } from 'react-native';
 import { ScreenDemo as BasicScreenDemo } from './test/ScreensTest';
 import { ScreenDemo as StackScreenDemo } from './demo/testDemo/index';
+import { StackExamples } from './demo/Stack';
 
 export const ScreensApp = () => {
   const [selectedDemo, setSelectedDemo] = useState<string | null>(null);
@@ -13,6 +14,8 @@ export const ScreensApp = () => {
       return <BasicScreenDemo />;
     } else if (selectedDemo === 'stack') {
       return <StackScreenDemo />;
+    } else if (selectedDemo === 'stackExamples') {
+      return <StackExamples />;
     }
     
   return (
@@ -29,6 +32,13 @@ export const ScreensApp = () => {
           <Button
             title="StackScreensDemo"
             onPress={() => setSelectedDemo('stack')}
+          />
+        </View>
+        <View style={styles.buttonContainer}>
+          <Text style={styles.description}>stack库示例</Text>
+          <Button
+            title="StackExamples"
+            onPress={() => setSelectedDemo('stackExamples')}
           />
         </View>
       </View>
